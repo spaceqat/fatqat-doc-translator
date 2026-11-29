@@ -430,3 +430,7 @@
   en: With the automatic settings, the simulator uses at most one kind of parallelism, either across shots or within one evolution. See [Performance and scaling](../guide/performance.md#match-parallelism-to-the-work) for examples of matching parallelism to a workload.
   zh: 使用自动设置时，模拟器最多采用一种并行方式，可以并行运行多次采样，也可以并行处理单次演化中的计算。不同任务适合哪种方式，见[性能与扩展性](../guide/performance.md#match-parallelism-to-the-work)中的示例。
   status: machine
+- id: 3d9dd3be5890f9fd
+  en: With noise channels on fewer than 10 qubits, `density_matrix` is usually faster than `statevector`, which needs many sampled trajectories to reach comparable precision.
+  zh: 对于少于 10 个量子比特、含噪声信道的模拟，`density_matrix` 通常比 `statevector` 更快；后者需要采样大量轨迹才能达到相近的精度。
+  status: machine

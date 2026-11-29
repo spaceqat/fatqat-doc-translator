@@ -57,7 +57,7 @@
 - id: f7d4f5b45921a09d
   en: Copy `native` and add measurements to the copy. Each qubit starts in zero, so flipping both qubits gives the ideal measurement outcome `11`. Run the same measured Program at sites 0 and 1, with 100 shots each under ideal conditions and with the built-in noise model.
   zh: 复制 `native`，在副本上加上测量。两个量子比特都从 0 开始，各翻转一次后，理想的测量结果是 `11`。沿用位置 0 和 1，在理想条件下和启用内置噪声模型时各测量 100 次。
-  status: machine
+  status: retired
 - id: 8d81b71aa4a47518
   en: With the seed used here, the ideal simulator returns `11` in all 100 shots. With the built-in noise model, 92 of the 100 shots return `11`.
   zh: 使用示例中的随机种子，理想运行的 100 次测量结果都是 `11`。启用内置噪声模型后，100 次测量中有 92 次得到 `11`。
@@ -122,3 +122,7 @@
   en: So far the device has applied its native gates under ideal conditions. Each qubit starts in zero, so flipping both qubits gives the measurement outcome `11`. The example runs the same Program 100 times on each of two simulators, one ideal and one with the built-in noise model.
   zh: 前面的模拟都在理想条件下执行。两个量子比特的初态都是 0，各翻转一次后，测量结果就是 `11`。下面在同一布局上运行同一个 Program，先使用理想模拟器，再启用内置噪声模型，每次都测量 100 次。
   status: retired
+- id: 67682d25d14a385a
+  en: 'Copy `native` and add measurements to the copy. Each qubit starts in zero, so flipping both qubits gives the ideal measurement outcome `11`. Run the same measured Program at sites 0 and 1, with 100 shots each under ideal conditions and with the built-in noise model. The noisy profile uses a density matrix: for a circuit this small, applying the noise channels directly is faster than sampling statevector trajectories.'
+  zh: 复制 `native`，并在副本中添加测量。每个量子比特的初态都是零，因此翻转两个量子比特后，理想测量结果为 `11`。在位置 0 和 1 上运行同一个带测量的 Program，分别在理想条件和内置噪声模型下各运行 100 次 shot。含噪设备模型使用密度矩阵：对于这样的小型线路，直接施加噪声信道比采样态矢量轨迹更快。
+  status: machine

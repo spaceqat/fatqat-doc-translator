@@ -169,7 +169,7 @@
 - id: 835ad335d74867a9
   en: For example, 20 qubits need about 16 MiB for a complex128 statevector alone. A density matrix of the same system needs about 16 TiB. Temporary arrays add to these storage costs. For noisy simulations, this makes statevector trajectories useful at sizes where a density matrix is too large; the tradeoff is sampling uncertainty.
   zh: 例如，20 个量子比特仅存储 complex128 态矢量就需要约 16 MiB，而同一系统的密度矩阵需要约 16 TiB。临时数组还会增加内存开销。因此，在密度矩阵过大的含噪模拟中，态矢量轨迹仍可用于更大规模的系统，代价是引入采样不确定度。
-  status: machine
+  status: retired
 - id: 84ef938187f919bb
   en: 'Choose results to match the question. Use counts for a measurement distribution, an Estimator for correlations or energies, and a final state when you need the quantum state itself. A counts-only run can use `result_config={"counts": True, "final_state": False}`. This avoids retaining a final quantum array in the result, although simulation still needs a state while it runs.'
   zh: '根据要回答的问题选择结果：测量分布用计数，关联或能量用 Estimator，需要量子态本身时再请求最终态。仅需计数的运行可使用 `result_config={"counts": True, "final_state": False}`。这样不会在结果中保留最终的量子态数组，但模拟执行过程中仍需存储量子态。'
@@ -281,4 +281,8 @@
 - id: 72508469d889168a
   en: 'Specialized representations can save much more than runtime tuning. For linear optics, `LOSimulator` uses fixed-photon states by default: four photons in twelve modes require just 1,365 amplitudes. See [Simulate larger interferometers](linear-optics.md#simulate-larger-interferometers). For physical models, first [choose a simulation or emulation approach](execution-models.md); extra physical levels and pulse integration change the cost of the problem.'
   zh: 专用表示方式带来的节省可能远大于运行时调优。在线性光学中，`LOSimulator` 默认使用固定光子数态：十二个模式中的四个光子只需 1,365 个振幅。参见[模拟更大的干涉仪](linear-optics.md#simulate-larger-interferometers)。对于物理模型，先[选择模拟与仿真方式](execution-models.md)；额外的物理能级和脉冲积分都会改变问题的计算开销。
+  status: machine
+- id: acd5d29334481c1f
+  en: 'For example, 20 qubits need about 16 MiB for a complex128 statevector alone. A density matrix of the same system needs about 16 TiB. Temporary arrays add to these storage costs. For noisy simulations, this makes statevector trajectories useful at sizes where a density matrix is too large; the tradeoff is sampling uncertainty. Below 10 qubits the balance reverses: a density matrix is still small, and one density-matrix run with noise channels is usually faster than the many statevector trajectories needed for comparable precision. The atom-array simulator is an exception; see its [API reference](../api/simulators/atom-array.md).'
+  zh: 例如，20 个量子比特仅存储 complex128 态矢量就需要约 16 MiB，而同一系统的密度矩阵需要约 16 TiB。临时数组还会增加内存开销。因此，在密度矩阵过大的含噪模拟中，态矢量轨迹仍可用于更大规模的系统，代价是引入采样不确定度。少于 10 个量子比特时，情况则相反：密度矩阵仍然很小，含噪声信道的一次密度矩阵运行，通常比达到相近精度所需的大量态矢量轨迹更快。原子阵列模拟器是个例外，见其 [API 参考](../api/simulators/atom-array.md)。
   status: machine

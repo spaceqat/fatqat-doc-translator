@@ -134,3 +134,7 @@
   en: Use [Hamiltonian-level emulation](hamiltonian-emulation.md) to study how noise accumulates during pulses and idle periods. Start with the [pulse-emulator configuration example](../api/noise.md#during-pulse-evolution) for a rate-based model. The [backend support table](../api/noise/backend-support.md#noise-backend-support) lists available noise forms, and the [NoiseModel API](../api/noise/model.md) explains how to select operations and targets.
   zh: 想研究噪声如何在脉冲和空闲时段累积，可以用[哈密顿量仿真](hamiltonian-emulation.md)。[脉冲仿真器的配置示例](../api/noise.md#during-pulse-evolution)演示了怎样设置速率。[后端支持表](../api/noise/backend-support.md#noise-backend-support)列出可用的噪声形式，[NoiseModel API](../api/noise/model.md)介绍怎样选择操作和目标。
   status: machine
+- id: 6aa29838666113d1
+  en: For circuits with fewer than 10 qubits, such as this Bell pair, prefer the density matrix. Applying each channel once to a small density matrix is usually faster than sampling the many trajectories needed for the same precision.
+  zh: 对于少于 10 个量子比特的线路，例如这里的 Bell 对，优先使用密度矩阵。对小型密度矩阵逐一施加各个信道，通常比为达到相同精度而采样大量轨迹更快。
+  status: machine

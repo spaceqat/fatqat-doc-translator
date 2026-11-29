@@ -13,11 +13,11 @@
 - id: ede568490dc3b75f
   en: '`runtime="numpy"` avoids compilation startup for this small circuit. [Performance and scaling](performance.md) explains when to compare it with the Numba runtime.'
   ko: 이처럼 작은 회로에서는 `runtime="numpy"`를 사용하면 첫 컴파일을 기다리지 않아도 됩니다. Numba를 비교해 볼 시점은 [성능 최적화](performance.md)를 참고하세요.
-  status: machine
+  status: retired
 - id: c45fefffd021a124
   en: To use NumPy for matrix simulation throughout a script or notebook, set the default before creating simulators. The initial default is Numba.
   ko: 스크립트나 노트북 전체의 행렬 시뮬레이션에 NumPy를 사용하려면 시뮬레이터를 만들기 전에 기본값을 설정하세요. 초기 기본값은 Numba입니다.
-  status: machine
+  status: retired
 - id: e76a237faf9235da
   en: Choose a simulation method
   ko: 시뮬레이션 방법 선택하기
@@ -89,4 +89,8 @@
 - id: 853f7e107c87ef22
   en: For more sweep options, see the [Simulator API](../api/simulator.md).
   ko: 매개변수 스윕의 추가 옵션은 [Simulator API](../api/simulator.md)를 참고하세요.
+  status: machine
+- id: 2b1f5bf56bab1aa9
+  en: 'For small circuits with noise channels, fewer than 10 qubits, use `density_matrix`. A single density-matrix run applies each channel exactly, which is usually faster than sampling enough statevector trajectories for a comparable result. Statevector trajectories pay off for larger circuits, where the density matrix becomes too large to store. The same holds for superconducting device profiles. The atom-array simulator is the exception: keep `statevector` there, as described in its [API reference](../api/simulators/atom-array.md).'
+  ko: 잡음 채널이 있고 큐비트가 10개 미만인 작은 회로에서는 `density_matrix`를 사용하세요. 밀도 행렬 실행 한 번으로 각 채널을 정확하게 적용할 수 있으며, 비슷한 결과를 얻을 만큼 상태 벡터 궤적을 샘플링하는 것보다 보통 빠릅니다. 상태 벡터 궤적은 밀도 행렬이 너무 커서 저장할 수 없는 큰 회로에서 유리합니다. 초전도 장치 프로필에도 같은 원리가 적용됩니다. 원자 배열 시뮬레이터는 예외입니다. 해당 [API 참고 문서](../api/simulators/atom-array.md)의 설명처럼 `statevector`를 유지하세요.
   status: machine

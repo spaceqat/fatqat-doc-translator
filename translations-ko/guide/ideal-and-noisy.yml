@@ -90,3 +90,7 @@
   en: Use [Hamiltonian-level emulation](hamiltonian-emulation.md) to study how noise accumulates during pulses and idle periods. Start with the [pulse-emulator configuration example](../api/noise.md#during-pulse-evolution) for a rate-based model. The [backend support table](../api/noise/backend-support.md#noise-backend-support) lists available noise forms, and the [NoiseModel API](../api/noise/model.md) explains how to select operations and targets.
   ko: 펄스가 작용하는 구간과 유휴 구간에 노이즈가 어떻게 누적되는지 보려면 [해밀토니안 에뮬레이션](hamiltonian-emulation.md)을 사용하세요. [펄스 에뮬레이터 설정 예제](../api/noise.md#during-pulse-evolution)에서 비율을 지정하는 방법을 확인할 수 있습니다. [백엔드 지원 표](../api/noise/backend-support.md#noise-backend-support)는 사용할 수 있는 노이즈 형태를, [NoiseModel API](../api/noise/model.md)는 연산과 대상을 선택하는 방법을 설명합니다.
   status: machine
+- id: 6aa29838666113d1
+  en: For circuits with fewer than 10 qubits, such as this Bell pair, prefer the density matrix. Applying each channel once to a small density matrix is usually faster than sampling the many trajectories needed for the same precision.
+  ko: 이 Bell 쌍처럼 큐비트가 10개 미만인 회로에서는 밀도 행렬을 우선 사용하세요. 작은 밀도 행렬에 각 채널을 한 번씩 적용하는 편이 같은 정밀도를 얻기 위해 많은 궤적을 샘플링하는 것보다 보통 빠릅니다.
+  status: machine

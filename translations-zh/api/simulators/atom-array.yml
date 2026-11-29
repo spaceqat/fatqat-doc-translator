@@ -201,7 +201,7 @@
 - id: 4adbd367de87e2cf
   en: The program declares the number of sites. Quantum registers must contain qubits, and a [`GridRegister`][fatqat.GridRegister] maps to consecutive integer labels, just like other registers. Use `statevector` or `density_matrix` to evolve the state.
   zh: 程序声明的量子比特数就是阵列的位置数。量子寄存器的成员必须是量子比特。[`GridRegister`][fatqat.GridRegister] 与其他寄存器一样，按声明顺序映射到连续的整数编号。量子态可以用 `statevector` 或 `density_matrix` 演化。
-  status: machine
+  status: retired
 - id: 1d599b32da5a9688
   en: The native gates are `RX`, `RY`, `RZ`, and `CZ`. To extend them, add rules to the copy returned by [`implementation_map`][fatqat.simulator.AtomArraySimulator.implementation_map] and pass it to the constructor.
   zh: 原生门包括 `RX`、`RY`、`RZ` 和 `CZ`。要添加其他门，可以在 [`implementation_map`][fatqat.simulator.AtomArraySimulator.implementation_map] 返回的副本中加入规则，再将它传给构造函数。
@@ -281,4 +281,8 @@
 - id: 0f58d1acc9f25572
   en: With the Numba runtime and `statevector`, counts-only runs with several shots, including those with `Put` and `Loss`, accept `shot_parallelism="threads"`.
   zh: 使用 Numba 运行时和 `statevector` 时，仅返回计数的多次 shot 运行支持 `shot_parallelism="threads"`，包括含有 `Put` 和 `Loss` 的运行。
+  status: machine
+- id: ad45fee01f900e6b
+  en: 'The program declares the number of sites. Quantum registers must contain qubits, and a [`GridRegister`][fatqat.GridRegister] maps to consecutive integer labels, just like other registers. Use `statevector` or `density_matrix` to evolve the state. Prefer `statevector`, including for noisy programs on a few atoms. Loss makes the atom array different from other simulators: whether an atom is still present is classical information that changes from shot to shot, and a lost atom must skip every later gate. A single density matrix cannot hold this mixture of occupancy patterns, so the simulator samples loss and evolves one state per shot under either method. Since shots are sampled anyway, a statevector trajectory is the cheaper choice; a density matrix would add cost without removing sampling. The simulator tracks occupancy per shot for every atom-array program, so the same holds without `Loss`.'
+  zh: 程序声明位置数量。量子寄存器必须由量子比特组成；[`GridRegister`][fatqat.GridRegister] 与其他寄存器一样，映射到连续的整数标号。使用 `statevector` 或 `density_matrix` 演化量子态。优先选择 `statevector`，即使程序只涉及少量原子且包含噪声也是如此。原子丢失使原子阵列与其他模拟器有所不同：原子是否仍在某个位置是经典信息，每次 shot 都可能不同，而丢失的原子必须跳过之后的所有量子门。单个密度矩阵无法容纳这些占据模式的混合，因此无论采用哪种方法，模拟器都会采样原子丢失，并在每次 shot 中演化一个量子态。既然仍需逐次采样，态矢量轨迹的开销就更低；使用密度矩阵只会增加开销，并不能消除采样。模拟器对所有原子阵列程序都逐次跟踪占据情况，因此即使没有 `Loss`，这一结论也成立。
   status: machine

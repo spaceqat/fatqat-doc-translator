@@ -113,7 +113,7 @@
 - id: 4adbd367de87e2cf
   en: The program declares the number of sites. Quantum registers must contain qubits, and a [`GridRegister`][fatqat.GridRegister] maps to consecutive integer labels, just like other registers. Use `statevector` or `density_matrix` to evolve the state.
   ko: 프로그램에 선언된 큐비트 수가 배열의 사이트 수를 정합니다. 양자 레지스터에는 큐비트를 사용합니다. [`GridRegister`][fatqat.GridRegister]도 다른 레지스터와 마찬가지로 연속된 정수 번호에 매핑됩니다. 상태 진화에는 `statevector` 또는 `density_matrix`를 사용합니다.
-  status: machine
+  status: retired
 - id: 1d599b32da5a9688
   en: The native gates are `RX`, `RY`, `RZ`, and `CZ`. To extend them, add rules to the copy returned by [`implementation_map`][fatqat.simulator.AtomArraySimulator.implementation_map] and pass it to the constructor.
   ko: 네이티브 게이트는 `RX`, `RY`, `RZ`, `CZ`입니다. 다른 게이트를 추가하려면 [`implementation_map`][fatqat.simulator.AtomArraySimulator.implementation_map]이 반환한 사본에 규칙을 등록한 뒤 생성자에 전달합니다.
@@ -193,4 +193,8 @@
 - id: 0f58d1acc9f25572
   en: With the Numba runtime and `statevector`, counts-only runs with several shots, including those with `Put` and `Loss`, accept `shot_parallelism="threads"`.
   ko: Numba 런타임과 `statevector`를 사용할 때, 카운트만 반환하는 여러 샷의 실행은 `shot_parallelism="threads"`를 지원합니다. `Put`과 `Loss`가 포함된 실행도 해당됩니다.
+  status: machine
+- id: ad45fee01f900e6b
+  en: 'The program declares the number of sites. Quantum registers must contain qubits, and a [`GridRegister`][fatqat.GridRegister] maps to consecutive integer labels, just like other registers. Use `statevector` or `density_matrix` to evolve the state. Prefer `statevector`, including for noisy programs on a few atoms. Loss makes the atom array different from other simulators: whether an atom is still present is classical information that changes from shot to shot, and a lost atom must skip every later gate. A single density matrix cannot hold this mixture of occupancy patterns, so the simulator samples loss and evolves one state per shot under either method. Since shots are sampled anyway, a statevector trajectory is the cheaper choice; a density matrix would add cost without removing sampling. The simulator tracks occupancy per shot for every atom-array program, so the same holds without `Loss`.'
+  ko: 프로그램에서 사이트 수를 선언합니다. 양자 레지스터는 큐비트로 구성되어야 하며, [`GridRegister`][fatqat.GridRegister]도 다른 레지스터처럼 연속된 정수 레이블에 매핑됩니다. 상태를 변화시키려면 `statevector` 또는 `density_matrix`를 사용하세요. 원자가 몇 개뿐이고 잡음이 있는 프로그램에서도 `statevector`를 우선 선택하세요. 원자 손실 때문에 원자 배열은 다른 시뮬레이터와 다릅니다. 원자가 아직 남아 있는지는 샷마다 달라지는 고전 정보이며, 사라진 원자는 이후의 모든 게이트를 건너뛰어야 합니다. 하나의 밀도 행렬로는 이러한 점유 패턴의 혼합을 담을 수 없으므로, 시뮬레이터는 어느 방법을 쓰든 손실을 샘플링하고 샷마다 상태 하나를 변화시킵니다. 어차피 샷을 샘플링해야 하므로 상태 벡터 궤적의 비용이 더 낮습니다. 밀도 행렬을 사용하면 샘플링은 그대로 남고 비용만 늘어납니다. 시뮬레이터는 모든 원자 배열 프로그램에서 샷마다 점유 상태를 추적하므로 `Loss`가 없어도 마찬가지입니다.
   status: machine
