@@ -86,3 +86,11 @@
   en: '[Custom gate pulses](pulse-control/gate-realization.md) let you specify the physical controls that implement a gate. The [emulator pages](emulators/index.md) describe the built-in gate-to-pulse maps.'
   zh: 想指定一个门由哪些物理控制信号实现，可以用[自定义门脉冲](pulse-control/gate-realization.md)。内置的门到脉冲映射见[仿真器页面](emulators/index.md)。
   status: machine
+- id: 6e075bb18635c644
+  en: Program files
+  zh: Program 文件
+  status: machine
+- id: bc7be77865dfbe1c
+  en: '[`Program.to_json()`][fatqat.Program.to_json] and [`Program.from_json()`][fatqat.Program.from_json] save and load programs in FatQat''s [native format](program-files.md). The schema may change between releases.'
+  zh: '[`Program.to_json()`][fatqat.Program.to_json] 和 [`Program.from_json()`][fatqat.Program.from_json] 使用 FatQat 的[原生格式](program-files.md)保存和加载程序。格式结构可能随版本变化。'
+  status: machine

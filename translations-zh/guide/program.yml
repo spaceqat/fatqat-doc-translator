@@ -286,3 +286,15 @@
   en: '[`Program`][fatqat.Program] is the object used to describe a quantum computation in FatQat. If you are used to a `Circuit` class, this is FatQat''s broader equivalent: it can contain circuit gates, measurements, classical conditions, symbolic parameters, qubits and qudits, and direct physical controls.'
   zh: '[`Program`][fatqat.Program] 是 FatQat 中用于描述量子计算的对象。如果你熟悉其他工具中的 `Circuit` 类，可以从这个概念来理解 Program。不过，Program 能表达的不只是量子门，还包括测量、经典条件、符号参数、量子比特和 qudit，以及直接的物理控制。'
   status: machine
+- id: cd70177990b242f9
+  en: Save and reload a Program
+  zh: 保存和重新加载 Program
+  status: machine
+- id: 3ea53e35b867f792
+  en: '[`to_json`][fatqat.Program.to_json] writes a Program as JSON text, and [`Program.from_json`][fatqat.Program.from_json] reads it back. Unlike OpenQASM export, nothing is lost: qudit registers, custom operations, conditions, and unbound parameters all come back. Pass your parameter objects when loading so you can bind the restored Program with them:'
+  zh: '[`to_json`][fatqat.Program.to_json] 将 Program 写成 JSON 文本，[`Program.from_json`][fatqat.Program.from_json] 则将其读回。与导出为 OpenQASM 不同，这种方式不会丢失任何内容：qudit 寄存器、自定义 Operation、条件和未绑定参数都能恢复。加载时传入自己的参数对象，就可以用这些对象为恢复后的 Program 绑定参数值：'
+  status: machine
+- id: ab034ebfe655347b
+  en: To keep a Program in a file, write the text with `Path("program.json").write_text(text)` and read it back with `read_text()`. A custom operation is saved by its module and class name, so the package that defines it must be installed where you load the file. See [Program files](../api/program-files.md) for details.
+  zh: 要将 Program 保存在文件中，用 `Path("program.json").write_text(text)` 写入文本，再用 `read_text()` 读回。自定义 Operation 按模块名和类名保存，因此加载文件的环境中必须安装定义该类的包。详见 [Program 文件](../api/program-files.md)。
+  status: machine

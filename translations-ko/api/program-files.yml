@@ -1,0 +1,28 @@
+- id: 534ca7c238e295f7
+  en: '[`Program.to_json()`][fatqat.Program.to_json] saves a program as JSON text, and [`Program.from_json()`][fatqat.Program.from_json] loads it again. The text keeps everything the program holds, including qudit and grid registers, custom and pulse operations, conditions, unbound parameters, and metadata. Noise models and backends are chosen when you run a program, so they are not saved.'
+  ko: '[`Program.to_json()`][fatqat.Program.to_json]은 프로그램을 JSON 텍스트로 저장하고, [`Program.from_json()`][fatqat.Program.from_json]은 이를 다시 불러옵니다. 텍스트에는 큐디트(qudit, 다준위 양자 시스템) 레지스터와 격자 레지스터, 사용자 정의 연산과 펄스 연산, 조건, 바인딩되지 않은 매개변수, 메타데이터 등 프로그램의 모든 내용이 보존됩니다. 노이즈 모델과 백엔드는 프로그램을 실행할 때 선택하므로 저장하지 않습니다.'
+  status: machine
+- id: 002b0189e5502aeb
+  en: The format is experimental. A file written by one FatQat release may not load in a later release until the format is declared stable.
+  ko: 이 형식은 실험 단계입니다. 형식이 안정화되었다고 선언되기 전까지는 특정 FatQat 릴리스에서 저장한 파일을 이후 릴리스에서 불러오지 못할 수 있습니다.
+  status: machine
+- id: 854ed725fe1e5d9f
+  en: Custom operations need no setup. FatQat saves each one by its module and class name together with its fields, and imports that module when loading. The class must be a dataclass defined at module level, and its package must be installed where you load the file.
+  ko: 사용자 정의 연산에는 별도 설정이 필요하지 않습니다. FatQat은 각 연산의 모듈 이름, 클래스 이름, 필드를 저장하고, 불러올 때 해당 모듈을 임포트합니다. 클래스는 모듈 최상위 수준에 정의된 dataclass여야 하며, 파일을 불러오는 환경에 해당 패키지가 설치되어 있어야 합니다.
+  status: machine
+- id: b42661ba992699f1
+  en: If you add a field with a default value to a class, older files still load and use the default. Renaming or moving the class, or removing a field, stops older files from loading.
+  ko: 클래스에 기본값이 있는 필드를 추가하면 이전 파일도 불러올 수 있으며, 새 필드에는 기본값을 사용합니다. 클래스를 이름 변경하거나 다른 위치로 옮기거나 필드를 삭제하면 이전 파일을 불러올 수 없습니다.
+  status: machine
+- id: 8d838f440ec884cb
+  en: Loading imports the modules a file names, so only load files from sources you trust.
+  ko: 파일을 불러올 때 파일에 지정된 모듈을 임포트하므로 신뢰할 수 있는 출처의 파일만 불러오세요.
+  status: machine
+- id: e68b36b17cbd9908
+  en: Parameters
+  ko: 매개변수
+  status: machine
+- id: 528cf2b55cfcfb13
+  en: Parameters that were the same object when saved are the same object after loading, with the same names. Pass your own [`Parameter`][fatqat.Parameter] or [`ParameterVector`][fatqat.ParameterVector] objects as `parameters` to bind the loaded program with them.
+  ko: 저장할 때 같은 객체였던 매개변수는 불러온 뒤에도 같은 객체를 공유하며 이름도 유지됩니다. 직접 만든 [`Parameter`][fatqat.Parameter] 또는 [`ParameterVector`][fatqat.ParameterVector] 객체를 `parameters`로 전달하면 이 객체들로 불러온 프로그램의 매개변수를 바인딩할 수 있습니다.
+  status: machine
