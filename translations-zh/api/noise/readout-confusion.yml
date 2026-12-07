@@ -69,8 +69,12 @@
 - id: 9c1b32913e5dabe8
   en: For target selectors and overlapping rules, see [`NoiseModel.add()`][fatqat.NoiseModel.add].
   zh: 目标怎么选、规则重叠时怎么处理，见 [`NoiseModel.add()`][fatqat.NoiseModel.add]。
-  status: machine
+  status: retired
 - id: d86536de3c6504c8
   en: The built-in pulse emulators report binary digits, so they require a `2 x 2` matrix. [`TransmonEmulator`][fatqat.emulator.TransmonEmulator] reports either excited level as `1` before readout confusion is applied.
   zh: 内置的脉冲仿真器报告二进制数值，所以需要 `2 x 2` 矩阵。[`TransmonEmulator`][fatqat.emulator.TransmonEmulator] 会先把两个激发能级都记为 `1`，再施加读出混淆。
+  status: machine
+- id: 2046845ff46e1f13
+  en: The reference `q[0]` follows the first logical qubit. A string such as `"q0"` selects a physical device label and requires a layout with that label. For target selectors and overlapping rules, see [`NoiseModel.add()`][fatqat.NoiseModel.add].
+  zh: 引用 `q[0]` 跟随第一个逻辑量子比特。`"q0"` 这样的字符串则选择设备上的物理标签，要求布局中包含该标签。目标选择方式和规则重叠时的行为，见 [`NoiseModel.add()`][fatqat.NoiseModel.add]。
   status: machine

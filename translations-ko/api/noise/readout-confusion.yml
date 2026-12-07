@@ -69,8 +69,12 @@
 - id: 9c1b32913e5dabe8
   en: For target selectors and overlapping rules, see [`NoiseModel.add()`][fatqat.NoiseModel.add].
   ko: 대상 선택과 규칙이 겹치는 경우는 [`NoiseModel.add()`][fatqat.NoiseModel.add]를 참고하세요.
-  status: machine
+  status: retired
 - id: d86536de3c6504c8
   en: The built-in pulse emulators report binary digits, so they require a `2 x 2` matrix. [`TransmonEmulator`][fatqat.emulator.TransmonEmulator] reports either excited level as `1` before readout confusion is applied.
   ko: 내장 펄스 에뮬레이터는 이진 값을 보고하므로 `2 x 2` 행렬이 필요합니다. [`TransmonEmulator`][fatqat.emulator.TransmonEmulator]는 두 들뜬 준위를 모두 `1`로 변환한 뒤 판독 혼동을 적용합니다.
+  status: machine
+- id: 2046845ff46e1f13
+  en: The reference `q[0]` follows the first logical qubit. A string such as `"q0"` selects a physical device label and requires a layout with that label. For target selectors and overlapping rules, see [`NoiseModel.add()`][fatqat.NoiseModel.add].
+  ko: 참조 `q[0]`은 첫 번째 논리 큐비트를 따라갑니다. `"q0"` 같은 문자열은 장치의 물리적 레이블을 선택하므로 해당 레이블을 포함하는 레이아웃이 필요합니다. 대상 선택자와 규칙이 겹칠 때의 동작은 [`NoiseModel.add()`][fatqat.NoiseModel.add]를 참고하세요.
   status: machine
