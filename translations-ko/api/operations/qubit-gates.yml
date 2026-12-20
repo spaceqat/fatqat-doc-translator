@@ -297,4 +297,8 @@
 - id: 9ec1fdaef668d292
   en: '| [`CPhase`][fatqat.operations.CPhase] `(theta)` | `(control, target)` scalars or compatible views | Multiplies $\lvert 11\rangle$ by $e^{i\theta}$. |'
   ko: '| [`CPhase`][fatqat.operations.CPhase] `(theta)` | `(control, target)` 스칼라 또는 호환되는 뷰 | $\lvert 11\rangle$에 $e^{i\theta}$를 곱합니다. |'
+  status: retired
+- id: 96f22f910cad06e8
+  en: '| [`CPhase`][fatqat.operations.CPhase] `(theta)` | `(control, target)` scalars or views of equal length | Multiplies $\lvert 11\rangle$ by $e^{i\theta}$. |'
+  ko: '| [`CPhase`][fatqat.operations.CPhase] `(theta)` | `(control, target)` 스칼라 또는 길이가 같은 뷰 | $\lvert 11\rangle$에 $e^{i\theta}$를 곱합니다. |'
   status: machine

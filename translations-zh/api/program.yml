@@ -245,7 +245,7 @@
 - id: 5201fcc61089c8bf
   en: '| [`RegisterView`](registers.md#fatqat.RegisterView) | `add()` with gates that support views, or `Put` | A single-target gate acts on each selected slot. A multi-target gate uses one slot from each view at each position. `Put` takes one view as its complete target collection. |'
   zh: '| [`RegisterView`](registers.md#fatqat.RegisterView) | `add()` 中支持视图的门，以及 `Put` | 单目标门逐个作用于选中的成员；多目标门从各个视图中取出位置相同的成员，组成一组目标。`Put` 用一个视图指定全部目标。 |'
-  status: machine
+  status: retired
 - id: a83fb3b74c63712f
   en: 'For a controlled gate, list controls before targets. For a [`PulseOperation`][fatqat.operations.PulseOperation], omit `targets`: the pulse channels specify the physical resources directly.'
   zh: 受控门的参数顺序是先控制位，再目标位。添加 [`PulseOperation`][fatqat.operations.PulseOperation] 时不传 `targets`，因为脉冲通道直接指定要驱动的物理资源。
@@ -257,4 +257,12 @@
 - id: 78993adbf627c394
   en: Helpers
   zh: 辅助接口
+  status: machine
+- id: 645235cac6861726
+  en: '| [`RegisterView`](registers.md#fatqat.RegisterView) | `add()`, `measure()` | A single-target gate acts on each selected slot. A multi-target gate uses one slot from each view at each position. An operation with a variable number of targets, such as `Reset`, takes one view as its complete target collection. `measure()` writes each selected slot to the output at the same position. |'
+  zh: '| [`RegisterView`](registers.md#fatqat.RegisterView) | `add()`, `measure()` | 单目标门逐个作用于选中的成员。多目标门从每组选择的相同位置各取一个成员。`Reset` 等目标数量可变的 Operation 将一组选择作为完整的目标集合。`measure()` 将每个选中成员的测量结果写入对应位置的输出。 |'
+  status: machine
+- id: 1cc7fd34e09f6d54
+  en: Values per element
+  zh: 为每个成员指定数值
   status: machine

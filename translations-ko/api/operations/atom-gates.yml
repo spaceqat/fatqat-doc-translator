@@ -21,11 +21,11 @@
 - id: 885cbfdeb0c6ed58
   en: '| [`Pair`][fatqat.operations.Pair] | Exactly two scalars | Adds their undirected connectivity edge; repeated pairing is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
   ko: '| [`Pair`][fatqat.operations.Pair] | 정확히 두 스칼라 | 무방향 연결을 추가합니다. 이미 페어링되어 있으면 아무 일도 하지 않습니다. | 거부. | [`Loss`][fatqat.noise.Loss] 또는 지원되는 유한 채널. |'
-  status: machine
+  status: retired
 - id: a74e9835c25bffd8
   en: '| [`Unpair`][fatqat.operations.Unpair] | Exactly two scalars | Removes their edge; removing an absent edge is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
   ko: '| [`Unpair`][fatqat.operations.Unpair] | 정확히 두 스칼라 | 연결을 제거합니다. 연결이 없으면 아무 일도 하지 않습니다. | 거부. | [`Loss`][fatqat.noise.Loss] 또는 지원되는 유한 채널. |'
-  status: machine
+  status: retired
 - id: d80ea607936e7baf
   en: Every declared site starts empty on each shot. `Put` is the only operation that loads an atom, and a later `Put` can refill a lost site. Until a site is loaded, supported gates and reset have no effect there, and measurement reports `2`. Native-gate and pairing checks still run first, so an empty site cannot conceal an unsupported gate or unpaired `CZ`.
   ko: 각 샷에서 선언된 모든 사이트는 비어 있는 상태로 시작합니다. 원자를 로딩하는 연산은 `Put`뿐이며, 원자를 잃은 사이트도 나중에 `Put`으로 다시 채울 수 있습니다. 로딩 전에는 지원되는 게이트와 리셋이 그 사이트에 영향을 주지 않고 측정은 `2`를 보고합니다. 다만 네이티브 게이트와 페어링 검사는 먼저 수행하므로, 빈 사이트라고 해서 지원되지 않는 게이트나 페어링되지 않은 `CZ`가 허용되지는 않습니다.
@@ -49,4 +49,12 @@
 - id: 44fa4a6ad3f2fdc2
   en: 'Sites start empty by default. An empty site does not bypass gate or pairing checks: an unsupported gate or unpaired `CZ` still fails validation. See [AtomArraySimulator](../simulators/atom-array.md) for occupancy, measurement and noise behavior across a run.'
   ko: 기본적으로 모든 사이트는 비어 있습니다. 빈 사이트에도 게이트 지원 여부와 짝 지정 규칙을 적용하므로, 지원하지 않는 게이트나 짝을 지정하지 않은 `CZ`는 검사를 통과하지 못합니다. 실행 중 원자의 점유 상태, 측정, 노이즈 처리는 [AtomArraySimulator](../simulators/atom-array.md)를 참고하세요.
+  status: machine
+- id: d43f16031e7540af
+  en: '| [`Pair`][fatqat.operations.Pair] | Two scalars, or two views of equal length | Adds their undirected connectivity edge; repeated pairing is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
+  ko: '| [`Pair`][fatqat.operations.Pair] | 스칼라 두 개 또는 길이가 같은 뷰 두 개 | 무방향 연결을 추가합니다. 이미 페어링되어 있으면 아무 일도 하지 않습니다. | 거부. | [`Loss`][fatqat.noise.Loss] 또는 지원되는 유한 채널. |'
+  status: machine
+- id: 40eb984d67054cd6
+  en: '| [`Unpair`][fatqat.operations.Unpair] | Two scalars, or two views of equal length | Removes their edge; removing an absent edge is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
+  ko: '| [`Unpair`][fatqat.operations.Unpair] | 스칼라 두 개 또는 길이가 같은 뷰 두 개 | 연결을 제거합니다. 연결이 없으면 아무 일도 하지 않습니다. | 거부. | [`Loss`][fatqat.noise.Loss] 또는 지원되는 유한 채널. |'
   status: machine

@@ -170,3 +170,11 @@
   en: Registration and run errors
   zh: 注册与运行时的异常
   status: machine
+- id: 52f70ad759c916b6
+  en: Define your own gate
+  zh: 定义自己的量子门
+  status: machine
+- id: d52638341b118597
+  en: 'Inherit from [`Operation`][fatqat.operations.Operation], declare the parameters as dataclass fields, and register a rule that returns the matrix:'
+  zh: 继承 [`Operation`][fatqat.operations.Operation]，将参数声明为 dataclass 字段，再注册返回矩阵的规则：
+  status: machine

@@ -85,7 +85,7 @@
 - id: 9e022cfd98a316ab
   en: Custom operations support direct `run()` calls. Parameter sweeps, operator methods, and expectation calculations require other operation types.
   zh: 自定义操作可以通过 `run()` 直接运行。参数扫描、算符方法和期望值计算需使用其他类型的操作。
-  status: machine
+  status: retired
 - id: eac583f24611c7cf
   en: 'To inspect a final state, use `shots=1` and `result_config={"final_state": True}`. To report counts from a program that has no measurement operations, request `result_config={"counts": True}`.'
   zh: '要读取最终态，可以设 `shots=1`，并传入 `result_config={"final_state": True}`。如果程序没有测量操作，但需要返回计数，请传入 `result_config={"counts": True}`。'
@@ -97,4 +97,12 @@
 - id: e2b1502eff2af87d
   en: The entries below describe how to define an instruction, implement its behavior, and read the state and context passed to it.
   zh: 下面的条目说明如何定义指令、实现它的行为，以及如何读取执行时传入的状态和上下文。
+  status: machine
+- id: 7a2b985b3d17d4b2
+  en: A gate that is a matrix does not need a custom operation. Inherit from [`Operation`][fatqat.operations.Operation] and [register a matrix rule](../implementation.md#define-your-own-gate). Such a gate also works in parameter sweeps, operator methods, and expectation calculations.
+  zh: 可用矩阵表示的量子门不需要使用自定义 Operation。继承 [`Operation`][fatqat.operations.Operation] 并[注册矩阵规则](../implementation.md#define-your-own-gate)即可。这样的门也支持参数扫描、算符方法和期望值计算。
+  status: machine
+- id: d05b0efd9fbdbbf7
+  en: Custom operations support direct `run()` calls, and `run_sweep()` when no custom operation holds a parameter. Operator methods and expectation calculations require other operation types.
+  zh: 自定义 Operation 支持直接调用 `run()`；如果所有自定义 Operation 都不含参数，也支持 `run_sweep()`。算符方法和期望值计算需要使用其他 Operation 类型。
   status: machine

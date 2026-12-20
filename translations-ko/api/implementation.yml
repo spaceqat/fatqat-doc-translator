@@ -150,3 +150,11 @@
   en: Registration and run errors
   ko: 등록 및 실행 오류
   status: machine
+- id: 52f70ad759c916b6
+  en: Define your own gate
+  ko: 직접 게이트 정의하기
+  status: machine
+- id: d52638341b118597
+  en: 'Inherit from [`Operation`][fatqat.operations.Operation], declare the parameters as dataclass fields, and register a rule that returns the matrix:'
+  ko: '[`Operation`][fatqat.operations.Operation]을 상속하고 매개변수를 dataclass 필드로 선언한 뒤, 행렬을 반환하는 규칙을 등록하세요:'
+  status: machine

@@ -49,11 +49,11 @@
 - id: 885cbfdeb0c6ed58
   en: '| [`Pair`][fatqat.operations.Pair] | Exactly two scalars | Adds their undirected connectivity edge; repeated pairing is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
   zh: '| [`Pair`][fatqat.operations.Pair] | 两个单独指定的目标 | 让两个位置配对。已有配对时保持不变。 | 不支持条件 | [`Loss`][fatqat.noise.Loss] 或受支持的单次噪声信道。 |'
-  status: machine
+  status: retired
 - id: a74e9835c25bffd8
   en: '| [`Unpair`][fatqat.operations.Unpair] | Exactly two scalars | Removes their edge; removing an absent edge is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
   zh: '| [`Unpair`][fatqat.operations.Unpair] | 两个单独指定的目标 | 解除两个位置之间的配对。原来没有配对时保持不变。 | 不支持条件 | [`Loss`][fatqat.noise.Loss] 或受支持的单次噪声信道。 |'
-  status: machine
+  status: retired
 - id: d80ea607936e7baf
   en: Every declared site starts empty on each shot. `Put` is the only operation that loads an atom, and a later `Put` can refill a lost site. Until a site is loaded, supported gates and reset have no effect there, and measurement reports `2`. Native-gate and pairing checks still run first, so an empty site cannot conceal an unsupported gate or unpaired `CZ`.
   zh: 每个已声明的位点在每次 shot 中都从空状态开始。`Put` 是唯一装载原子的操作，之后的 `Put` 可以重新填充已丢失原子的位点。在位点被装载之前，受支持的门和复位在该位点没有效果，测量则报告 `2`。原生门检查和配对检查仍会先运行，因此空位点无法掩盖不受支持的门或未配对的 `CZ`。
@@ -73,4 +73,12 @@
 - id: 44fa4a6ad3f2fdc2
   en: 'Sites start empty by default. An empty site does not bypass gate or pairing checks: an unsupported gate or unpaired `CZ` still fails validation. See [AtomArraySimulator](../simulators/atom-array.md) for occupancy, measurement and noise behavior across a run.'
   zh: 默认情况下，各位置都还没有装载原子。位置未装载也要检查门和配对：不支持的门或施加在未配对原子上的 `CZ` 仍会报错。模拟过程中原子的占用状态、测量和噪声行为见 [AtomArraySimulator](../simulators/atom-array.md)。
+  status: machine
+- id: d43f16031e7540af
+  en: '| [`Pair`][fatqat.operations.Pair] | Two scalars, or two views of equal length | Adds their undirected connectivity edge; repeated pairing is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
+  zh: '| [`Pair`][fatqat.operations.Pair] | 两个单独的目标，或两组长度相同的选择 | 让两个位置配对。已有配对时保持不变。 | 不支持条件 | [`Loss`][fatqat.noise.Loss] 或受支持的单次噪声信道。 |'
+  status: machine
+- id: 40eb984d67054cd6
+  en: '| [`Unpair`][fatqat.operations.Unpair] | Two scalars, or two views of equal length | Removes their edge; removing an absent edge is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
+  zh: '| [`Unpair`][fatqat.operations.Unpair] | 两个单独的目标，或两组长度相同的选择 | 解除两个位置之间的配对。原来没有配对时保持不变。 | 不支持条件 | [`Loss`][fatqat.noise.Loss] 或受支持的单次噪声信道。 |'
   status: machine

@@ -233,7 +233,7 @@
 - id: 5201fcc61089c8bf
   en: '| [`RegisterView`](registers.md#fatqat.RegisterView) | `add()` with gates that support views, or `Put` | A single-target gate acts on each selected slot. A multi-target gate uses one slot from each view at each position. `Put` takes one view as its complete target collection. |'
   ko: '| [`RegisterView`](registers.md#fatqat.RegisterView) | 뷰를 지원하는 게이트를 추가하는 `add()`, 또는 `Put` | 대상이 하나인 게이트는 선택한 슬롯 각각에 적용됩니다. 대상이 여럿인 게이트는 각 뷰에서 같은 위치의 슬롯을 하나씩 묶어 적용됩니다. `Put`에는 전체 대상을 뷰 하나로 전달합니다. |'
-  status: machine
+  status: retired
 - id: a83fb3b74c63712f
   en: 'For a controlled gate, list controls before targets. For a [`PulseOperation`][fatqat.operations.PulseOperation], omit `targets`: the pulse channels specify the physical resources directly.'
   ko: 제어 게이트는 제어 비트를 먼저, 대상 비트를 나중에 지정합니다. [`PulseOperation`][fatqat.operations.PulseOperation]을 추가할 때는 펄스 채널이 구동할 물리 자원을 직접 지정하므로 `targets`를 생략합니다.
@@ -245,4 +245,12 @@
 - id: 78993adbf627c394
   en: Helpers
   ko: 보조 API
+  status: machine
+- id: 645235cac6861726
+  en: '| [`RegisterView`](registers.md#fatqat.RegisterView) | `add()`, `measure()` | A single-target gate acts on each selected slot. A multi-target gate uses one slot from each view at each position. An operation with a variable number of targets, such as `Reset`, takes one view as its complete target collection. `measure()` writes each selected slot to the output at the same position. |'
+  ko: '| [`RegisterView`](registers.md#fatqat.RegisterView) | `add()`, `measure()` | 단일 대상 게이트는 선택한 각 원소에 작용합니다. 여러 대상을 받는 게이트는 각 뷰의 같은 위치에서 원소를 하나씩 가져옵니다. `Reset`처럼 대상 수가 가변인 연산은 뷰 하나를 전체 대상 집합으로 받습니다. `measure()`는 선택한 각 원소의 측정 결과를 같은 위치의 출력에 기록합니다. |'
+  status: machine
+- id: 1cc7fd34e09f6d54
+  en: Values per element
+  ko: 원소별 값 지정
   status: machine

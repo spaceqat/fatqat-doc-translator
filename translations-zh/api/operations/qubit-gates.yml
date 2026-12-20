@@ -301,4 +301,8 @@
 - id: 9ec1fdaef668d292
   en: '| [`CPhase`][fatqat.operations.CPhase] `(theta)` | `(control, target)` scalars or compatible views | Multiplies $\lvert 11\rangle$ by $e^{i\theta}$. |'
   zh: '| [`CPhase`][fatqat.operations.CPhase] `(theta)` | `(control, target)`：两个单独的目标，或两组可按位置配对的成员 | 将 $\lvert 11\rangle$ 乘以 $e^{i\theta}$。 |'
+  status: retired
+- id: 96f22f910cad06e8
+  en: '| [`CPhase`][fatqat.operations.CPhase] `(theta)` | `(control, target)` scalars or views of equal length | Multiplies $\lvert 11\rangle$ by $e^{i\theta}$. |'
+  zh: '| [`CPhase`][fatqat.operations.CPhase] `(theta)` | `(control, target)`：单独的目标或长度相同的成组选择 | 将 $\lvert 11\rangle$ 乘以 $e^{i\theta}$。 |'
   status: machine
