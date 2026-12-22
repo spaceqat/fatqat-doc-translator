@@ -316,7 +316,7 @@
   status: machine
 - id: d80bcfb861ed4414
   en: For this Bell state, each shot returns either `00` or `11`, with equal probability. Finite sampling introduces random fluctuations, so the two counts are usually close. A fixed random seed makes the results reproducible. Use `Result.draw()` to plot the counts.
-  zh: 你会发现，结果只有 `00` 和 `11`。对于本例的贝尔态，这两种结果的概率各为一半。由于采样有随机性，实际出现的次数通常接近，但不一定相等。固定随机种子可以让结果便于复现；调用 `Result.draw()`，就能把这些结果画成统计图。
+  zh: 对这个贝尔态，每次采样得到 `00` 或 `11` 的概率各为一半。采样次数有限，两种结果的计数通常接近，但会有随机波动。固定随机种子就能复现结果。用 `Result.draw()` 可以画出两种结果各自出现的次数。
   status: machine
 - id: b2bc2e744ec0933a
   en: Using a coding agent?
@@ -324,5 +324,5 @@
   status: machine
 - id: 89ff93dd48f641ff
   en: Give it the FatQat [agent skill](https://github.com/spaceqat/fatqat/blob/main/skills/README.md), which explains how to write and run FatQat programs. The linked page shows where to copy the skill for each agent.
-  zh: 将 FatQat 的[智能体技能](https://github.com/spaceqat/fatqat/blob/main/skills/README.md)提供给它，其中说明了如何编写和运行 FatQat 程序。链接页面列出了不同智能体所需的技能文件存放位置。
+  zh: 将 FatQat 的[智能体技能](https://github.com/spaceqat/fatqat/blob/main/skills/README.md)复制到编程智能体的技能目录。这份技能说明介绍了如何编写和运行 FatQat 程序。具体复制到哪个目录，取决于你用的智能体，详见链接中的安装说明。
   status: machine

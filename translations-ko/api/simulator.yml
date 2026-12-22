@@ -320,5 +320,5 @@
   status: machine
 - id: 3d9dd3be5890f9fd
   en: With noise channels on fewer than 10 qubits, `density_matrix` is usually faster than `statevector`, which needs many sampled trajectories to reach comparable precision.
-  ko: 큐비트가 10개 미만이고 잡음 채널이 있다면 보통 `density_matrix`가 `statevector`보다 빠릅니다. 상태 벡터로 비슷한 정밀도를 얻으려면 많은 궤적을 샘플링해야 하기 때문입니다.
+  ko: 큐비트가 10개 미만이고 노이즈 채널이 있다면 보통 `density_matrix`가 `statevector`보다 빠릅니다. 상태 벡터로 비슷한 정밀도를 얻으려면 많은 궤적을 샘플링해야 하기 때문입니다.
   status: machine

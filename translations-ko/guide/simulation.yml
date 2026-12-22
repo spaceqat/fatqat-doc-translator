@@ -92,5 +92,5 @@
   status: machine
 - id: 2b1f5bf56bab1aa9
   en: 'For small circuits with noise channels, fewer than 10 qubits, use `density_matrix`. A single density-matrix run applies each channel exactly, which is usually faster than sampling enough statevector trajectories for a comparable result. Statevector trajectories pay off for larger circuits, where the density matrix becomes too large to store. The same holds for superconducting device profiles. The atom-array simulator is the exception: keep `statevector` there, as described in its [API reference](../api/simulators/atom-array.md).'
-  ko: 잡음 채널이 있고 큐비트가 10개 미만인 작은 회로에서는 `density_matrix`를 사용하세요. 밀도 행렬 실행 한 번으로 각 채널을 정확하게 적용할 수 있으며, 비슷한 결과를 얻을 만큼 상태 벡터 궤적을 샘플링하는 것보다 보통 빠릅니다. 상태 벡터 궤적은 밀도 행렬이 너무 커서 저장할 수 없는 큰 회로에서 유리합니다. 초전도 장치 프로필에도 같은 원리가 적용됩니다. 원자 배열 시뮬레이터는 예외입니다. 해당 [API 참고 문서](../api/simulators/atom-array.md)의 설명처럼 `statevector`를 유지하세요.
+  ko: 노이즈 채널이 있고 큐비트가 10개 미만인 작은 회로에서는 `density_matrix`를 사용하세요. 밀도 행렬 실행 한 번으로 각 채널을 정확하게 적용할 수 있으며, 비슷한 결과를 얻을 만큼 상태 벡터 궤적을 샘플링하는 것보다 보통 빠릅니다. 상태 벡터 궤적은 밀도 행렬이 너무 커서 저장할 수 없는 큰 회로에서 유리합니다. 초전도 장치 프로필에도 같은 원리가 적용됩니다. 원자 배열 시뮬레이터는 예외입니다. 해당 [API 레퍼런스](../api/simulators/atom-array.md)의 설명처럼 `statevector`를 유지하세요.
   status: machine

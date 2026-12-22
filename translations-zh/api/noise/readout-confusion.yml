@@ -76,5 +76,5 @@
   status: machine
 - id: 2046845ff46e1f13
   en: The reference `q[0]` follows the first logical qubit. A string such as `"q0"` selects a physical device label and requires a layout with that label. For target selectors and overlapping rules, see [`NoiseModel.add()`][fatqat.NoiseModel.add].
-  zh: 引用 `q[0]` 跟随第一个逻辑量子比特。`"q0"` 这样的字符串则选择设备上的物理标签，要求布局中包含该标签。目标选择方式和规则重叠时的行为，见 [`NoiseModel.add()`][fatqat.NoiseModel.add]。
+  zh: 用 `q[0]` 指定第一个逻辑量子比特，无论它映射到设备上的哪个位置，读出噪声都作用于它。用 `"q0"` 这样的字符串指定的是设备上的物理位置，布局中必须有这个标签。如何选择目标、规则重叠时如何处理，见 [`NoiseModel.add()`][fatqat.NoiseModel.add]。
   status: machine

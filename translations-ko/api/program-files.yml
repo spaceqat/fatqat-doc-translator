@@ -4,7 +4,7 @@
   status: machine
 - id: 002b0189e5502aeb
   en: The format is experimental. A file written by one FatQat release may not load in a later release until the format is declared stable.
-  ko: 이 형식은 실험 단계입니다. 형식이 안정화되었다고 선언되기 전까지는 특정 FatQat 릴리스에서 저장한 파일을 이후 릴리스에서 불러오지 못할 수 있습니다.
+  ko: 파일 형식은 아직 실험 단계입니다. 형식이 안정화되기 전까지는 이전 버전의 FatQat에서 저장한 파일을 새 버전에서 불러오지 못할 수 있습니다.
   status: machine
 - id: 854ed725fe1e5d9f
   en: Custom operations need no setup. FatQat saves each one by its module and class name together with its fields, and imports that module when loading. The class must be a dataclass defined at module level, and its package must be installed where you load the file.
@@ -12,7 +12,7 @@
   status: machine
 - id: b42661ba992699f1
   en: If you add a field with a default value to a class, older files still load and use the default. Renaming or moving the class, or removing a field, stops older files from loading.
-  ko: 클래스에 기본값이 있는 필드를 추가하면 이전 파일도 불러올 수 있으며, 새 필드에는 기본값을 사용합니다. 클래스를 이름 변경하거나 다른 위치로 옮기거나 필드를 삭제하면 이전 파일을 불러올 수 없습니다.
+  ko: 클래스에 기본값이 있는 필드를 추가해도 이전 파일을 불러올 수 있습니다. 이때 새 필드에는 기본값이 들어갑니다. 클래스 이름을 바꾸거나 클래스를 다른 곳으로 옮기거나 필드를 삭제하면 이전 파일을 불러올 수 없습니다.
   status: machine
 - id: 8d838f440ec884cb
   en: Loading imports the modules a file names, so only load files from sources you trust.
@@ -24,5 +24,5 @@
   status: machine
 - id: 528cf2b55cfcfb13
   en: Parameters that were the same object when saved are the same object after loading, with the same names. Pass your own [`Parameter`][fatqat.Parameter] or [`ParameterVector`][fatqat.ParameterVector] objects as `parameters` to bind the loaded program with them.
-  ko: 저장할 때 같은 객체였던 매개변수는 불러온 뒤에도 같은 객체를 공유하며 이름도 유지됩니다. 직접 만든 [`Parameter`][fatqat.Parameter] 또는 [`ParameterVector`][fatqat.ParameterVector] 객체를 `parameters`로 전달하면 이 객체들로 불러온 프로그램의 매개변수를 바인딩할 수 있습니다.
+  ko: 저장 전에 여러 곳에서 같은 매개변수 객체를 참조했다면 불러온 뒤에도 해당 참조들은 하나의 객체를 가리킵니다. 매개변수 이름도 그대로 유지됩니다. 기존 [`Parameter`][fatqat.Parameter] 또는 [`ParameterVector`][fatqat.ParameterVector] 객체로 값을 바인딩하려면 프로그램을 불러올 때 이 객체들을 `parameters`에 전달하세요.
   status: machine

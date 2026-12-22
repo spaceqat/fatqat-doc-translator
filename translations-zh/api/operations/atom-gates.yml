@@ -76,9 +76,9 @@
   status: machine
 - id: d43f16031e7540af
   en: '| [`Pair`][fatqat.operations.Pair] | Two scalars, or two views of equal length | Adds their undirected connectivity edge; repeated pairing is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
-  zh: '| [`Pair`][fatqat.operations.Pair] | 两个单独的目标，或两组长度相同的选择 | 让两个位置配对。已有配对时保持不变。 | 不支持条件 | [`Loss`][fatqat.noise.Loss] 或受支持的单次噪声信道。 |'
+  zh: '| [`Pair`][fatqat.operations.Pair] | 两个标量，或两个等长的 RegisterView | 在两个位置之间添加无向边。重复配对不改变连接关系。 | 不支持条件 | [`Loss`][fatqat.noise.Loss] 或受支持的单次噪声信道。 |'
   status: machine
 - id: 40eb984d67054cd6
   en: '| [`Unpair`][fatqat.operations.Unpair] | Two scalars, or two views of equal length | Removes their edge; removing an absent edge is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
-  zh: '| [`Unpair`][fatqat.operations.Unpair] | 两个单独的目标，或两组长度相同的选择 | 解除两个位置之间的配对。原来没有配对时保持不变。 | 不支持条件 | [`Loss`][fatqat.noise.Loss] 或受支持的单次噪声信道。 |'
+  zh: '| [`Unpair`][fatqat.operations.Unpair] | 两个标量，或两个等长的 RegisterView | 解除两个位置之间的配对。原来没有配对时保持不变。 | 不支持条件 | [`Loss`][fatqat.noise.Loss] 或受支持的单次噪声信道。 |'
   status: machine

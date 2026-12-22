@@ -136,5 +136,5 @@
   status: machine
 - id: 6aa29838666113d1
   en: For circuits with fewer than 10 qubits, such as this Bell pair, prefer the density matrix. Applying each channel once to a small density matrix is usually faster than sampling the many trajectories needed for the same precision.
-  zh: 对于少于 10 个量子比特的线路，例如这里的 Bell 对，优先使用密度矩阵。对小型密度矩阵逐一施加各个信道，通常比为达到相同精度而采样大量轨迹更快。
+  zh: 量子比特少于 10 个时，建议用密度矩阵，例如这里制备贝尔对的线路。此时矩阵很小，每个信道只需施加一次，通常比为达到相同精度而采样大量轨迹更快。
   status: machine

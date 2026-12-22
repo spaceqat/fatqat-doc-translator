@@ -92,5 +92,5 @@
   status: machine
 - id: bc7be77865dfbe1c
   en: '[`Program.to_json()`][fatqat.Program.to_json] and [`Program.from_json()`][fatqat.Program.from_json] save and load programs in FatQat''s [native format](program-files.md). The schema may change between releases.'
-  zh: '[`Program.to_json()`][fatqat.Program.to_json] 和 [`Program.from_json()`][fatqat.Program.from_json] 使用 FatQat 的[原生格式](program-files.md)保存和加载程序。格式结构可能随版本变化。'
+  zh: '[`Program.to_json()`][fatqat.Program.to_json] 和 [`Program.from_json()`][fatqat.Program.from_json] 使用 FatQat 的[原生格式](program-files.md)保存和加载程序。JSON 的字段和结构可能随版本变化。'
   status: machine

@@ -124,5 +124,5 @@
   status: retired
 - id: 67682d25d14a385a
   en: 'Copy `native` and add measurements to the copy. Each qubit starts in zero, so flipping both qubits gives the ideal measurement outcome `11`. Run the same measured Program at sites 0 and 1, with 100 shots each under ideal conditions and with the built-in noise model. The noisy profile uses a density matrix: for a circuit this small, applying the noise channels directly is faster than sampling statevector trajectories.'
-  ko: '`native`를 복사하고 복사본에 측정을 추가하세요. 각 큐비트는 0에서 시작하므로 두 큐비트를 모두 뒤집으면 이상적인 측정 결과는 `11`입니다. 사이트 0과 1에서 측정이 포함된 같은 Program을 실행하되, 이상적인 조건과 내장 잡음 모델을 사용한 조건에서 각각 100샷을 실행하세요. 잡음이 있는 프로필은 밀도 행렬을 사용합니다. 이처럼 작은 회로에서는 잡음 채널을 직접 적용하는 편이 상태 벡터 궤적을 샘플링하는 것보다 빠릅니다.'
+  ko: '`native`를 복사한 뒤 복사본에 측정을 추가하세요. 두 큐비트 모두 0에서 시작하므로 둘 다 뒤집으면 이상적인 측정 결과는 `11`입니다. 측정을 추가한 같은 Program을 사이트 0과 1에서 이상적인 조건으로 100샷, 내장 노이즈 모델로 100샷 실행하세요. 노이즈가 있는 프로필은 밀도 행렬을 사용합니다. 이처럼 작은 회로에서는 노이즈 채널을 직접 적용하는 편이 상태 벡터 궤적을 샘플링하는 것보다 빠릅니다.'
   status: machine

@@ -300,17 +300,17 @@
   status: machine
 - id: f51460c5750fa8ab
   en: Apply one operation to several slots
-  zh: 将同一个 Operation 应用于多个成员
+  zh: 对多个量子比特执行同一操作
   status: machine
 - id: 66e74eb891a38df7
   en: 'Index a quantum register with a slice or a list to select several slots. A gate added on such a selection acts on each selected slot. For a gate with several targets, pass one selection per operand; the gate acts on the slots at each position:'
-  zh: 用切片或列表对量子寄存器取索引，可选中多个成员。向这组选择添加量子门时，门会作用于每个选中的成员。对于多目标门，每个操作数传入一组选择，门会作用于各组中位置相同的成员：
+  zh: 用切片或列表可以一次选中量子寄存器中的多个成员。添加单目标门时，每个选中的成员都会执行一次该门。多目标门的每个操作数都要传入一组成员。门先作用于各组的第一个成员，再作用于各组的第二个成员，依此类推：
   status: machine
 - id: 4551767010b5dbad
   en: The `CZ` acts on slots 0 and 1 and on slots 2 and 3. Selections used together must have the same length and share no slot. The measurement writes slots 0 and 2 to classical slots 0 and 1. See [register selections](../api/registers.md#register-selections) for the accepted forms.
-  zh: '`CZ` 分别作用于成员 0、1 和成员 2、3。一起使用的各组选择必须长度相同，且不能包含重复成员。测量将成员 0、2 的结果分别写入经典成员 0、1。支持的选择形式见[寄存器成员选择](../api/registers.md#register-selections)。'
+  zh: 这里的 `CZ` 作用于两对量子比特，分别是 0 和 1、2 和 3。各组的长度必须相同，同一个量子比特不能重复出现。测量时，量子比特 0 和 2 的结果分别写入经典比特 0 和 1。支持的写法见[选择寄存器成员](../api/registers.md#register-selections)。
   status: machine
 - id: 339d7ca6a24a8215
   en: 'To give each selected slot its own value, wrap the gate type and the values in [`fq.broadcast`][fatqat.broadcast]. Here `RX` turns slot 0 by 0.1 and slot 3 by 0.2:'
-  zh: 要为每个选中成员指定不同的数值，将门类型和这些数值传给 [`fq.broadcast`][fatqat.broadcast]。这里 `RX` 将成员 0 旋转 0.1，将成员 3 旋转 0.2：
+  zh: 要分别指定各个量子比特的旋转角度，可以把门类型和参数值列表传给 [`fq.broadcast`][fatqat.broadcast]。下面的 `RX` 让量子比特 0 旋转 0.1 弧度，让量子比特 3 旋转 0.2 弧度：
   status: machine

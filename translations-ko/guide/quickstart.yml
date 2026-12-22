@@ -272,7 +272,7 @@
   status: machine
 - id: d80bcfb861ed4414
   en: For this Bell state, each shot returns either `00` or `11`, with equal probability. Finite sampling introduces random fluctuations, so the two counts are usually close. A fixed random seed makes the results reproducible. Use `Result.draw()` to plot the counts.
-  ko: 이 벨 상태의 측정 결과는 `00` 또는 `11`이며, 각각의 확률은 절반입니다. 유한한 횟수로 샘플링하면 무작위 변동이 생기므로 두 결과의 횟수는 대체로 비슷합니다. 난수 시드를 고정하면 결과를 재현하기 쉽습니다. `Result.draw()`로 측정 횟수를 그래프로 확인할 수 있습니다.
+  ko: 이 벨 상태를 측정하면 `00`과 `11`이 각각 50%의 확률로 나옵니다. 샷 수가 유한하므로 두 결과가 나온 횟수는 대체로 비슷하지만 무작위로 변동합니다. 난수 시드를 고정하면 결과를 재현할 수 있습니다. `Result.draw()`로 각 결과가 나온 횟수를 그래프로 확인하세요.
   status: machine
 - id: b2bc2e744ec0933a
   en: Using a coding agent?
@@ -280,5 +280,5 @@
   status: machine
 - id: 89ff93dd48f641ff
   en: Give it the FatQat [agent skill](https://github.com/spaceqat/fatqat/blob/main/skills/README.md), which explains how to write and run FatQat programs. The linked page shows where to copy the skill for each agent.
-  ko: FatQat의 [에이전트 스킬](https://github.com/spaceqat/fatqat/blob/main/skills/README.md)을 제공하세요. 이 스킬은 FatQat 프로그램을 작성하고 실행하는 방법을 설명합니다. 링크된 페이지에는 에이전트별로 스킬을 복사할 위치가 나와 있습니다.
+  ko: 코딩 에이전트에 FatQat [스킬](https://github.com/spaceqat/fatqat/blob/main/skills/README.md)을 추가하세요. 이 스킬은 에이전트에 FatQat 프로그램을 작성하고 실행하는 방법을 알려 줍니다. 스킬을 복사할 디렉터리는 링크의 설치 안내에서 에이전트별로 확인할 수 있습니다.
   status: machine

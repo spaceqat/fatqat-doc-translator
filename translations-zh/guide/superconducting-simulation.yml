@@ -124,5 +124,5 @@
   status: retired
 - id: 67682d25d14a385a
   en: 'Copy `native` and add measurements to the copy. Each qubit starts in zero, so flipping both qubits gives the ideal measurement outcome `11`. Run the same measured Program at sites 0 and 1, with 100 shots each under ideal conditions and with the built-in noise model. The noisy profile uses a density matrix: for a circuit this small, applying the noise channels directly is faster than sampling statevector trajectories.'
-  zh: 复制 `native`，并在副本中添加测量。每个量子比特的初态都是零，因此翻转两个量子比特后，理想测量结果为 `11`。在位置 0 和 1 上运行同一个带测量的 Program，分别在理想条件和内置噪声模型下各运行 100 次 shot。含噪设备模型使用密度矩阵：对于这样的小型线路，直接施加噪声信道比采样态矢量轨迹更快。
+  zh: 复制 `native`，在副本中添加测量。两个量子比特的初态都是零，全部翻转后，理想测量结果为 `11`。在设备位置 0 和 1 上运行这个带测量的 Program，先在理想条件下采样 100 次，再用内置噪声模型采样 100 次。含噪设备模型使用密度矩阵，因为对这么小的线路，直接施加噪声信道比采样态矢量轨迹更快。
   status: machine

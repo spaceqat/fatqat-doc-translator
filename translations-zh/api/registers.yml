@@ -216,11 +216,11 @@
   status: machine
 - id: b5f18384b7af1934
   en: 'A grid organizes logical slots. It does not place qubits on a device. Flat indices run across each row, then continue on the next, and indexing a grid with several indices uses these flat indices. For a `GridRegister(2, 3)`, the helpers select these slots:'
-  zh: 网格用于组织逻辑成员，不负责将量子比特放置到设备上。展平索引沿每行递增，再接到下一行；使用多个索引选择网格成员时，也采用这些展平索引。对于 `GridRegister(2, 3)`，辅助方法选中的成员如下：
+  zh: 网格只规定逻辑成员的排列方式，不决定量子比特在设备上的位置。按行从左到右依次编号，一行结束后接着给下一行编号。用多个索引选取网格成员时也用这套编号。以 `GridRegister(2, 3)` 为例，各方法选中的成员如下：
   status: machine
 - id: 43fc3e04b740c679
   en: Immutable, hashable selection returned by indexing a register with several indices and by the quantum-register selection helpers. Its [`register`](#fatqat.RegisterView.register) attribute identifies the selected register. `len(view)` is the number of selected slots, and iterating over a view gives their [`RegisterRef`][fatqat.RegisterRef] values in order. Obtain views by indexing or from register helpers; direct construction is unsupported.
-  zh: 对寄存器使用多个索引或量子寄存器选择辅助方法时返回的不可变、可哈希的成组选择。其 [`register`](#fatqat.RegisterView.register) 属性指明所选成员所属的寄存器。`len(view)` 是选中成员的数量，遍历时会按顺序得到这些成员的 [`RegisterRef`][fatqat.RegisterRef]。请通过索引或寄存器辅助方法获取成组选择，不支持直接创建。
+  zh: 用多个索引选取寄存器成员，或调用量子寄存器的选择方法，都会返回一个不可变、可哈希的对象。它的 [`register`](#fatqat.RegisterView.register) 属性指向这些成员所属的寄存器。`len(view)` 返回选中的成员数，遍历该对象会按顺序得到每个成员的 [`RegisterRef`][fatqat.RegisterRef]。请通过索引或上述方法获取该对象，不支持直接实例化。
   status: machine
 - id: 2227e76a87b0aec2
   en: '**Type:** `fatqat.Register`'

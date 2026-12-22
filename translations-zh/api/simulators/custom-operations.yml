@@ -100,9 +100,9 @@
   status: machine
 - id: 7a2b985b3d17d4b2
   en: A gate that is a matrix does not need a custom operation. Inherit from [`Operation`][fatqat.operations.Operation] and [register a matrix rule](../implementation.md#define-your-own-gate). Such a gate also works in parameter sweeps, operator methods, and expectation calculations.
-  zh: 可用矩阵表示的量子门不需要使用自定义 Operation。继承 [`Operation`][fatqat.operations.Operation] 并[注册矩阵规则](../implementation.md#define-your-own-gate)即可。这样的门也支持参数扫描、算符方法和期望值计算。
+  zh: 只要能用矩阵表示这个门，就无需实现 CustomOperation。继承 [`Operation`][fatqat.operations.Operation] 并[注册矩阵规则](../implementation.md#define-your-own-gate)即可。这样定义的门也可用于参数扫描、算符方法和期望值计算。
   status: machine
 - id: d05b0efd9fbdbbf7
   en: Custom operations support direct `run()` calls, and `run_sweep()` when no custom operation holds a parameter. Operator methods and expectation calculations require other operation types.
-  zh: 自定义 Operation 支持直接调用 `run()`；如果所有自定义 Operation 都不含参数，也支持 `run_sweep()`。算符方法和期望值计算需要使用其他 Operation 类型。
+  zh: 含有 CustomOperation 的程序可以直接调用 `run()` 执行。只要程序中的所有 CustomOperation 都不含参数，也可以调用 `run_sweep()`。算符方法和期望值计算需要使用其他类型的 Operation。
   status: machine

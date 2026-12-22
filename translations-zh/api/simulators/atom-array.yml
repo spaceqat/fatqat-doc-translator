@@ -280,13 +280,13 @@
   status: machine
 - id: 0f58d1acc9f25572
   en: With the Numba runtime and `statevector`, counts-only runs with several shots, including those with `Put` and `Loss`, accept `shot_parallelism="threads"`.
-  zh: 使用 Numba 运行时和 `statevector` 时，仅返回计数的多次 shot 运行支持 `shot_parallelism="threads"`，包括含有 `Put` 和 `Loss` 的运行。
+  zh: 在 Numba 运行时下使用 `statevector`，如果要多次采样且只返回计数，可以设置 `shot_parallelism="threads"` 并行采样。程序中有 `Put` 和 `Loss` 时也可以这样做。
   status: machine
 - id: ad45fee01f900e6b
   en: 'The program declares the number of sites. Quantum registers must contain qubits, and a [`GridRegister`][fatqat.GridRegister] maps to consecutive integer labels, just like other registers. Use `statevector` or `density_matrix` to evolve the state. Prefer `statevector`, including for noisy programs on a few atoms. Loss makes the atom array different from other simulators: whether an atom is still present is classical information that changes from shot to shot, and a lost atom must skip every later gate. A single density matrix cannot hold this mixture of occupancy patterns, so the simulator samples loss and evolves one state per shot under either method. Since shots are sampled anyway, a statevector trajectory is the cheaper choice; a density matrix would add cost without removing sampling. The simulator tracks occupancy per shot for every atom-array program, so the same holds without `Loss`.'
-  zh: 程序声明位置数量。量子寄存器必须由量子比特组成；[`GridRegister`][fatqat.GridRegister] 与其他寄存器一样，映射到连续的整数标号。使用 `statevector` 或 `density_matrix` 演化量子态。优先选择 `statevector`，即使程序只涉及少量原子且包含噪声也是如此。原子丢失使原子阵列与其他模拟器有所不同：原子是否仍在某个位置是经典信息，每次 shot 都可能不同，而丢失的原子必须跳过之后的所有量子门。单个密度矩阵无法容纳这些占据模式的混合，因此无论采用哪种方法，模拟器都会采样原子丢失，并在每次 shot 中演化一个量子态。既然仍需逐次采样，态矢量轨迹的开销就更低；使用密度矩阵只会增加开销，并不能消除采样。模拟器对所有原子阵列程序都逐次跟踪占据情况，因此即使没有 `Loss`，这一结论也成立。
+  zh: 程序声明阵列的格点数。量子寄存器中的每个成员都必须是量子比特。[`GridRegister`][fatqat.GridRegister] 和其他寄存器一样，映射到连续的整数标签。量子态可以用 `statevector` 或 `density_matrix` 演化。即使只有几个原子且存在噪声，也建议用 `statevector`。原因在于原子可能丢失。每个格点上是否还有原子属于经典信息，每次采样的结果可能不同。原子一旦丢失，后续作用于它的门都要跳过。模拟器无法用单个密度矩阵同时表示这些不同的格点占据情况，因此两种方法都要对丢失事件采样，每次采样都要单独演化一个量子态。用密度矩阵并不能省去采样，演化态矢量的开销更小。即使程序中没有 `Loss`，模拟器也会在每次采样时跟踪各格点的占据情况，所以仍建议用态矢量。
   status: machine
 - id: 0343353c92ce2ab9
   en: To pair several atoms at once, pass two [`RegisterView`](../registers.md#fatqat.RegisterView) targets of equal length. `Pair`, `CZ`, and `Unpair` then act on the atoms at each position, with the same result and the same per-pair noise as a loop over single pairs.
-  zh: 要同时为多个原子配对，传入两个长度相同的 [`RegisterView`](../registers.md#fatqat.RegisterView) 作为目标。`Pair`、`CZ` 和 `Unpair` 会作用于两组中位置相同的原子，其结果和每对原子上的噪声都与逐对循环执行相同。
+  zh: 要一次指定多对原子，传入两个等长的 [`RegisterView`](../registers.md#fatqat.RegisterView) 作为目标。两组中顺序相同的原子组成一对。`Pair`、`CZ` 和 `Unpair` 都逐对执行，结果和每对原子受到的噪声与用循环逐对处理时相同。
   status: machine

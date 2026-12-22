@@ -76,5 +76,5 @@
   status: machine
 - id: 2046845ff46e1f13
   en: The reference `q[0]` follows the first logical qubit. A string such as `"q0"` selects a physical device label and requires a layout with that label. For target selectors and overlapping rules, see [`NoiseModel.add()`][fatqat.NoiseModel.add].
-  ko: 참조 `q[0]`은 첫 번째 논리 큐비트를 따라갑니다. `"q0"` 같은 문자열은 장치의 물리적 레이블을 선택하므로 해당 레이블을 포함하는 레이아웃이 필요합니다. 대상 선택자와 규칙이 겹칠 때의 동작은 [`NoiseModel.add()`][fatqat.NoiseModel.add]를 참고하세요.
+  ko: '`q[0]`을 지정하면 첫 번째 논리 큐비트가 장치의 어느 위치에 배치되든 해당 큐비트에 판독 노이즈가 적용됩니다. `"q0"` 같은 문자열은 장치의 물리적 위치를 지정하므로 레이아웃에 해당 레이블이 있어야 합니다. 대상을 지정하는 방법과 규칙이 겹칠 때의 동작은 [`NoiseModel.add()`][fatqat.NoiseModel.add]를 참고하세요.'
   status: machine

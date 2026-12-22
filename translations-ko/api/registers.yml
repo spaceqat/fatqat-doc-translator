@@ -192,11 +192,11 @@
   status: machine
 - id: b5f18384b7af1934
   en: 'A grid organizes logical slots. It does not place qubits on a device. Flat indices run across each row, then continue on the next, and indexing a grid with several indices uses these flat indices. For a `GridRegister(2, 3)`, the helpers select these slots:'
-  ko: '격자는 논리 원소를 조직하며, 큐비트를 장치에 배치하지는 않습니다. 평탄화 인덱스는 각 행을 따라 증가한 뒤 다음 행으로 이어집니다. 여러 인덱스로 격자를 선택할 때도 이 평탄화 인덱스를 사용합니다. `GridRegister(2, 3)`에서 도우미가 선택하는 원소는 다음과 같습니다:'
+  ko: 격자는 논리 원소를 행과 열로 정리할 뿐, 장치에서 큐비트가 놓일 위치를 정하지는 않습니다. 인덱스는 각 행의 왼쪽부터 오른쪽까지 매긴 뒤 다음 행에서 이어 갑니다. 여러 인덱스로 원소를 선택할 때도 이 번호를 씁니다. 다음 표는 `GridRegister(2, 3)`에서 각 메서드가 선택하는 원소를 보여 줍니다.
   status: machine
 - id: 43fc3e04b740c679
   en: Immutable, hashable selection returned by indexing a register with several indices and by the quantum-register selection helpers. Its [`register`](#fatqat.RegisterView.register) attribute identifies the selected register. `len(view)` is the number of selected slots, and iterating over a view gives their [`RegisterRef`][fatqat.RegisterRef] values in order. Obtain views by indexing or from register helpers; direct construction is unsupported.
-  ko: 레지스터에 여러 인덱스를 지정하거나 양자 레지스터 선택 도우미를 호출하면 반환되는 불변이며 해시 가능한 선택 객체입니다. [`register`](#fatqat.RegisterView.register) 속성은 선택한 레지스터를 나타냅니다. `len(view)`는 선택한 원소 수이며, 뷰를 순회하면 각 원소의 [`RegisterRef`][fatqat.RegisterRef]를 순서대로 얻습니다. 인덱싱이나 레지스터 도우미로 뷰를 얻으세요. 직접 생성은 지원하지 않습니다.
+  ko: 레지스터에 여러 인덱스를 지정하거나 양자 레지스터의 선택 메서드를 호출하면 뷰가 반환됩니다. 뷰는 변경할 수 없고 해시할 수 있습니다. [`register`](#fatqat.RegisterView.register) 속성은 선택한 원소가 속한 레지스터를 가리킵니다. `len(view)`는 선택한 원소 수를 반환하며, 뷰를 순회하면 각 원소의 [`RegisterRef`][fatqat.RegisterRef]를 순서대로 얻습니다. 뷰는 인덱싱이나 레지스터 메서드로만 얻을 수 있으며 직접 생성은 지원하지 않습니다.
   status: machine
 - id: 2227e76a87b0aec2
   en: '**Type:** `fatqat.Register`'

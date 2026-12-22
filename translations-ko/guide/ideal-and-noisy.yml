@@ -92,5 +92,5 @@
   status: machine
 - id: 6aa29838666113d1
   en: For circuits with fewer than 10 qubits, such as this Bell pair, prefer the density matrix. Applying each channel once to a small density matrix is usually faster than sampling the many trajectories needed for the same precision.
-  ko: 이 Bell 쌍처럼 큐비트가 10개 미만인 회로에서는 밀도 행렬을 우선 사용하세요. 작은 밀도 행렬에 각 채널을 한 번씩 적용하는 편이 같은 정밀도를 얻기 위해 많은 궤적을 샘플링하는 것보다 보통 빠릅니다.
+  ko: 이 벨 쌍 준비 회로처럼 큐비트가 10개 미만인 회로에서는 밀도 행렬을 권장합니다. 작은 밀도 행렬에 각 채널을 한 번씩 적용하는 편이 같은 정밀도에 필요한 많은 궤적을 샘플링하는 것보다 대체로 빠릅니다.
   status: machine

@@ -192,13 +192,13 @@
   status: machine
 - id: 0f58d1acc9f25572
   en: With the Numba runtime and `statevector`, counts-only runs with several shots, including those with `Put` and `Loss`, accept `shot_parallelism="threads"`.
-  ko: Numba 런타임과 `statevector`를 사용할 때, 카운트만 반환하는 여러 샷의 실행은 `shot_parallelism="threads"`를 지원합니다. `Put`과 `Loss`가 포함된 실행도 해당됩니다.
+  ko: Numba 런타임에서 `statevector`로 여러 샷을 실행하고 카운트만 반환할 때는 `shot_parallelism="threads"`로 샷을 병렬 처리할 수 있습니다. `Put`과 `Loss`가 포함된 프로그램에서도 가능합니다.
   status: machine
 - id: ad45fee01f900e6b
   en: 'The program declares the number of sites. Quantum registers must contain qubits, and a [`GridRegister`][fatqat.GridRegister] maps to consecutive integer labels, just like other registers. Use `statevector` or `density_matrix` to evolve the state. Prefer `statevector`, including for noisy programs on a few atoms. Loss makes the atom array different from other simulators: whether an atom is still present is classical information that changes from shot to shot, and a lost atom must skip every later gate. A single density matrix cannot hold this mixture of occupancy patterns, so the simulator samples loss and evolves one state per shot under either method. Since shots are sampled anyway, a statevector trajectory is the cheaper choice; a density matrix would add cost without removing sampling. The simulator tracks occupancy per shot for every atom-array program, so the same holds without `Loss`.'
-  ko: 프로그램에서 사이트 수를 선언합니다. 양자 레지스터는 큐비트로 구성되어야 하며, [`GridRegister`][fatqat.GridRegister]도 다른 레지스터처럼 연속된 정수 레이블에 매핑됩니다. 상태를 변화시키려면 `statevector` 또는 `density_matrix`를 사용하세요. 원자가 몇 개뿐이고 잡음이 있는 프로그램에서도 `statevector`를 우선 선택하세요. 원자 손실 때문에 원자 배열은 다른 시뮬레이터와 다릅니다. 원자가 아직 남아 있는지는 샷마다 달라지는 고전 정보이며, 사라진 원자는 이후의 모든 게이트를 건너뛰어야 합니다. 하나의 밀도 행렬로는 이러한 점유 패턴의 혼합을 담을 수 없으므로, 시뮬레이터는 어느 방법을 쓰든 손실을 샘플링하고 샷마다 상태 하나를 변화시킵니다. 어차피 샷을 샘플링해야 하므로 상태 벡터 궤적의 비용이 더 낮습니다. 밀도 행렬을 사용하면 샘플링은 그대로 남고 비용만 늘어납니다. 시뮬레이터는 모든 원자 배열 프로그램에서 샷마다 점유 상태를 추적하므로 `Loss`가 없어도 마찬가지입니다.
+  ko: 프로그램에서 사이트 수를 지정합니다. 양자 레지스터는 큐비트로 구성해야 하며, [`GridRegister`][fatqat.GridRegister]도 다른 레지스터와 마찬가지로 연속된 정수 레이블에 매핑됩니다. 양자 상태의 변화를 계산할 때는 `statevector`와 `density_matrix`를 모두 쓸 수 있습니다. 노이즈가 있고 원자가 몇 개뿐이어도 `statevector`를 권장합니다. 원자 배열에서는 원자가 손실될 수 있기 때문입니다. 각 사이트에 원자가 남아 있는지는 샷마다 달라질 수 있는 고전 정보입니다. 원자가 사라지면 이후 그 원자에 작용하는 게이트는 모두 건너뜁니다. 이 시뮬레이터에서는 서로 다른 점유 패턴의 혼합을 밀도 행렬 하나로 표현할 수 없어 두 방법 모두 손실을 샘플링하고 샷마다 양자 상태를 따로 계산합니다. 밀도 행렬을 써도 샘플링이 필요하므로 계산 비용이 낮은 상태 벡터 궤적이 유리합니다. `Loss`가 없어도 시뮬레이터는 샷마다 사이트 점유 상태를 추적하므로 마찬가지로 상태 벡터가 유리합니다.
   status: machine
 - id: 0343353c92ce2ab9
   en: To pair several atoms at once, pass two [`RegisterView`](../registers.md#fatqat.RegisterView) targets of equal length. `Pair`, `CZ`, and `Unpair` then act on the atoms at each position, with the same result and the same per-pair noise as a loop over single pairs.
-  ko: 여러 원자의 짝을 한 번에 지정하려면 길이가 같은 두 [`RegisterView`](../registers.md#fatqat.RegisterView)를 대상으로 전달하세요. `Pair`, `CZ`, `Unpair`는 두 뷰의 같은 위치에 있는 원자들에 작용하며, 개별 쌍을 반복문으로 처리할 때와 결과 및 쌍별 노이즈가 같습니다.
+  ko: 여러 원자 쌍을 한 번에 지정하려면 길이가 같은 [`RegisterView`](../registers.md#fatqat.RegisterView) 두 개를 전달하세요. 두 뷰에서 같은 순서에 있는 원자끼리 짝을 이룹니다. 각 쌍에 `Pair`, `CZ`, `Unpair`를 적용한 결과와 쌍별 노이즈는 반복문으로 한 쌍씩 처리할 때와 같습니다.
   status: machine

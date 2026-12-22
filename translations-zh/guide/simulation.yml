@@ -160,5 +160,5 @@
   status: machine
 - id: 2b1f5bf56bab1aa9
   en: 'For small circuits with noise channels, fewer than 10 qubits, use `density_matrix`. A single density-matrix run applies each channel exactly, which is usually faster than sampling enough statevector trajectories for a comparable result. Statevector trajectories pay off for larger circuits, where the density matrix becomes too large to store. The same holds for superconducting device profiles. The atom-array simulator is the exception: keep `statevector` there, as described in its [API reference](../api/simulators/atom-array.md).'
-  zh: 对于少于 10 个量子比特、含噪声信道的小型线路，使用 `density_matrix`。一次密度矩阵运行即可精确施加每个信道，通常比采样足够多的态矢量轨迹以获得相近结果更快。线路规模更大、密度矩阵大到无法存储时，态矢量轨迹才更有优势。这也适用于超导设备模型。原子阵列模拟器是个例外：应继续使用 `statevector`，具体原因见其 [API 参考](../api/simulators/atom-array.md)。
+  zh: 对于少于 10 个量子比特、含噪声信道的小型线路，使用 `density_matrix`。用密度矩阵模拟一次就能精确施加各个信道。要达到相近的精度，态矢量法需要采样多条轨迹，通常耗时更长。线路规模更大、密度矩阵大到无法存储时，态矢量轨迹更有优势。这也适用于超导设备模型。原子阵列模拟器是个例外：应继续使用 `statevector`，具体原因见其 [API 参考](../api/simulators/atom-array.md)。
   status: machine

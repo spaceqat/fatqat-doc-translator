@@ -144,5 +144,5 @@
   status: retired
 - id: 3d96158b11cf822c
   en: To define your own gate, inherit from [`Operation`][fatqat.operations.Operation] and make it runnable with a [matrix rule](implementation.md#define-your-own-gate) or a [gate pulse](pulse-control/gate-realization.md). For a step that is not a matrix, such as one that also writes classical data, use a [custom operation](simulators/custom-operations.md). Either kind accepts register views like a built-in operation. Use `validate_targets()` to check parameters against the target registers.
-  zh: 要定义自己的量子门，继承 [`Operation`][fatqat.operations.Operation]，再通过[矩阵规则](implementation.md#define-your-own-gate)或[门脉冲](pulse-control/gate-realization.md)提供可执行的实现。如果某一步不能用矩阵表示，例如还需要写入经典数据，则使用[自定义 Operation](simulators/custom-operations.md)。这两种方式都与内置 Operation 一样，接受成组选择的寄存器成员。用 `validate_targets()` 检查参数是否符合目标寄存器的要求。
+  zh: 要定义自己的量子门，继承 [`Operation`][fatqat.operations.Operation]，再通过[矩阵规则](implementation.md#define-your-own-gate)或[门脉冲](pulse-control/gate-realization.md)实现这个门。如果某一步不能用矩阵表示，例如还需要写入经典数据，则使用[自定义操作 CustomOperation](simulators/custom-operations.md)。这两种方式都与内置 Operation 一样，接受成组选择的寄存器成员。用 `validate_targets()` 检查参数是否符合目标寄存器的要求。
   status: machine

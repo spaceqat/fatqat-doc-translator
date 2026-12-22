@@ -52,9 +52,9 @@
   status: machine
 - id: d43f16031e7540af
   en: '| [`Pair`][fatqat.operations.Pair] | Two scalars, or two views of equal length | Adds their undirected connectivity edge; repeated pairing is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
-  ko: '| [`Pair`][fatqat.operations.Pair] | 스칼라 두 개 또는 길이가 같은 뷰 두 개 | 무방향 연결을 추가합니다. 이미 페어링되어 있으면 아무 일도 하지 않습니다. | 거부. | [`Loss`][fatqat.noise.Loss] 또는 지원되는 유한 채널. |'
+  ko: '| [`Pair`][fatqat.operations.Pair] | 스칼라 두 개 또는 길이가 같은 뷰 두 개 | 무방향 연결을 추가합니다. 이미 연결된 경우에는 변화가 없습니다. | 조건을 지정할 수 없습니다. | [`Loss`][fatqat.noise.Loss] 또는 지원되는 유한 채널. |'
   status: machine
 - id: 40eb984d67054cd6
   en: '| [`Unpair`][fatqat.operations.Unpair] | Two scalars, or two views of equal length | Removes their edge; removing an absent edge is a no-op. | Rejected. | [`Loss`][fatqat.noise.Loss] or a supported finite channel. |'
-  ko: '| [`Unpair`][fatqat.operations.Unpair] | 스칼라 두 개 또는 길이가 같은 뷰 두 개 | 연결을 제거합니다. 연결이 없으면 아무 일도 하지 않습니다. | 거부. | [`Loss`][fatqat.noise.Loss] 또는 지원되는 유한 채널. |'
+  ko: '| [`Unpair`][fatqat.operations.Unpair] | 스칼라 두 개 또는 길이가 같은 뷰 두 개 | 연결을 제거합니다. 원래 연결이 없으면 변화가 없습니다. | 조건을 지정할 수 없습니다. | [`Loss`][fatqat.noise.Loss] 또는 지원되는 유한 채널. |'
   status: machine

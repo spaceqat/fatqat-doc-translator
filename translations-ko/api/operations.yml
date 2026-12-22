@@ -144,5 +144,5 @@
   status: retired
 - id: 3d96158b11cf822c
   en: To define your own gate, inherit from [`Operation`][fatqat.operations.Operation] and make it runnable with a [matrix rule](implementation.md#define-your-own-gate) or a [gate pulse](pulse-control/gate-realization.md). For a step that is not a matrix, such as one that also writes classical data, use a [custom operation](simulators/custom-operations.md). Either kind accepts register views like a built-in operation. Use `validate_targets()` to check parameters against the target registers.
-  ko: 직접 게이트를 정의하려면 [`Operation`][fatqat.operations.Operation]을 상속하고 [행렬 규칙](implementation.md#define-your-own-gate)이나 [게이트 펄스](pulse-control/gate-realization.md)로 실행 가능한 구현을 제공하세요. 고전 데이터를 기록하는 단계처럼 행렬로 표현되지 않는 단계에는 [사용자 정의 연산](simulators/custom-operations.md)을 사용하세요. 두 방식 모두 내장 연산과 마찬가지로 레지스터 뷰를 받습니다. `validate_targets()`로 매개변수가 대상 레지스터에 적합한지 검사하세요.
+  ko: 직접 게이트를 정의하려면 [`Operation`][fatqat.operations.Operation]을 상속하고 [행렬 규칙](implementation.md#define-your-own-gate)이나 [게이트 펄스](pulse-control/gate-realization.md)로 게이트를 구현하세요. 고전 데이터를 기록하는 단계처럼 행렬로 표현되지 않는 단계에는 [사용자 정의 연산(CustomOperation)](simulators/custom-operations.md)을 사용하세요. 두 방식 모두 내장 연산과 마찬가지로 레지스터 뷰를 받습니다. `validate_targets()`로 매개변수가 대상 레지스터에 적합한지 검사하세요.
   status: machine
