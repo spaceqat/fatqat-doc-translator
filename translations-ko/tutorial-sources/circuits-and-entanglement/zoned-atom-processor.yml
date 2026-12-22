@@ -1,0 +1,296 @@
+- id: f6f2c794f5a57b58
+  en: Model a zoned neutral-atom processor
+  ko: 구역형 중성 원자 프로세서 모델링
+  status: machine
+- id: f7923b030041929a
+  en: Define the operations of a zoned neutral-atom processor, follow its atoms, and build a simulator, a noise model and a time and error budget for it on FatQat.
+  ko: FatQat으로 구역별로 기능이 다른 중성 원자 프로세서의 연산을 정의하고 원자의 이동을 추적합니다. 시뮬레이터와 노이즈 모델을 구현하고 실행 시간과 오류 유형별 기여도를 추산합니다.
+  status: machine
+- id: a87ec25754a83346
+  en: 'The traps of the model processor: a readout zone with an extra row, a storage zone, and an entangling zone of gate sites with two traps each.'
+  ko: 모델의 광학 트랩 배치. 트랩을 한 줄 더 둔 판독 구역, 저장 구역, 게이트 사이트마다 트랩이 두 개씩 있는 얽힘 구역이 보입니다.
+  status: machine
+- id: 3fc9166769cf77df
+  en: 'The Bell-pair program drawn as a circuit of processor operations: Load, Raman, Pickup, Move, Rydberg, LocalRaman, Dropoff and measurements.'
+  ko: 프로세서 연산으로 그린 벨 쌍 준비 회로. Load, Raman, Pickup, Move, Rydberg, LocalRaman, Dropoff와 측정이 표시됩니다.
+  status: machine
+- id: 4cf20b8ef7b9e45c
+  en: 'The equivalent circuit: RY on every qubit, four CZ gates, RY on the moved qubits, a barrier and eight measurements.'
+  ko: 등가 회로. 모든 큐비트에 RY를 적용하고 CZ 게이트 네 개를 실행한 뒤 이동한 큐비트에 RY를 적용합니다. 이어서 배리어 하나와 측정 여덟 개가 나옵니다.
+  status: machine
+- id: 4fe941faeb91b5b1
+  en: 'Animation of the Bell-pair program: the storage atoms move along the lane to the entangling zone, the atoms light up at the Raman pulses, the Rydberg pulse and the measurement, and all atoms move to readout.'
+  ko: 벨 쌍 준비 애니메이션. 저장 구역의 원자가 통로를 따라 얽힘 구역으로 이동합니다. 라만 펄스와 Rydberg 펄스를 가하거나 측정할 때 해당 원자가 빛납니다. 마지막에는 모든 원자가 판독 구역으로 이동합니다.
+  status: machine
+- id: b8fde2d38c8bda03
+  en: 'Total time and success probability of the Bell-pair program for grids up to 800 atoms: the time grows slowly and the success probability falls exponentially.'
+  ko: 최대 800개의 원자를 배치한 격자에서 벨 쌍 준비 프로그램의 총 실행 시간과 성공 확률. 격자가 커질수록 실행 시간은 완만하게 늘고 성공 확률은 지수적으로 감소합니다.
+  status: machine
+- id: a17beec303853569
+  en: 'Neutral-atom processors can move their qubits during a computation. This makes it possible to bring any two atoms together for a two-qubit gate, and recent machines use it to divide the chip into zones with different roles. A program for such a processor is not a list of gates: it loads atoms, moves them between zones and fires laser pulses, and which atoms get entangled depends on where they are at that moment.'
+  ko: 중성 원자 프로세서는 계산 도중에 큐비트를 옮길 수 있습니다. 덕분에 임의의 두 원자를 가까이 가져와 2큐비트 게이트를 적용할 수 있습니다. 최근에는 이 특성을 활용해 칩을 기능별로 나누기도 합니다. 이런 프로세서의 프로그램에는 게이트 외에도 원자를 장전하고 구역 사이로 옮기고 레이저 펄스를 가하는 명령이 들어갑니다. 어떤 원자끼리 얽히는지는 펄스를 가하는 순간의 위치에 달려 있습니다.
+  status: machine
+- id: 5ec98b31ca869f46
+  en: In this tutorial we model a small processor of this kind and write programs in its own operations. We will
+  ko: 이 튜토리얼에서는 이런 구조의 소형 프로세서를 모델링하고 프로세서 고유의 연산으로 프로그램을 작성합니다. 다음 순서로 진행합니다.
+  status: machine
+- id: 6d7f0d85668b1c02
+  en: define the operations of the processor as FatQat operations,
+  ko: 프로세서의 연산을 FatQat 연산으로 정의합니다.
+  status: machine
+- id: 51ccd5791c16d39e
+  en: 'describe the processor: where its traps are and how long each step takes,'
+  ko: 광학 트랩의 위치와 각 단계의 소요 시간을 지정합니다.
+  status: machine
+- id: 9b3b5ca353565fd0
+  en: follow the atoms through a program and check it against the processor's rules,
+  ko: 명령을 따라 원자의 위치를 추적하고 프로그램이 프로세서의 규칙을 지키는지 확인합니다.
+  status: machine
+- id: 976c75a4ec307dac
+  en: build a simulator backend for the processor on top of FatQat's `Simulator`,
+  ko: FatQat의 `Simulator`를 기반으로 이 프로세서의 시뮬레이션 백엔드를 구현합니다.
+  status: machine
+- id: 23359f4a7c78055f
+  en: estimate how long a program takes and how well it works, for hundreds of atoms, and
+  ko: 원자 수를 수백 개까지 늘려 프로그램의 실행 시간과 성공 확률을 추산합니다.
+  status: machine
+- id: dea32b642fe2b4a9
+  en: animate the atoms as they move.
+  ko: 원자가 이동하는 과정을 애니메이션으로 보여 줍니다.
+  status: machine
+- id: 3807239a95fd8300
+  en: Everything is built from scratch in this notebook. Lengths are in µm and times in µs.
+  ko: 이 노트북에서 모든 구성 요소를 처음부터 구현합니다. 길이의 단위는 µm, 시간의 단위는 µs입니다.
+  status: machine
+- id: 1aea3809ceb8b68a
+  en: The processor
+  ko: 프로세서 구조
+  status: machine
+- id: 57d26bcff1ad837d
+  en: 'Each qubit is a single atom held in a static optical trap. To move atoms, the processor has an acousto-optic deflector (AOD), which makes a movable grid of tweezers: one at every crossing of a set of columns and a set of rows. The AOD lifts atoms out of their traps, carries them across the chip and sets them down in other traps. Because the tweezers form a grid, the AOD cannot lift two atoms at opposite corners of a square without also lifting the other two corners. Each transfer takes a few hundred microseconds and may lose the atom, so moving atoms is slow compared with gates.'
+  ko: 정적 광학 트랩에 갇힌 원자 하나가 큐비트 하나를 이룹니다. 프로세서는 음향광학 편향기(AOD)로 이동 가능한 광집게 격자를 만듭니다. 선택한 행과 열이 교차하는 곳마다 광집게가 하나씩 생깁니다. AOD는 광집게로 원자를 트랩에서 들어 올려 칩 위를 가로질러 옮긴 뒤 다른 트랩에 내려놓습니다. 격자 구조에는 제약도 있습니다. 정사각형의 네 꼭짓점에 원자가 있을 때 대각선 양 끝의 원자 두 개를 동시에 들어 올리면 나머지 두 개도 함께 들립니다. 트랩과 광집게 사이에서 원자를 한 번 넘길 때마다 수백 마이크로초가 걸리고 원자를 잃을 수도 있습니다. 그래서 원자 이동은 게이트 연산에 비해 느립니다.
+  status: machine
+- id: dc4790e9a4863d51
+  en: A global Raman beam rotates every atom at once, and a focused Raman beam rotates selected atoms. A Rydberg laser pulse applies a `CZ` gate to every pair of atoms that sit within a few micrometres of each other in the region it lights, while atoms further apart are unaffected. Which atoms get entangled is therefore decided by where the atoms are, not by naming them in the program.
+  ko: 전역 라만 빔은 모든 원자의 양자 상태를 한꺼번에 회전시키고, 집속 라만 빔은 선택한 원자만 회전시킵니다. Rydberg 레이저 펄스가 비추는 영역에서는 서로 수 마이크로미터 이내에 있는 모든 원자 쌍에 `CZ` 게이트가 적용됩니다. 더 멀리 떨어진 원자들은 영향을 받지 않습니다. 따라서 어떤 원자끼리 얽힐지는 프로그램에서 원자를 지목하는 대신 원자의 배치로 정합니다.
+  status: machine
+- id: f5b30c15f9933ccf
+  en: 'Following Bluvstein et al., *Nature* 626, 58 (2024), the chip is divided into three zones:'
+  ko: Bluvstein 등의 연구(*Nature* 626, 58 (2024))에 따라 칩을 세 구역으로 나눕니다.
+  status: machine
+- id: 7ca6f57182449f42
+  en: a **storage zone**, where atoms wait away from the Rydberg laser,
+  ko: '**저장 구역**에서는 원자가 Rydberg 레이저의 조사 범위 밖에서 대기합니다.'
+  status: machine
+- id: 9fd4c49d49f25553
+  en: an **entangling zone**, lit by the Rydberg laser and divided into gate sites, each with two traps 2 µm apart for the two atoms of a pair,
+  ko: '**얽힘 구역**은 Rydberg 레이저가 비추는 영역으로, 여러 게이트 사이트로 나뉩니다. 각 사이트에는 원자 한 쌍을 담을 트랩 두 개가 2 µm 간격으로 놓입니다.'
+  status: machine
+- id: 8c91f3cc02468123
+  en: a **readout zone**, where atoms are measured.
+  ko: '**판독 구역**에서는 원자를 측정합니다.'
+  status: machine
+- id: 1fd33f732babe462
+  en: A typical computation loads the atoms, brings pairs together on gate sites, fires a Rydberg pulse, moves the atoms on, and finally carries them to readout. Each of these steps becomes an operation in the next section, and each restriction above becomes a rule that our model checks.
+  ko: 일반적인 계산에서는 먼저 원자를 장전하고 두 개씩 게이트 사이트로 옮긴 뒤 Rydberg 펄스를 가합니다. 이후 필요한 위치로 원자를 더 옮기고 마지막에 판독 구역으로 보냅니다. 다음 절에서는 각 단계를 연산으로 정의하고 앞서 본 제약을 모델이 검사할 규칙으로 구현합니다.
+  status: machine
+- id: f3f11c16c4c08a3f
+  en: A FatQat operation is a frozen dataclass. Gates given by a matrix subclass `ops.Operation`; steps that are not a matrix, like ours, subclass `ops.CustomOperation`. The class sets the number of targets in `num_subsystems`, where `None` allows any positive number of targets and `0` allows none, and it is named after the class. Parameters are ordinary dataclass fields. An operation only describes a step of the program; what the step does is decided by the code that runs the program, which we write below.
+  ko: FatQat에서는 연산을 변경할 수 없는 dataclass로 정의합니다. 행렬로 표현할 수 있는 게이트는 `ops.Operation`을, 이 예제처럼 행렬로 표현할 수 없는 단계는 `ops.CustomOperation`을 상속합니다. 클래스 이름이 연산 이름이 되고 `num_subsystems`가 대상 수를 정합니다. `None`이면 대상을 하나 이상 지정할 수 있고 `0`이면 대상을 지정할 수 없습니다. 매개변수는 일반 dataclass 필드로 선언합니다. 연산은 프로그램의 한 단계를 기술할 뿐이며, 실제 동작은 아래에서 작성할 실행 코드가 정합니다.
+  status: machine
+- id: a47bb1ce0fdf545b
+  en: 'Our processor has seven operations:'
+  ko: 이 프로세서는 일곱 가지 연산을 제공합니다.
+  status: machine
+- id: 1c8a7bc779805d80
+  en: '| Operation | Targets | What it does |'
+  ko: '| 연산 | 대상 | 동작 |'
+  status: machine
+- id: 63d4ac60973f568b
+  en: '| `Load(positions)` | atoms | places one atom in each of the given traps |'
+  ko: '| `Load(positions)` | 원자 | 지정한 각 트랩에 원자를 하나씩 넣습니다. |'
+  status: machine
+- id: d3361fe31714a155
+  en: '| `Pickup(aod)` | atoms | the AOD lifts these atoms out of their traps |'
+  ko: '| `Pickup(aod)` | 원자 | AOD로 지정한 원자를 트랩에서 들어 올립니다. |'
+  status: machine
+- id: 2ee862653b860bc1
+  en: '| `Move(aod, by)` | none | shifts everything the AOD holds by `by = (dx, dy)` |'
+  ko: '| `Move(aod, by)` | 없음 | AOD가 잡고 있는 모든 원자를 `by = (dx, dy)`만큼 이동합니다. |'
+  status: machine
+- id: 8067f1e8ab98e567
+  en: '| `Dropoff(aod)` | none | puts the atoms back into the traps below them |'
+  ko: '| `Dropoff(aod)` | 없음 | 각 원자를 바로 아래의 트랩에 내려놓습니다. |'
+  status: machine
+- id: 52c428ec25728f41
+  en: '| `Raman(rotation)` | none | the global beam rotates every atom |'
+  ko: '| `Raman(rotation)` | 없음 | 전역 빔으로 모든 원자의 양자 상태를 회전시킵니다. |'
+  status: machine
+- id: 3ec7152bec3846a9
+  en: '| `LocalRaman(rotation)` | atoms | the focused beam rotates the given atoms |'
+  ko: '| `LocalRaman(rotation)` | 원자 | 집속 빔으로 지정한 원자의 양자 상태를 회전시킵니다. |'
+  status: machine
+- id: faed68d8c1c918fa
+  en: '| `Rydberg()` | none | a pulse that applies `CZ` on every occupied gate site |'
+  ko: '| `Rydberg()` | 없음 | 펄스 한 번으로 원자가 두 개 모두 있는 각 게이트 사이트에 `CZ`를 적용합니다. |'
+  status: machine
+- id: 319b1581abc5975f
+  en: '`Move` and `Rydberg` take no targets. Which atoms they affect depends on where the atoms are, and that is for the processor to work out.'
+  ko: '`Move`와 `Rydberg`에는 대상을 지정하지 않습니다. 프로세서가 그때의 원자 위치를 바탕으로 연산이 적용될 원자를 결정합니다.'
+  status: machine
+- id: 5dd9cdf43e1c319d
+  en: The model of the processor
+  ko: 프로세서 모델
+  status: machine
+- id: ee75f7dc60811c6d
+  en: '`ZonedAtomModel` collects everything we need to know about a particular processor. The traps are an `AtomArrangement`, and the group labels of the arrangement name the zones. The i-th trap of `entangling_left` and the i-th trap of `entangling_right` form one gate site.'
+  ko: '`ZonedAtomModel`에는 특정 프로세서를 기술하는 데 필요한 정보가 들어 있습니다. 트랩 배치는 `AtomArrangement`로 표현하고 그룹 레이블로 구역을 구분합니다. `entangling_left`의 i번째 트랩과 `entangling_right`의 i번째 트랩이 하나의 게이트 사이트를 이룹니다.'
+  status: machine
+- id: ed003157f7af4e74
+  en: The other fields give the names of the AODs, how fast an AOD can accelerate, how long each step takes, the error probability of each step, and the coherence time $T_2$. The numbers are typical of current machines but do not describe a particular one.
+  ko: 나머지 필드에는 AOD의 이름과 가속도, 단계별 소요 시간과 오류 확률, 결맞음 시간 $T_2$를 지정합니다. 수치는 현재 장치에서 볼 수 있는 대표적인 값으로, 특정 장치의 사양은 아닙니다.
+  status: machine
+- id: c40ae6afeeb71e3a
+  en: For our examples we place the three zones side by side, each a grid of sites 10 µm apart. The readout zone has an extra row of traps halfway between its rows, so that the two atoms of a pair can be imaged 5 µm apart.
+  ko: 이 예제에서는 세 구역을 나란히 놓고 각 구역의 사이트를 10 µm 간격의 격자로 배열합니다. 판독 구역에는 기존 행 사이의 중간 지점에 트랩을 한 줄씩 더 두어 한 쌍의 두 원자를 5 µm 간격으로 촬영할 수 있게 합니다.
+  status: machine
+- id: b63b347306069df0
+  en: To see the layout we write a small drawing function. It draws the traps as open circles and labels the zones. Optionally it also draws atoms as dots, orange while an AOD holds them, a yellow disc behind each pair that receives a `CZ`, a purple disc behind each atom that a Raman pulse rotates, and a green disc behind each atom that is measured. We will use the same function for the animation at the end.
+  ko: 배치를 확인할 수 있도록 트랩을 빈 원으로 그리고 구역 이름을 표시하는 함수를 작성합니다. 원자도 점으로 표시할 수 있으며 AOD가 잡고 있는 원자는 주황색으로 그립니다. `CZ`가 작용하는 원자 쌍 뒤에는 노란색 원을, 라만 펄스로 회전시키는 원자 뒤에는 보라색 원을, 측정 중인 원자 뒤에는 초록색 원을 그립니다. 마지막에 애니메이션을 만들 때도 이 함수를 사용합니다.
+  status: machine
+- id: 177d1973efb5ee4c
+  en: Bell pairs from one pulse
+  ko: 펄스 한 번으로 여러 벨 쌍 준비하기
+  status: machine
+- id: d87f1c335b9f0b07
+  en: 'Our program prepares a Bell pair on every gate site with a single Rydberg pulse. Half of the atoms start on the left traps of the gate sites and the other half in storage. A global Raman pulse rotates all of them to $|+\rangle$. The AOD then lifts the storage atoms, carries them along the empty lane between two rows of sites, and holds them above the right traps, next to their partners. Moving atoms take this detour because tweezers that pass directly over occupied traps can disturb the atoms in them; that is why each trip is made of several `Move` instructions. The atoms stay in the tweezers for the Rydberg pulse, which saves two slow transfers: the pulse only cares where the atoms are. It applies `CZ` on every site, and a local Raman pulse on the moved atoms turns each pair into the Bell state $(|00\rangle - |11\rangle)/\sqrt{2}$. Finally the moved atoms travel along the lane to the extra row of the readout zone, the other atoms follow to the rows below, and all of them are measured.'
+  ko: 이 프로그램은 Rydberg 펄스 한 번으로 각 게이트 사이트에 벨 쌍을 하나씩 준비합니다. 처음에는 원자의 절반을 각 사이트의 왼쪽 트랩에, 나머지를 저장 구역에 둡니다. 전역 라만 펄스로 모든 원자를 $|+\rangle$ 상태로 회전시킵니다. 이어서 AOD가 저장 구역의 원자를 들어 올려 두 행 사이의 빈 통로를 따라 옮긴 뒤 오른쪽 트랩 위에서 각 원자의 짝 옆에 붙잡아 둡니다. 광집게가 이미 원자가 있는 트랩 바로 위를 지나가면 그 안의 원자를 교란할 수 있습니다. 그래서 이동할 때마다 `Move` 명령을 여러 번 써서 우회합니다. Rydberg 펄스가 어느 원자에 작용할지는 위치만으로 결정되므로 펄스를 가하는 동안에도 광집게에 원자를 그대로 둡니다. 덕분에 시간이 오래 걸리는 두 단계인 내려놓기와 다시 들어 올리기를 생략할 수 있습니다. 펄스가 각 사이트에 `CZ`를 적용한 뒤 이동한 원자에 국소 라만 펄스를 가하면 각 쌍이 벨 상태 $(|00\rangle - |11\rangle)/\sqrt{2}$가 됩니다. 마지막으로 이동한 원자는 통로를 따라 판독 구역에 추가한 행으로 옮기고, 나머지 원자는 그 아래의 행으로 옮긴 뒤 모두 측정합니다.
+  status: machine
+- id: fd03bc5a54138b9d
+  en: We write the program as a function of the size of the grid, because we will build much larger versions later. Its positions assume a model of the same size, made with `zoned_model(rows, cols)`. It can be drawn like any FatQat program. Operations without targets, such as `Move` and `Rydberg`, act on the whole array and appear as boxes across all atoms.
+  ko: 나중에 더 큰 격자에서도 실행할 수 있도록 격자 크기를 인수로 받는 함수로 프로그램을 작성합니다. 프로그램의 좌표는 `zoned_model(rows, cols)`로 만든 같은 크기의 모델을 기준으로 합니다. 다른 FatQat 프로그램과 마찬가지로 회로도를 그릴 수 있습니다. `Move`와 `Rydberg`처럼 대상을 지정하지 않는 연산은 배열 전체에 작용하므로 모든 원자에 걸친 상자로 표시됩니다.
+  status: machine
+- id: 778a33fa5378c6fa
+  en: Following the atoms
+  ko: 원자 위치 추적하기
+  status: machine
+- id: 92d04daf0abda87d
+  en: What happens when this program runs? Two different things. Loading, picking up, moving and dropping off atoms changes where the atoms are; it takes time, but it leaves their quantum state alone. The laser pulses change the quantum state, and which atoms a pulse affects depends on where the atoms are at that moment. So to understand a program, we first follow its atoms.
+  ko: 프로그램을 실행할 때는 원자의 위치와 양자 상태를 구분해 추적해야 합니다. 원자를 장전하고 들어 올리고 옮기고 내려놓는 과정은 시간이 걸리고 원자의 위치를 바꾸지만 양자 상태는 그대로 둡니다. 레이저 펄스는 양자 상태를 바꾸며, 펄스가 작용할 원자는 그 순간의 위치에 따라 정해집니다. 따라서 먼저 원자의 이동을 추적합니다.
+  status: machine
+- id: c077dff6d360a04a
+  en: 'The class `AtomTracker` does this. It stores the position of each atom, the atoms each AOD holds, and the time and expected errors accumulated so far. Its method `apply` processes one instruction of a program: it checks the instruction against the model, updates the positions, and returns the gates the instruction performs as a list of `(operation, targets)` pairs.'
+  ko: '`AtomTracker`는 각 원자의 위치, 각 AOD가 잡고 있는 원자, 누적 시간과 지금까지의 예상 오류 횟수를 기록합니다. `apply`는 한 번에 명령 하나를 처리합니다. 모델의 규칙에 맞는지 검사하고 위치를 갱신한 뒤 명령이 실행하는 게이트를 `(operation, targets)` 쌍의 리스트로 반환합니다.'
+  status: machine
+- id: d9b121bfd1d4cbbf
+  en: The checks are the rules of the processor. An atom must be loaded before it is used, and only once. `Load` and `Dropoff` must put every atom into an empty trap, and `Move` and `Dropoff` need an AOD that holds atoms. An AOD holds atoms on a grid, with one tweezer at every crossing of the columns and rows of the atoms it lifts, so `Pickup` fails if another atom sits on one of those crossings. The Raman beams apply only the rotations `RX`, `RY` and `RZ`. Atoms can only be measured in the readout zone. The processor has no feedback during a program, so conditional instructions are refused, and so is any operation the processor does not have.
+  ko: 각 원자는 사용하기 전에 장전해야 하며 한 번만 장전할 수 있습니다. `Load`와 `Dropoff`는 각 원자를 빈 트랩에 넣어야 합니다. `Move`와 `Dropoff`를 실행하려면 AOD가 원자를 잡고 있어야 합니다. AOD는 대상 원자들이 놓인 행과 열의 모든 교차점에 광집게를 만듭니다. 그중 한 곳이라도 대상 외의 원자가 있으면 `Pickup`이 실패합니다. 라만 빔으로는 `RX`, `RY`, `RZ` 회전만 할 수 있습니다. 원자는 판독 구역에서만 측정할 수 있습니다. 이 프로세서는 실행 중 피드백을 지원하지 않으므로 조건부 명령을 거부합니다. 프로세서에 없는 연산도 거부합니다.
+  status: machine
+- id: 58a696f91bd54c09
+  en: 'The `CZ` gates of a Rydberg pulse come from the gate sites: the two atoms of every site whose left and right traps are both occupied are entangled. `Pickup` and `Dropoff` return a `Transfer` marker on each atom; we explain it when we add noise.'
+  ko: Rydberg 펄스가 어느 원자 쌍에 `CZ`를 적용할지는 게이트 사이트의 점유 상태에 따라 정해집니다. 왼쪽과 오른쪽 트랩 위치에 모두 원자가 있으면 두 원자가 얽힙니다. `Pickup`과 `Dropoff`는 원자마다 `Transfer` 표시를 하나씩 반환합니다. 이 표시의 역할은 노이즈를 추가할 때 살펴봅니다.
+  status: machine
+- id: 5d4143018482ab88
+  en: Scheduling a program
+  ko: 프로그램 스케줄 만들기
+  status: machine
+- id: 66c3e13c9e6576bf
+  en: 'The function `schedule` follows the atoms of a program once from start to finish. It lets an `AtomTracker` process every instruction and records the processor after each one: the time, the positions of the atoms, the atoms in the AOD, the gates performed, the atoms a Raman pulse rotates or a measurement reads, and the expected errors so far. The result is a list with one step per instruction. In it, atoms are numbered across all quantum registers of the program.'
+  ko: '`schedule`은 프로그램을 처음부터 끝까지 한 번 훑으며 원자를 추적합니다. `AtomTracker`로 명령을 하나씩 처리한 뒤 매번 시각, 각 원자의 위치, AOD가 잡고 있는 원자, 실행한 게이트, 라만 펄스로 회전시키거나 측정한 원자, 누적 예상 오류 횟수를 기록합니다. 반환된 리스트의 각 항목은 명령 하나에 대응합니다. 원자 번호는 프로그램의 모든 양자 레지스터에 걸쳐 연속으로 매깁니다.'
+  status: machine
+- id: 00b0360ed8837564
+  en: 'Everything that follows reads this schedule: the simulator takes its gates, the budget its times and errors, and the animation its positions. FatQat''s neutral-atom compiler works the same way: `fq.compiler.compile_to_na` produces a schedule that both the simulator and the animation read.'
+  ko: 이후에는 모두 같은 스케줄을 사용합니다. 시뮬레이터는 게이트를 읽고, 시간과 오류를 추산할 때는 시간과 오류 기록을, 애니메이션을 그릴 때는 위치를 읽습니다. FatQat의 중성 원자 컴파일러도 같은 방식으로 동작합니다. `fq.compiler.compile_to_na`가 만든 스케줄을 시뮬레이터와 애니메이션이 함께 사용합니다.
+  status: machine
+- id: 20fb58887b1c17b5
+  en: The quantum part is a circuit
+  ko: 스케줄에서 등가 양자 회로 추출하기
+  status: machine
+- id: ccb0f8cf25e44926
+  en: 'The schedule shows that every quantum effect of the processor is an ordinary gate. A Raman pulse rotates each atom it reaches, and a Rydberg pulse applies `CZ` on each occupied gate site. Loading and moving atoms only change their positions; they leave only the `Transfer` markers, which do nothing to the state. The positions follow from the program alone: they do not depend on measurement results. So the gates of every step are known before the program runs, and the quantum part of a program is an ordinary circuit, the same in every shot. We call it the equivalent circuit of the program: it has the same effect on the qubits as the program, but leaves out the positions and the timing. The function `equivalent_circuit` collects it from the schedule.'
+  ko: 스케줄을 보면 프로세서가 양자 상태에 미치는 효과는 모두 일반적인 게이트로 표현할 수 있습니다. 라만 펄스는 빛이 닿는 원자마다 회전을 적용하고, Rydberg 펄스는 원자 한 쌍이 있는 각 사이트에 `CZ`를 적용합니다. 원자를 장전하고 옮기는 과정은 위치만 바꾸며 회로에는 상태에 영향을 주지 않는 `Transfer` 표시만 남습니다. 원자 위치는 측정 결과와 무관하게 프로그램만으로 정해집니다. 따라서 실행 전에 각 단계의 게이트를 알 수 있고 모든 샷에서 같은 양자 회로를 실행합니다. 위치와 시간 정보를 생략해도 큐비트에 미치는 효과가 원래 프로그램과 같으므로 이를 등가 회로라고 부릅니다. `equivalent_circuit`은 스케줄에서 이 회로를 추출합니다.
+  status: machine
+- id: 3b639f13dbce2c6e
+  en: 'The circuit contains what the pulses did: an `RY` on every atom, a `CZ` on each of the four gate sites, an `RY` back on the moved atoms, and the measurements. The drawing leaves out the `Transfer` markers. The moves are gone: they decide which gates happen, and they cost time and errors, but they are not part of the ideal quantum evolution.'
+  ko: 회로에는 펄스의 효과가 남습니다. 모든 원자에 `RY`를 적용하고 네 게이트 사이트에 각각 `CZ`를 적용한 뒤, 이동한 원자에 `RY`로 반대 방향의 회전을 가하고 측정합니다. 그림에서는 `Transfer` 표시를 생략했습니다. 이동 경로에 따라 실행할 게이트가 달라지고 이동에 시간과 오류가 따르지만, 이동 자체는 이상적인 양자 상태의 변화에 관여하지 않으므로 회로에 나타나지 않습니다.
+  status: machine
+- id: b6f5e64216a984d0
+  en: This is why we turn the program into its equivalent circuit. FatQat's simulator already runs circuits of this kind, so we do not have to write any state-vector code. The parts that are special to the processor, the positions, the time and the rules, stay in the schedule.
+  ko: FatQat 시뮬레이터가 이 등가 회로를 그대로 실행할 수 있으므로 상태 벡터를 다루는 코드를 따로 작성할 필요가 없습니다. 프로세서에 고유한 위치와 시간, 동작 규칙은 스케줄에서 처리합니다.
+  status: machine
+- id: c7350e53992f40a4
+  en: A simulator for the processor
+  ko: 프로세서 시뮬레이터 구현하기
+  status: machine
+- id: 6f49fa5cc301c09d
+  en: 'Now we wrap all this in a backend for the processor. `ZonedAtomSimulator` inherits from FatQat''s `Simulator`. Its `run` schedules the program, which checks the rules and works out the atom positions once for the whole program, and runs the equivalent circuit on the state-vector simulator it inherits. Shots, seeds, result options and noise models work as for `Simulator`. The constructor also tells the simulator the matrix of the `Transfer` marker: the identity, since it does nothing to the state.'
+  ko: 이제 앞의 과정을 프로세서 백엔드로 구현합니다. `ZonedAtomSimulator`는 FatQat의 `Simulator`를 상속합니다. `run`은 프로그램 전체의 스케줄을 한 번만 생성하면서 규칙을 검사하고 단계별 원자 위치를 계산합니다. 그런 다음 상속받은 상태 벡터 시뮬레이터로 등가 회로를 실행합니다. 샷 수, 난수 시드, 결과 옵션, 노이즈 모델은 `Simulator`와 같은 방식으로 지정합니다. `Transfer` 표시는 양자 상태를 바꾸지 않으므로 생성자에서 이 표시에 단위행렬을 등록합니다.
+  status: machine
+- id: 10e1bdebeff49b75
+  en: Atom $i$ and atom $i + 4$ form a pair, so in every outcome each atom should agree with its partner. In the outcome strings, classical bit 0 comes first.
+  ko: 원자 $i$와 원자 $i + 4$가 한 쌍이므로 매번 두 원자의 측정값이 같아야 합니다. 결과 문자열은 고전 비트 0부터 시작합니다.
+  status: machine
+- id: d5317249652cb674
+  en: 'FatQat attaches noise to operations: a rule in a `NoiseModel` names an operation, and the simulator applies the noise channel after every occurrence of it. In our equivalent circuit, Rydberg errors therefore attach to `CZ`, Raman errors to the rotations, and measurement errors to the readout.'
+  ko: FatQat에서는 연산에 노이즈를 연결합니다. `NoiseModel`의 규칙에 연산을 지정하면 시뮬레이터는 그 연산을 실행할 때마다 직후에 노이즈 채널을 적용합니다. 따라서 등가 회로에서 Rydberg 펄스 오류는 `CZ`에, 라만 펄스 오류는 회전 게이트에, 측정 오류는 판독 과정에 연결합니다.
+  status: machine
+- id: 491ca7432c8df52d
+  en: 'Transfers are harder: handing an atom between a trap and the AOD can disturb it, but it is not a gate, so the equivalent circuit would have nothing to attach the noise to. This is what the `Transfer` marker is for. `AtomTracker` puts one on every atom at each pickup and dropoff, so transfer errors can attach to it like to any other gate.'
+  ko: 트랩과 AOD 사이에서 원자를 주고받을 때도 원자가 교란될 수 있습니다. 이 과정에는 대응하는 게이트가 없어 등가 회로에서 노이즈를 연결할 곳이 없습니다. 그래서 `AtomTracker`는 원자를 들어 올리거나 내려놓을 때마다 해당 원자 각각에 `Transfer` 표시를 남깁니다. 다른 게이트에 노이즈를 추가하듯 이 표시에 트랩과 광집게 사이의 전송 오류를 연결할 수 있습니다.
+  status: machine
+- id: 11bb3d62023ef5c0
+  en: 'The function `noise_model` builds these rules from the error probabilities of the model. A depolarizing channel with parameter $p = e\,d^2/(d^2 - 1)$ on $d$ levels has error probability exactly $e$, so the simulation uses the same numbers as the budget below, with two exceptions. Both Raman beams produce the same rotation gates, so all rotations get the error probability of the focused beam. And errors from waiting are left out: a FatQat simulator has no clock, so it cannot turn a duration into noise.'
+  ko: '`noise_model`은 모델의 단계별 오류 확률로 노이즈 규칙을 만듭니다. 준위가 $d$개인 계에서 탈분극 채널의 매개변수를 $p = e\,d^2/(d^2 - 1)$로 설정하면 오류 확률은 정확히 $e$가 됩니다. 따라서 두 가지 경우를 제외하면 시뮬레이션과 아래의 오류 예산 계산에 같은 오류 확률을 사용합니다. 두 라만 빔이 같은 회전 게이트를 생성하므로 모든 회전에 집속 빔의 오류 확률을 적용합니다. 또 FatQat 시뮬레이터는 시간을 추적하지 않아 대기 시간에 따른 노이즈를 계산할 수 없으므로 대기 중 발생하는 오류는 제외합니다.'
+  status: machine
+- id: af604bf84eeed15a
+  en: Depolarizing noise is the simplest choice, but any other channel is added the same way. `fq.noise.AmplitudeDamping(p=...)` models relaxation from $|1\rangle$ to $|0\rangle$, `fq.noise.PhaseDamping(p=...)` models dephasing, and `fq.noise.PauliChannel` gives each Pauli error its own probability. A channel FatQat does not have can be defined as a subclass of `fq.noise.Channel` with its Kraus operators.
+  ko: 가장 간단한 예는 탈분극 노이즈이며 다른 채널도 같은 방식으로 추가합니다. `fq.noise.AmplitudeDamping(p=...)`은 $|1\rangle$에서 $|0\rangle$으로의 이완을, `fq.noise.PhaseDamping(p=...)`은 탈위상을 모델링합니다. `fq.noise.PauliChannel`에서는 Pauli 오류마다 확률을 따로 지정할 수 있습니다. FatQat에 없는 채널은 `fq.noise.Channel`을 상속하고 해당 채널의 Kraus 연산자를 지정해 정의할 수 있습니다.
+  status: machine
+- id: a927b06845f02d2a
+  en: Breaking the rules
+  ko: 프로그램이 규칙을 어기면
+  status: machine
+- id: be77fe8bf811f642
+  en: When a program breaks one of the processor's rules, `AtomTracker` stops with a message that names the atom and the problem, and the simulator refuses to run the program. Each of the following programs contains one such mistake.
+  ko: 프로그램이 프로세서의 규칙을 어기면 `AtomTracker`는 어느 원자에 어떤 문제가 있는지 알리고 멈춥니다. 시뮬레이터는 이 프로그램을 실행하지 않습니다. 다음 예제에는 각각 이런 오류가 하나씩 있습니다.
+  status: machine
+- id: a9362e3d81ae6e87
+  en: Time, errors and success probability
+  ko: 실행 시간, 오류 횟수와 성공 확률
+  status: machine
+- id: 26f866f178e7abef
+  en: 'The simulator works well for our eight atoms, but it cannot go much further. A state vector of $n$ qubits holds $2^n$ amplitudes, so a laptop runs out of memory at around 30 to 40 qubits, and a processor with hundreds of atoms is far out of reach. The schedule does not have this problem: it only tracks positions, times and error counts, so its cost grows with the length of the program, not exponentially with the number of atoms. We therefore use it to estimate how well a program works without simulating it.'
+  ko: 이 시뮬레이터로 예제의 원자 여덟 개는 무리 없이 처리할 수 있지만 규모를 크게 늘리기는 어렵습니다. 큐비트 $n$개의 상태 벡터에는 진폭이 $2^n$개 들어갑니다. 노트북에서는 큐비트가 30개에서 40개 정도만 되어도 메모리가 부족해지므로 수백 개의 원자를 시뮬레이션하기는 어렵습니다. 반면 스케줄은 위치와 시간, 오류 횟수만 추적합니다. 계산 비용은 프로그램 길이에 따라 늘어나며 원자 수에 따라 지수적으로 증가하지 않습니다. 따라서 양자 상태를 시뮬레이션하지 않고도 스케줄로 프로그램의 성능을 추산할 수 있습니다.
+  status: machine
+- id: 277637712b9010bf
+  en: 'The schedule tells us how long a program takes and how well it is likely to work. The last step holds the total time and the expected number of errors of every kind. To these we add the errors from waiting: every atom loses coherence for the whole duration of the program.'
+  ko: 스케줄의 마지막 항목에는 총 실행 시간과 오류 유형별 예상 발생 횟수가 기록됩니다. 프로그램이 실행되는 내내 모든 원자가 결맞음을 잃어 가므로 성공 확률을 추산할 때는 대기 중 발생하는 오류도 더합니다.
+  status: machine
+- id: ddec1fcfcd0d857f
+  en: 'From the expected errors we estimate the success probability of the program: the probability that no error happens at all. If the errors are independent and each is rare, it is $P \approx e^{-N}$, where $N$ is the total expected number of errors. It is a lower bound on the fidelity of the final state, because a state with an error can still overlap the intended one.'
+  ko: 여기서 프로그램의 성공 확률은 오류가 한 번도 발생하지 않을 확률입니다. 오류가 서로 독립이고 각각의 발생 확률이 작으면 $P \approx e^{-N}$입니다. $N$은 전체 오류 횟수의 기댓값입니다. 오류가 발생해도 최종 상태와 목표 상태의 중첩이 0이 아닐 수 있으므로 오류가 없을 확률은 최종 상태 충실도의 하한입니다.
+  status: machine
+- id: 718cea25c5d61e1b
+  en: We package this as a second backend, `ZonedAtomBudget`. Like any FatQat backend it has a `run` method that returns a job. It does not inherit from `Simulator`, because it simulates nothing.
+  ko: 이 계산을 두 번째 백엔드인 `ZonedAtomBudget`으로 구현합니다. 다른 FatQat 백엔드와 마찬가지로 `run` 메서드는 작업을 반환합니다. 양자 상태를 시뮬레이션하지 않고 예산만 계산하므로 `Simulator`를 상속하지 않습니다.
+  status: machine
+- id: e1b52a43dc67a0e2
+  en: The success probability is lower than the fraction of noisy shots in which every pair agrees. It counts every error, including the idle errors that the simulation leaves out, while many errors, such as a phase flip just before a measurement, leave the pairs in agreement.
+  ko: 추산한 성공 확률은 노이즈 시뮬레이션에서 모든 쌍의 두 측정값이 일치한 샷의 비율보다 낮습니다. 추산할 때는 시뮬레이션에서 제외한 유휴 시간 오류까지 모두 계산에 넣습니다. 반면 측정 직전의 위상 반전처럼 오류가 발생해도 각 쌍의 측정값이 여전히 일치하는 경우가 많습니다.
+  status: machine
+- id: d753afeafe2915f7
+  en: Animating the program
+  ko: 프로그램 실행 과정을 애니메이션으로 보기
+  status: machine
+- id: 25f5eff4e85d819c
+  en: The schedule also makes it easy to animate any program for this processor. The function `animate` takes a schedule and draws each scene with `draw`. During a `Move` the atoms slide from their old to their new positions; every other instruction is shown for a moment, and the atoms each pulse or measurement acts on light up.
+  ko: 스케줄이 있으면 이 프로세서에서 실행할 어떤 프로그램이든 애니메이션으로 볼 수 있습니다. `animate`는 스케줄을 받아 `draw`로 각 장면을 그립니다. `Move`를 실행하는 동안에는 원자가 이전 위치에서 새 위치로 부드럽게 이동합니다. 다른 명령은 잠시씩 표시하며 펄스를 가하거나 측정하는 원자가 빛납니다.
+  status: machine
+- id: 82bde4c6c30d4a7e
+  en: Larger processors
+  ko: 원자 800개까지 규모 늘리기
+  status: machine
+- id: 0997dfc3e758ec2e
+  en: Because the budget needs no quantum state, we can now look at processors far too large to simulate. We repeat the Bell-pair program on grids of up to 20 × 20 sites, which is 800 atoms. The moves get longer as the zones move apart, but a single Rydberg pulse still entangles all pairs, so the time grows slowly. The success probability falls quickly, because every atom adds its own errors.
+  ko: 시간과 오류를 추산할 때는 양자 상태가 필요 없으므로 상태 벡터로 시뮬레이션하기 어려운 규모의 프로세서도 살펴볼 수 있습니다. 격자 크기를 늘려 가며 벨 쌍 준비 프로그램을 반복합니다. 가장 큰 격자에는 20 × 20개의 사이트에 원자 800개가 있습니다. 구역 사이가 멀어지면 이동 거리도 늘어나지만 여전히 Rydberg 펄스 한 번으로 모든 쌍을 동시에 얽히게 할 수 있어 총 실행 시간은 완만하게 증가합니다. 반면 원자가 하나씩 늘 때마다 오류가 발생할 기회도 늘어나므로 성공 확률은 빠르게 떨어집니다.
+  status: machine

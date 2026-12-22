@@ -1,0 +1,296 @@
+- id: f6f2c794f5a57b58
+  en: Model a zoned neutral-atom processor
+  zh: 为分区式中性原子处理器建模
+  status: machine
+- id: f7923b030041929a
+  en: Define the operations of a zoned neutral-atom processor, follow its atoms, and build a simulator, a noise model and a time and error budget for it on FatQat.
+  zh: 用 FatQat 定义分区式中性原子处理器的操作，跟踪原子的位置，实现模拟器和噪声模型，并估算程序的耗时和各类错误的贡献。
+  status: machine
+- id: a87ec25754a83346
+  en: 'The traps of the model processor: a readout zone with an extra row, a storage zone, and an entangling zone of gate sites with two traps each.'
+  zh: 模型中的光阱布局。读出区多设了一排光阱，旁边是存储区和纠缠区。纠缠区的每个门操作位点有两个光阱。
+  status: machine
+- id: 3fc9166769cf77df
+  en: 'The Bell-pair program drawn as a circuit of processor operations: Load, Raman, Pickup, Move, Rydberg, LocalRaman, Dropoff and measurements.'
+  zh: 用处理器操作画出的贝尔对制备线路，包括 Load、Raman、Pickup、Move、Rydberg、LocalRaman、Dropoff 和测量。
+  status: machine
+- id: 4cf20b8ef7b9e45c
+  en: 'The equivalent circuit: RY on every qubit, four CZ gates, RY on the moved qubits, a barrier and eight measurements.'
+  zh: 等效线路。先对所有量子比特施加 RY，再施加四个 CZ 门，随后对移动过的量子比特施加 RY，最后是一个屏障和八次测量。
+  status: machine
+- id: 4fe941faeb91b5b1
+  en: 'Animation of the Bell-pair program: the storage atoms move along the lane to the entangling zone, the atoms light up at the Raman pulses, the Rydberg pulse and the measurement, and all atoms move to readout.'
+  zh: 贝尔对制备动画。存储区的原子沿通道移到纠缠区。拉曼脉冲、里德堡脉冲和测量各自作用的原子会亮起。所有原子最后都移到读出区。
+  status: machine
+- id: b8fde2d38c8bda03
+  en: 'Total time and success probability of the Bell-pair program for grids up to 800 atoms: the time grows slowly and the success probability falls exponentially.'
+  zh: 贝尔对制备程序的总耗时和成功概率。随着网格扩大到最多容纳 800 个原子，总耗时缓慢增加，成功概率则呈指数下降。
+  status: machine
+- id: a17beec303853569
+  en: 'Neutral-atom processors can move their qubits during a computation. This makes it possible to bring any two atoms together for a two-qubit gate, and recent machines use it to divide the chip into zones with different roles. A program for such a processor is not a list of gates: it loads atoms, moves them between zones and fires laser pulses, and which atoms get entangled depends on where they are at that moment.'
+  zh: 中性原子处理器可以在计算过程中移动量子比特。要执行双量子比特门，可以把任意两个原子移到一起。近年的设备还利用这一点，把芯片划分为功能不同的区域。给这样的处理器编写程序，除了指定量子门，还要装载原子、在各区之间搬运原子、发射激光脉冲。哪些原子会发生纠缠，取决于脉冲到来时它们在哪里。
+  status: machine
+- id: 5ec98b31ca869f46
+  en: In this tutorial we model a small processor of this kind and write programs in its own operations. We will
+  zh: 这个案例以一台小型分区式处理器为例。我们将为它建模，用它提供的操作编写程序，具体步骤如下。
+  status: machine
+- id: 6d7f0d85668b1c02
+  en: define the operations of the processor as FatQat operations,
+  zh: 把处理器的操作定义为 FatQat 中的 Operation。
+  status: machine
+- id: 51ccd5791c16d39e
+  en: 'describe the processor: where its traps are and how long each step takes,'
+  zh: 描述光阱的位置和每一步所需的时间。
+  status: machine
+- id: 9b3b5ca353565fd0
+  en: follow the atoms through a program and check it against the processor's rules,
+  zh: 逐条执行指令，跟踪原子的位置，检查程序是否符合处理器的运行规则。
+  status: machine
+- id: 976c75a4ec307dac
+  en: build a simulator backend for the processor on top of FatQat's `Simulator`,
+  zh: 在 FatQat 的 `Simulator` 基础上实现这台处理器的模拟后端。
+  status: machine
+- id: 23359f4a7c78055f
+  en: estimate how long a program takes and how well it works, for hundreds of atoms, and
+  zh: 把规模扩大到数百个原子，估算程序的耗时和成功概率。
+  status: machine
+- id: dea32b642fe2b4a9
+  en: animate the atoms as they move.
+  zh: 用动画展示原子的运动。
+  status: machine
+- id: 3807239a95fd8300
+  en: Everything is built from scratch in this notebook. Lengths are in µm and times in µs.
+  zh: 我们会在这个笔记本中从头实现上述各部分。长度单位为 µm，时间单位为 µs。
+  status: machine
+- id: 1aea3809ceb8b68a
+  en: The processor
+  zh: 处理器的结构
+  status: machine
+- id: 57d26bcff1ad837d
+  en: 'Each qubit is a single atom held in a static optical trap. To move atoms, the processor has an acousto-optic deflector (AOD), which makes a movable grid of tweezers: one at every crossing of a set of columns and a set of rows. The AOD lifts atoms out of their traps, carries them across the chip and sets them down in other traps. Because the tweezers form a grid, the AOD cannot lift two atoms at opposite corners of a square without also lifting the other two corners. Each transfer takes a few hundred microseconds and may lose the atom, so moving atoms is slow compared with gates.'
+  zh: 每个量子比特由一个囚禁在静态光阱中的原子承载。处理器用声光偏转器（AOD）生成可移动的光镊阵列，所选行与列的每个交点都有一把光镊。AOD 用光镊把原子从光阱中提起，移到芯片的另一处，再放入那里的光阱。这种网格结构也带来了限制。假设正方形的四个角上都有原子，想同时提起一条对角线上的两个原子，就会把另两个也一起提起。原子在光阱和光镊之间每转移一次都要几百微秒，还有可能丢失，因此搬运原子比执行量子门慢得多。
+  status: machine
+- id: dc4790e9a4863d51
+  en: A global Raman beam rotates every atom at once, and a focused Raman beam rotates selected atoms. A Rydberg laser pulse applies a `CZ` gate to every pair of atoms that sit within a few micrometres of each other in the region it lights, while atoms further apart are unaffected. Which atoms get entangled is therefore decided by where the atoms are, not by naming them in the program.
+  zh: 全局拉曼光束同时旋转所有原子的量子态，聚焦的拉曼光束则只旋转选中的原子。在里德堡激光脉冲照射的区域内，相距几微米以内的每对原子都会受到一个 `CZ` 门的作用，相距更远的原子则不受影响。因此，程序通过安排原子的位置来决定哪些原子发生纠缠，无需在脉冲指令中逐个指定原子。
+  status: machine
+- id: f5b30c15f9933ccf
+  en: 'Following Bluvstein et al., *Nature* 626, 58 (2024), the chip is divided into three zones:'
+  zh: 参照 Bluvstein 等人发表于 *Nature* 626, 58 (2024) 的工作，我们把芯片分为三个区。
+  status: machine
+- id: 7ca6f57182449f42
+  en: a **storage zone**, where atoms wait away from the Rydberg laser,
+  zh: '**存储区**在里德堡激光照射范围之外，原子在这里等待。'
+  status: machine
+- id: 9fd4c49d49f25553
+  en: an **entangling zone**, lit by the Rydberg laser and divided into gate sites, each with two traps 2 µm apart for the two atoms of a pair,
+  zh: '**纠缠区**由里德堡激光照射，分成多个门操作位点。每个位点有两个相距 2 µm 的光阱，供一对原子使用。'
+  status: machine
+- id: 8c91f3cc02468123
+  en: a **readout zone**, where atoms are measured.
+  zh: '**读出区**用于测量原子。'
+  status: machine
+- id: 1fd33f732babe462
+  en: A typical computation loads the atoms, brings pairs together on gate sites, fires a Rydberg pulse, moves the atoms on, and finally carries them to readout. Each of these steps becomes an operation in the next section, and each restriction above becomes a rule that our model checks.
+  zh: 一次典型的计算先装载原子，再把原子成对移到门操作位点，施加里德堡脉冲，接着按程序继续搬运原子，最后送到读出区。下一节会把这些步骤逐一写成操作，并把上述限制写成模型可以检查的规则。
+  status: machine
+- id: f3f11c16c4c08a3f
+  en: A FatQat operation is a frozen dataclass. Gates given by a matrix subclass `ops.Operation`; steps that are not a matrix, like ours, subclass `ops.CustomOperation`. The class sets the number of targets in `num_subsystems`, where `None` allows any positive number of targets and `0` allows none, and it is named after the class. Parameters are ordinary dataclass fields. An operation only describes a step of the program; what the step does is decided by the code that runs the program, which we write below.
+  zh: FatQat 用冻结的 dataclass 描述操作。能用矩阵表示的门继承 `ops.Operation`，本例中这类无法用矩阵表示的步骤则继承 `ops.CustomOperation`。操作名取自类名，目标数由类中的 `num_subsystems` 指定。设为 `None` 时可接受一个或多个目标，设为 `0` 时不接受目标。参数就是普通的 dataclass 字段。操作本身只描述程序中的一步，具体行为由下文的执行代码定义。
+  status: machine
+- id: a47bb1ce0fdf545b
+  en: 'Our processor has seven operations:'
+  zh: 这台处理器提供七种操作。
+  status: machine
+- id: 1c8a7bc779805d80
+  en: '| Operation | Targets | What it does |'
+  zh: '| 操作 | 目标 | 作用 |'
+  status: machine
+- id: 63d4ac60973f568b
+  en: '| `Load(positions)` | atoms | places one atom in each of the given traps |'
+  zh: '| `Load(positions)` | 原子 | 在每个指定的光阱中装入一个原子 |'
+  status: machine
+- id: d3361fe31714a155
+  en: '| `Pickup(aod)` | atoms | the AOD lifts these atoms out of their traps |'
+  zh: '| `Pickup(aod)` | 原子 | 用 AOD 从光阱中提起指定的原子 |'
+  status: machine
+- id: 2ee862653b860bc1
+  en: '| `Move(aod, by)` | none | shifts everything the AOD holds by `by = (dx, dy)` |'
+  zh: '| `Move(aod, by)` | 无 | 将 AOD 夹持的所有原子平移 `by = (dx, dy)` |'
+  status: machine
+- id: 8067f1e8ab98e567
+  en: '| `Dropoff(aod)` | none | puts the atoms back into the traps below them |'
+  zh: '| `Dropoff(aod)` | 无 | 将原子放入各自正下方的光阱 |'
+  status: machine
+- id: 52c428ec25728f41
+  en: '| `Raman(rotation)` | none | the global beam rotates every atom |'
+  zh: '| `Raman(rotation)` | 无 | 用全局光束旋转所有原子的量子态 |'
+  status: machine
+- id: 3ec7152bec3846a9
+  en: '| `LocalRaman(rotation)` | atoms | the focused beam rotates the given atoms |'
+  zh: '| `LocalRaman(rotation)` | 原子 | 用聚焦光束旋转指定原子的量子态 |'
+  status: machine
+- id: faed68d8c1c918fa
+  en: '| `Rydberg()` | none | a pulse that applies `CZ` on every occupied gate site |'
+  zh: '| `Rydberg()` | 无 | 施加一次脉冲，对每个有一对原子的门操作位点执行 `CZ` |'
+  status: machine
+- id: 319b1581abc5975f
+  en: '`Move` and `Rydberg` take no targets. Which atoms they affect depends on where the atoms are, and that is for the processor to work out.'
+  zh: '`Move` 和 `Rydberg` 都不指定目标。处理器会根据原子当时的位置确定指令作用于哪些原子。'
+  status: machine
+- id: 5dd9cdf43e1c319d
+  en: The model of the processor
+  zh: 处理器模型
+  status: machine
+- id: ee75f7dc60811c6d
+  en: '`ZonedAtomModel` collects everything we need to know about a particular processor. The traps are an `AtomArrangement`, and the group labels of the arrangement name the zones. The i-th trap of `entangling_left` and the i-th trap of `entangling_right` form one gate site.'
+  zh: '`ZonedAtomModel` 汇总了描述一台处理器所需的信息。光阱布局用 `AtomArrangement` 表示，布局中的分组标签就是各区的名称。`entangling_left` 和 `entangling_right` 中的第 i 个光阱配成一组，构成一个门操作位点。'
+  status: machine
+- id: ed003157f7af4e74
+  en: The other fields give the names of the AODs, how fast an AOD can accelerate, how long each step takes, the error probability of each step, and the coherence time $T_2$. The numbers are typical of current machines but do not describe a particular one.
+  zh: 其余字段给出各个 AOD 的名称、AOD 的加速度、每一步的耗时和出错概率，以及相干时间 $T_2$。这些数值取自当前设备的典型范围，不对应某台特定设备。
+  status: machine
+- id: c40ae6afeeb71e3a
+  en: For our examples we place the three zones side by side, each a grid of sites 10 µm apart. The readout zone has an extra row of traps halfway between its rows, so that the two atoms of a pair can be imaged 5 µm apart.
+  zh: 本例把三个区并排放置，每个区的位点都排成间距为 10 µm 的网格。读出区在原有各行之间的中点处增设光阱，这样就能让每对原子相隔 5 µm 成像。
+  status: machine
+- id: b63b347306069df0
+  en: To see the layout we write a small drawing function. It draws the traps as open circles and labels the zones. Optionally it also draws atoms as dots, orange while an AOD holds them, a yellow disc behind each pair that receives a `CZ`, a purple disc behind each atom that a Raman pulse rotates, and a green disc behind each atom that is measured. We will use the same function for the animation at the end.
+  zh: 先写一个绘图函数，用空心圆标出光阱，并标注各区名称。还可以用实心点标出原子，AOD 夹持的原子用橙色表示。背景色表示当前操作。黄色圆盘标出正在执行 `CZ` 的原子对，紫色标出拉曼脉冲正在旋转的原子，绿色标出正在测量的原子。最后制作动画时还会用到这个函数。
+  status: machine
+- id: 177d1973efb5ee4c
+  en: Bell pairs from one pulse
+  zh: 用一次脉冲同时制备多对贝尔态
+  status: machine
+- id: d87f1c335b9f0b07
+  en: 'Our program prepares a Bell pair on every gate site with a single Rydberg pulse. Half of the atoms start on the left traps of the gate sites and the other half in storage. A global Raman pulse rotates all of them to $|+\rangle$. The AOD then lifts the storage atoms, carries them along the empty lane between two rows of sites, and holds them above the right traps, next to their partners. Moving atoms take this detour because tweezers that pass directly over occupied traps can disturb the atoms in them; that is why each trip is made of several `Move` instructions. The atoms stay in the tweezers for the Rydberg pulse, which saves two slow transfers: the pulse only cares where the atoms are. It applies `CZ` on every site, and a local Raman pulse on the moved atoms turns each pair into the Bell state $(|00\rangle - |11\rangle)/\sqrt{2}$. Finally the moved atoms travel along the lane to the extra row of the readout zone, the other atoms follow to the rows below, and all of them are measured.'
+  zh: 只用一次里德堡脉冲，就能在每个门操作位点制备一个贝尔对。起初，一半原子位于各位点的左侧光阱，另一半在存储区。先用全局拉曼脉冲把所有原子旋转到 $|+\rangle$ 态。接着，AOD 提起存储区的原子，沿两排位点之间的空通道搬运，停在右侧光阱上方，紧邻各自的配对原子。光镊如果从已占据的光阱正上方经过，可能会扰动阱中的原子，因此每次搬运都要用几条 `Move` 指令绕行。里德堡脉冲起作用时只取决于原子的位置，原子可以一直留在光镊中，省去放下和重新提起这两次耗时的转移。脉冲在每个位点施加 `CZ`，再对移动过的原子施加局域拉曼脉冲，每对原子就都处于贝尔态 $(|00\rangle - |11\rangle)/\sqrt{2}$。最后，移动过的原子沿通道进入读出区增设的那一排光阱，其余原子随后移到下方对应的行，至此可以测量所有原子。
+  status: machine
+- id: fd03bc5a54138b9d
+  en: We write the program as a function of the size of the grid, because we will build much larger versions later. Its positions assume a model of the same size, made with `zoned_model(rows, cols)`. It can be drawn like any FatQat program. Operations without targets, such as `Move` and `Rydberg`, act on the whole array and appear as boxes across all atoms.
+  zh: 后面还要在更大的网格上运行同一程序，因此我们把网格大小作为函数参数。程序中的坐标对应由 `zoned_model(rows, cols)` 生成的同尺寸模型。可以像画其他 FatQat 程序一样画出这段程序。`Move` 和 `Rydberg` 等不指定目标的操作作用于整个阵列，图中用横跨所有原子的方框表示。
+  status: machine
+- id: 778a33fa5378c6fa
+  en: Following the atoms
+  zh: 跟踪原子的位置
+  status: machine
+- id: 92d04daf0abda87d
+  en: What happens when this program runs? Two different things. Loading, picking up, moving and dropping off atoms changes where the atoms are; it takes time, but it leaves their quantum state alone. The laser pulses change the quantum state, and which atoms a pulse affects depends on where the atoms are at that moment. So to understand a program, we first follow its atoms.
+  zh: 执行程序时，需要分别跟踪原子的位置和量子态。装载、提起、移动和放下原子都会改变位置，这些步骤需要时间，但不改变量子态。激光脉冲会改变量子态，而它作用于哪些原子又取决于当时的位置。因此，先跟踪原子的运动，就能确定每个脉冲的作用对象。
+  status: machine
+- id: c077dff6d360a04a
+  en: 'The class `AtomTracker` does this. It stores the position of each atom, the atoms each AOD holds, and the time and expected errors accumulated so far. Its method `apply` processes one instruction of a program: it checks the instruction against the model, updates the positions, and returns the gates the instruction performs as a list of `(operation, targets)` pairs.'
+  zh: '`AtomTracker` 记录每个原子的位置、各个 AOD 夹持的原子、累计耗时和错误数的期望值。每次调用 `apply` 处理一条指令。它先按模型的规则检查指令，再更新位置，最后以 `(operation, targets)` 列表的形式返回这条指令执行的量子门。'
+  status: machine
+- id: d9b121bfd1d4cbbf
+  en: The checks are the rules of the processor. An atom must be loaded before it is used, and only once. `Load` and `Dropoff` must put every atom into an empty trap, and `Move` and `Dropoff` need an AOD that holds atoms. An AOD holds atoms on a grid, with one tweezer at every crossing of the columns and rows of the atoms it lifts, so `Pickup` fails if another atom sits on one of those crossings. The Raman beams apply only the rotations `RX`, `RY` and `RZ`. Atoms can only be measured in the readout zone. The processor has no feedback during a program, so conditional instructions are refused, and so is any operation the processor does not have.
+  zh: 每个原子都要先装载再使用，且只能装载一次。执行 `Load` 或 `Dropoff` 时，每个原子的目的地都必须是空阱。执行 `Move` 或 `Dropoff` 时，AOD 必须已夹持原子。AOD 会在目标原子所在行与列的每个交点形成光镊，只要其中一个交点上还有目标以外的原子，`Pickup` 就会失败。拉曼光束只支持 `RX`、`RY` 和 `RZ` 旋转。原子只能在读出区测量。处理器在程序执行期间不支持反馈，因此会拒绝条件指令，也会拒绝没有实现的操作。
+  status: machine
+- id: 58a696f91bd54c09
+  en: 'The `CZ` gates of a Rydberg pulse come from the gate sites: the two atoms of every site whose left and right traps are both occupied are entangled. `Pickup` and `Dropoff` return a `Transfer` marker on each atom; we explain it when we add noise.'
+  zh: 里德堡脉冲在哪些原子之间施加 `CZ`，取决于门操作位点的占据情况。只要一个位点的左右两个阱位上都有原子，脉冲就会使这两个原子纠缠。`Pickup` 和 `Dropoff` 会为每个转移的原子返回一个 `Transfer` 标记，添加噪声时就会用到它。
+  status: machine
+- id: 5d4143018482ab88
+  en: Scheduling a program
+  zh: 生成程序调度表
+  status: machine
+- id: 66c3e13c9e6576bf
+  en: 'The function `schedule` follows the atoms of a program once from start to finish. It lets an `AtomTracker` process every instruction and records the processor after each one: the time, the positions of the atoms, the atoms in the AOD, the gates performed, the atoms a Raman pulse rotates or a measurement reads, and the expected errors so far. The result is a list with one step per instruction. In it, atoms are numbered across all quantum registers of the program.'
+  zh: '`schedule` 从头到尾跟踪一次原子的运动。它让 `AtomTracker` 逐条处理指令，每执行完一条就记录当前时间、各原子的位置、AOD 夹持的原子、执行过的门、受拉曼脉冲作用或被测量的原子，以及累计的预期错误数。返回的列表中，每条指令对应一步，所有量子寄存器中的原子统一编号。'
+  status: machine
+- id: 00b0360ed8837564
+  en: 'Everything that follows reads this schedule: the simulator takes its gates, the budget its times and errors, and the animation its positions. FatQat''s neutral-atom compiler works the same way: `fq.compiler.compile_to_na` produces a schedule that both the simulator and the animation read.'
+  zh: 后面的计算和动画共用这张调度表。模拟器读取量子门，估算耗时和错误数时读取时间和错误记录，绘制动画时读取位置。FatQat 的中性原子编译器也采用同样的做法，`fq.compiler.compile_to_na` 生成的调度表可供模拟器和动画共用。
+  status: machine
+- id: 20fb58887b1c17b5
+  en: The quantum part is a circuit
+  zh: 从调度表提取等效量子线路
+  status: machine
+- id: ccb0f8cf25e44926
+  en: 'The schedule shows that every quantum effect of the processor is an ordinary gate. A Raman pulse rotates each atom it reaches, and a Rydberg pulse applies `CZ` on each occupied gate site. Loading and moving atoms only change their positions; they leave only the `Transfer` markers, which do nothing to the state. The positions follow from the program alone: they do not depend on measurement results. So the gates of every step are known before the program runs, and the quantum part of a program is an ordinary circuit, the same in every shot. We call it the equivalent circuit of the program: it has the same effect on the qubits as the program, but leaves out the positions and the timing. The function `equivalent_circuit` collects it from the schedule.'
+  zh: 从调度表可以看出，处理器对量子态的作用都能用常规量子门描述。拉曼脉冲旋转照射到的每个原子，里德堡脉冲在每个有一对原子的位点施加 `CZ`。装载和搬运只改变位置，在线路中只留下不改变量子态的 `Transfer` 标记。原子的位置完全由程序决定，与测量结果无关。因此，运行前就能确定每一步要执行的门，每次采样执行的量子线路都相同。我们把这条线路称为程序的等效线路。它省去了位置和时序信息，对量子比特的作用却与原程序相同。`equivalent_circuit` 从调度表中提取这条线路。
+  status: machine
+- id: 3b639f13dbce2c6e
+  en: 'The circuit contains what the pulses did: an `RY` on every atom, a `CZ` on each of the four gate sites, an `RY` back on the moved atoms, and the measurements. The drawing leaves out the `Transfer` markers. The moves are gone: they decide which gates happen, and they cost time and errors, but they are not part of the ideal quantum evolution.'
+  zh: 线路保留了脉冲的作用。先对每个原子施加 `RY`，再在四个门操作位点各施加一个 `CZ`，然后对移动过的原子施加反向的 `RY` 旋转，最后测量。图中省略了 `Transfer` 标记。原子的移动决定了哪些门会执行，也耗费时间、引入错误，但不参与理想的量子演化，因此图中看不到移动指令。
+  status: machine
+- id: b6f5e64216a984d0
+  en: This is why we turn the program into its equivalent circuit. FatQat's simulator already runs circuits of this kind, so we do not have to write any state-vector code. The parts that are special to the processor, the positions, the time and the rules, stay in the schedule.
+  zh: FatQat 的模拟器可以直接运行这条等效线路，因此无需自己编写态矢量演化代码。位置、时间和运行规则等处理器特有的信息都留在调度表中。
+  status: machine
+- id: c7350e53992f40a4
+  en: A simulator for the processor
+  zh: 实现处理器模拟器
+  status: machine
+- id: 6f49fa5cc301c09d
+  en: 'Now we wrap all this in a backend for the processor. `ZonedAtomSimulator` inherits from FatQat''s `Simulator`. Its `run` schedules the program, which checks the rules and works out the atom positions once for the whole program, and runs the equivalent circuit on the state-vector simulator it inherits. Shots, seeds, result options and noise models work as for `Simulator`. The constructor also tells the simulator the matrix of the `Transfer` marker: the identity, since it does nothing to the state.'
+  zh: 把前面的步骤封装成处理器后端。`ZonedAtomSimulator` 继承 FatQat 的 `Simulator`。调用 `run` 时，先为整个程序生成一次调度表，检查规则并算出各步的原子位置，再用继承来的态矢量模拟器运行等效线路。采样次数、随机种子、结果选项和噪声模型的用法都与 `Simulator` 相同。构造函数还为 `Transfer` 标记指定了单位矩阵，因为它不改变量子态。
+  status: machine
+- id: 10e1bdebeff49b75
+  en: Atom $i$ and atom $i + 4$ form a pair, so in every outcome each atom should agree with its partner. In the outcome strings, classical bit 0 comes first.
+  zh: 原子 $i$ 和原子 $i + 4$ 配成一对，因此每次测量时，同一对中的两个原子应给出相同的结果。结果字符串的第一位对应经典比特 0。
+  status: machine
+- id: d5317249652cb674
+  en: 'FatQat attaches noise to operations: a rule in a `NoiseModel` names an operation, and the simulator applies the noise channel after every occurrence of it. In our equivalent circuit, Rydberg errors therefore attach to `CZ`, Raman errors to the rotations, and measurement errors to the readout.'
+  zh: FatQat 把噪声附加到操作上。在 `NoiseModel` 的规则中指定一个操作后，模拟器每次执行完该操作都会施加相应的噪声信道。因此，在等效线路中，我们把里德堡脉冲的错误关联到 `CZ` 门，把拉曼脉冲的错误关联到旋转门，把测量错误计入读出过程。
+  status: machine
+- id: 491ca7432c8df52d
+  en: 'Transfers are harder: handing an atom between a trap and the AOD can disturb it, but it is not a gate, so the equivalent circuit would have nothing to attach the noise to. This is what the `Transfer` marker is for. `AtomTracker` puts one on every atom at each pickup and dropoff, so transfer errors can attach to it like to any other gate.'
+  zh: 光阱和 AOD 之间的转移也可能扰动原子，但转移本身并不是量子门，等效线路里没有对应的门可以附加噪声。为此，`AtomTracker` 每次提起或放下原子时，都会给涉及的每个原子加上一个 `Transfer` 标记。这样就能像给其他门添加噪声一样，给这个标记添加转移噪声。
+  status: machine
+- id: 11bb3d62023ef5c0
+  en: 'The function `noise_model` builds these rules from the error probabilities of the model. A depolarizing channel with parameter $p = e\,d^2/(d^2 - 1)$ on $d$ levels has error probability exactly $e$, so the simulation uses the same numbers as the budget below, with two exceptions. Both Raman beams produce the same rotation gates, so all rotations get the error probability of the focused beam. And errors from waiting are left out: a FatQat simulator has no clock, so it cannot turn a duration into noise.'
+  zh: '`noise_model` 根据模型中各步的出错概率生成噪声规则。对于 $d$ 能级系统，把退极化信道的参数设为 $p = e\,d^2/(d^2 - 1)$，出错概率就恰好是 $e$。因此，模拟与下文的错误预算采用相同的出错概率，只有两处例外。两束拉曼光产生的旋转门相同，模拟时所有旋转都采用聚焦光束的出错概率。另外，FatQat 模拟器不跟踪时间，无法根据等待时长计算噪声，因此模拟中省略了等待期间的错误。'
+  status: machine
+- id: af604bf84eeed15a
+  en: Depolarizing noise is the simplest choice, but any other channel is added the same way. `fq.noise.AmplitudeDamping(p=...)` models relaxation from $|1\rangle$ to $|0\rangle$, `fq.noise.PhaseDamping(p=...)` models dephasing, and `fq.noise.PauliChannel` gives each Pauli error its own probability. A channel FatQat does not have can be defined as a subclass of `fq.noise.Channel` with its Kraus operators.
+  zh: 退极化噪声最简单，其他信道也可以用同样的方法添加。`fq.noise.AmplitudeDamping(p=...)` 模拟从 $|1\rangle$ 到 $|0\rangle$ 的弛豫，`fq.noise.PhaseDamping(p=...)` 模拟退相位，`fq.noise.PauliChannel` 可以为每种 Pauli 错误分别指定概率。如果 FatQat 没有提供所需的信道，可以继承 `fq.noise.Channel`，用相应的 Kraus 算符定义该信道。
+  status: machine
+- id: a927b06845f02d2a
+  en: Breaking the rules
+  zh: 程序违反运行规则时
+  status: machine
+- id: be77fe8bf811f642
+  en: When a program breaks one of the processor's rules, `AtomTracker` stops with a message that names the atom and the problem, and the simulator refuses to run the program. Each of the following programs contains one such mistake.
+  zh: 如果程序违反处理器的某条规则，`AtomTracker` 就会停止执行，指出哪个原子出了什么问题，模拟器也会拒绝运行该程序。下面的每段程序都故意违反了一条规则。
+  status: machine
+- id: a9362e3d81ae6e87
+  en: Time, errors and success probability
+  zh: 耗时、错误数与成功概率
+  status: machine
+- id: 26f866f178e7abef
+  en: 'The simulator works well for our eight atoms, but it cannot go much further. A state vector of $n$ qubits holds $2^n$ amplitudes, so a laptop runs out of memory at around 30 to 40 qubits, and a processor with hundreds of atoms is far out of reach. The schedule does not have this problem: it only tracks positions, times and error counts, so its cost grows with the length of the program, not exponentially with the number of atoms. We therefore use it to estimate how well a program works without simulating it.'
+  zh: 模拟器可以轻松处理本例中的八个原子，但规模很快就会受到内存限制。$n$ 个量子比特的态矢量要存储 $2^n$ 个振幅。量子比特数达到 30 到 40 个左右，笔记本电脑的内存通常就不够用了，更不用说几百个原子。调度表只跟踪位置、时间和错误数，计算开销随程序长度增长，不会随原子数呈指数增长。因此，无需模拟量子态，也可以用调度表估算程序的表现。
+  status: machine
+- id: 277637712b9010bf
+  en: 'The schedule tells us how long a program takes and how well it is likely to work. The last step holds the total time and the expected number of errors of every kind. To these we add the errors from waiting: every atom loses coherence for the whole duration of the program.'
+  zh: 调度表的最后一项记录了程序的总耗时和各类错误的期望次数。要估算程序的成功概率，还要计入等待期间的错误，因为从程序开始到结束，每个原子都在逐渐失去相干性。
+  status: machine
+- id: ddec1fcfcd0d857f
+  en: 'From the expected errors we estimate the success probability of the program: the probability that no error happens at all. If the errors are independent and each is rare, it is $P \approx e^{-N}$, where $N$ is the total expected number of errors. It is a lower bound on the fidelity of the final state, because a state with an error can still overlap the intended one.'
+  zh: 这里把程序的成功概率定义为一次错误也不发生的概率。如果各次错误相互独立，且每次出错的概率都很小，那么 $P \approx e^{-N}$，其中 $N$ 是错误总数的期望值。即使发生了错误，末态与目标态仍可能有非零重叠，因此无错误概率给出末态保真度的下界。
+  status: machine
+- id: 718cea25c5d61e1b
+  en: We package this as a second backend, `ZonedAtomBudget`. Like any FatQat backend it has a `run` method that returns a job. It does not inherit from `Simulator`, because it simulates nothing.
+  zh: 我们把这套估算方法封装成另一个后端 `ZonedAtomBudget`。和其他 FatQat 后端一样，它的 `run` 方法返回一个作业。这个后端只做估算，不模拟量子态，因此无需继承 `Simulator`。
+  status: machine
+- id: e1b52a43dc67a0e2
+  en: The success probability is lower than the fraction of noisy shots in which every pair agrees. It counts every error, including the idle errors that the simulation leaves out, while many errors, such as a phase flip just before a measurement, leave the pairs in agreement.
+  zh: 估算出的成功概率低于含噪模拟中所有原子对的测量结果都两两一致的采样比例。估算时计入了所有错误，包括模拟中省略的空闲错误。而许多错误并不会破坏这种一致性，例如在测量前一刻发生的相位翻转。
+  status: machine
+- id: d753afeafe2915f7
+  en: Animating the program
+  zh: 用动画展示程序的执行过程
+  status: machine
+- id: 25f5eff4e85d819c
+  en: The schedule also makes it easy to animate any program for this processor. The function `animate` takes a schedule and draws each scene with `draw`. During a `Move` the atoms slide from their old to their new positions; every other instruction is shown for a moment, and the atoms each pulse or measurement acts on light up.
+  zh: 有了调度表，就可以为这台处理器上的任意程序制作动画。`animate` 读取调度表，用 `draw` 绘制每一帧。执行 `Move` 时，原子从原位置平滑移到新位置。其他指令各停留片刻，受到脉冲作用或正在被测量的原子会亮起。
+  status: machine
+- id: 82bde4c6c30d4a7e
+  en: Larger processors
+  zh: 把网格扩大到 800 个原子
+  status: machine
+- id: 0997dfc3e758ec2e
+  en: Because the budget needs no quantum state, we can now look at processors far too large to simulate. We repeat the Bell-pair program on grids of up to 20 × 20 sites, which is 800 atoms. The moves get longer as the zones move apart, but a single Rydberg pulse still entangles all pairs, so the time grows slowly. The success probability falls quickly, because every atom adds its own errors.
+  zh: 估算耗时和错误数无需保存量子态，因此可以研究远超态矢量模拟能力的处理器。我们在不同大小的网格上重复运行贝尔对制备程序，最大的网格有 20 × 20 个位点，共 800 个原子。各区之间的距离增大，搬运路程也随之变长，但一次里德堡脉冲仍能让所有原子对同时纠缠，所以总耗时增长缓慢。每增加一个原子都会引入新的出错机会，因此成功概率迅速下降。
+  status: machine

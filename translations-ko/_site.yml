@@ -450,3 +450,7 @@
   en: Construct and verify quantum gates and entangled states using mixed qubit–qutrit registers and reconfigurable atom-array connectivity.
   ko: 큐비트–큐트릿 혼합 레지스터와 재구성 가능한 원자 배열 연결을 이용해 양자 게이트와 얽힘 상태를 구성하고 검증합니다.
   status: retired
+- id: b596c7ee3f061285
+  en: Zoned neutral-atom processor
+  ko: 구역형 중성 원자 프로세서
+  status: machine

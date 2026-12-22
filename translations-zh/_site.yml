@@ -514,3 +514,7 @@
   en: Construct and verify quantum gates and entangled states using mixed qubit–qutrit registers and reconfigurable atom-array connectivity.
   zh: 利用量子比特–qutrit 混合寄存器和可重构的原子阵列连接，实现量子门、制备纠缠态并加以验证。
   status: retired
+- id: b596c7ee3f061285
+  en: Zoned neutral-atom processor
+  zh: 分区式中性原子处理器
+  status: machine
