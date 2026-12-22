@@ -56,7 +56,7 @@
   status: machine
 - id: a8f123ba36178e9b
   en: Everything is seeded and runs in seconds on a laptop CPU.
-  zh: 所有随机过程均设置种子，在笔记本 CPU 上数秒即可跑完。
+  zh: 所有随机过程均设置种子，在笔记本电脑的 CPU 上数秒即可跑完。
   status: machine
 - id: 322017a9a2ae81a2
   en: The Hamiltonian and its exact spectrum

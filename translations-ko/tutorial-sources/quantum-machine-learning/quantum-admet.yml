@@ -188,7 +188,7 @@
   status: machine
 - id: 9c4c8adde3b481ad
   en: In a downloaded notebook or script, move this loader above the data setup, replace the synthetic `tasks` assignment with the following, and set `NUM_QUBITS = 7`, `NUM_FEATURES = 128`, and `NUM_WEIGHTS = 32` **before** constructing the parameter vectors and candidate programs. Set `root` to your local checkout. These lines are not executed in the documentation build, which always uses the synthetic example.
-  ko: 내려받은 노트북이나 스크립트에서는 이 로더를 데이터 설정 위로 옮기고 합성 `tasks` 할당을 아래 내용으로 바꾸세요. 매개변수 벡터와 후보 프로그램을 만들기 **전에** `NUM_QUBITS = 7`, `NUM_FEATURES = 128`, `NUM_WEIGHTS = 32`를 설정하고 `root`를 로컬 체크아웃에 맞추세요. 문서 빌드는 항상 합성 예제를 쓰므로 이 줄들은 실행하지 않습니다.
+  ko: 내려받은 Jupyter 노트북이나 스크립트에서는 이 로더를 데이터 설정 위로 옮기고 합성 `tasks` 할당을 아래 내용으로 바꾸세요. 매개변수 벡터와 후보 프로그램을 만들기 **전에** `NUM_QUBITS = 7`, `NUM_FEATURES = 128`, `NUM_WEIGHTS = 32`를 설정하고 `root`를 로컬 체크아웃에 맞추세요. 문서 빌드는 항상 합성 예제를 쓰므로 이 줄들은 실행하지 않습니다.
   status: machine
 - id: 646f39afc8ea6b6d
   en: Keep the prepared split's provenance and feature-generation procedure with your experiment. This loader does not establish whether upstream descriptor selection or target scaling used only training data. If you regenerate features, fit preprocessing on training molecules and apply the same fitted transformation to validation and test molecules. Preserve the intended molecular split rather than replacing it with a random row split.

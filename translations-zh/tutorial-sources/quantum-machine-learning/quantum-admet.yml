@@ -188,7 +188,7 @@
   status: machine
 - id: 9c4c8adde3b481ad
   en: In a downloaded notebook or script, move this loader above the data setup, replace the synthetic `tasks` assignment with the following, and set `NUM_QUBITS = 7`, `NUM_FEATURES = 128`, and `NUM_WEIGHTS = 32` **before** constructing the parameter vectors and candidate programs. Set `root` to your local checkout. These lines are not executed in the documentation build, which always uses the synthetic example.
-  zh: 在下载下来的 notebook 或脚本中，把这个加载器移到数据设置之前，用下面的内容替换合成 `tasks` 的赋值，并在构造参数向量和候选程序**之前**设置 `NUM_QUBITS = 7`、`NUM_FEATURES = 128` 和 `NUM_WEIGHTS = 32`。把 `root` 设为你本地检出的目录。这些行在文档生成时不会执行，文档始终使用合成示例。
+  zh: 在下载的 Jupyter Notebook 或脚本中，把这个加载器移到数据设置之前，用下面的内容替换合成 `tasks` 的赋值，并在构造参数向量和候选程序**之前**设置 `NUM_QUBITS = 7`、`NUM_FEATURES = 128` 和 `NUM_WEIGHTS = 32`。把 `root` 设为你本地检出的目录。这些行在文档生成时不会执行，文档始终使用合成示例。
   status: machine
 - id: 646f39afc8ea6b6d
   en: Keep the prepared split's provenance and feature-generation procedure with your experiment. This loader does not establish whether upstream descriptor selection or target scaling used only training data. If you regenerate features, fit preprocessing on training molecules and apply the same fitted transformation to validation and test molecules. Preserve the intended molecular split rather than replacing it with a random row split.
@@ -264,7 +264,7 @@
   status: machine
 - id: cd1f4b85d5dff63d
   en: To keep execution small and offline, we use three qubits, four candidates, synthetic inputs, a fixed line of permitted CX edges, and illustrative depolarizing noise. These replace the original study's large candidate pool, ADMET datasets, and device-calibration-driven generation. COBYLA replaces TorchQuantum autodifferentiation and Adam, and the search and training budgets are small. The scores, rankings, and fitted models below therefore demonstrate the workflow; they are not converged, not ADMET benchmark results, and not a reproduction of the original experiment. Everything is seeded and runs in seconds on a laptop CPU. The final section shows how to load the project's existing feature arrays without importing TorchQuantum or PennyLane.
-  zh: 为了让计算规模小且能离线运行，这里使用 3 个量子比特、4 个候选、合成输入、一条固定的允许 CX 连接的线形结构，以及示例性的退极化噪声。它们替代了原研究中的大规模候选池、ADMET 数据集和由设备校准驱动的生成过程。COBYLA 取代了 TorchQuantum 的自动微分和 Adam，搜索与训练预算也都很小。因此，下文的评分、排序和拟合模型只用于演示流程：它们并未收敛，不是 ADMET 基准结果，也不是对原实验的复现。所有随机过程均设置种子，在笔记本 CPU 上数秒即可跑完。最后一节会说明如何在不导入 TorchQuantum 或 PennyLane 的情况下，加载项目已有的特征数组。
+  zh: 为了让计算规模小且能离线运行，这里使用 3 个量子比特、4 个候选、合成输入、一条固定的允许 CX 连接的线形结构，以及示例性的退极化噪声。它们替代了原研究中的大规模候选池、ADMET 数据集和由设备校准驱动的生成过程。COBYLA 取代了 TorchQuantum 的自动微分和 Adam，搜索与训练预算也都很小。因此，下文的评分、排序和拟合模型只用于演示流程：它们并未收敛，不是 ADMET 基准结果，也不是对原实验的复现。所有随机过程均设置种子，在笔记本电脑的 CPU 上数秒即可跑完。最后一节会说明如何在不导入 TorchQuantum 或 PennyLane 的情况下，加载项目已有的特征数组。
   status: machine
 - id: e7756cf9777420e2
   en: The weight is squared along with the error, so this score can be negative under severe imbalance. We do not clip it.

@@ -240,7 +240,7 @@
   status: retired
 - id: 0c0cf29422fcebf8
   en: Everything is seeded, exact where it can be, and runs in a minute or two on a laptop CPU.
-  zh: 所有随机过程均设置种子，可精确计算的部分一律精确计算，在笔记本 CPU 上一两分钟即可跑完。
+  zh: 所有随机过程均设置种子，可精确计算的部分一律精确计算，在笔记本电脑的 CPU 上一两分钟即可跑完。
   status: machine
 - id: 25abf0c52e6bd762
   en: Nine nodes do not divide evenly into two halves, so the balance target is 4.5 and the penalty cannot reach zero. It contributes a constant floor of $0.25$ to every energy, and still prefers a 4/5 split over any other.

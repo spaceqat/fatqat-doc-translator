@@ -60,7 +60,7 @@
   status: machine
 - id: 3807239a95fd8300
   en: Everything is built from scratch in this notebook. Lengths are in µm and times in µs.
-  zh: 这些功能都在当前笔记本里从头实现。下文的长度以 µm 为单位，时间以 µs 为单位。
+  zh: 本例的全部代码都在这个 Jupyter Notebook 中从头编写。下文的长度以 µm 为单位，时间以 µs 为单位。
   status: machine
 - id: 1aea3809ceb8b68a
   en: The processor
