@@ -178,3 +178,7 @@
   en: The compiler module is under active development. Its interfaces and supported behavior may change between releases. Pin an exact FatQat version when reproducibility matters.
   zh: 编译器仍在开发中，其接口和支持的行为可能随版本变化。需要复现结果时，请固定 FatQat 的具体版本。
   status: machine
+- id: 1780a6cc4c4c64f3
+  en: The optional `routing.parking_dist` sets the parking step in micrometres. It defaults to `1` and accepts positive whole numbers, including `1.0`.
+  zh: 可选参数 `routing.parking_dist` 指定 AOD 列临时避让时的移动步长，单位为微米。默认值为 `1`，取值必须是正整数，也可以写成 `1.0` 这样的浮点数。
+  status: machine

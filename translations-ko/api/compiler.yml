@@ -154,3 +154,7 @@
   en: The compiler module is under active development. Its interfaces and supported behavior may change between releases. Pin an exact FatQat version when reproducibility matters.
   ko: 컴파일러 모듈은 활발히 개발 중이며 릴리스마다 인터페이스와 지원 동작이 바뀔 수 있습니다. 재현성이 중요하면 FatQat 버전을 정확히 고정하세요.
   status: machine
+- id: 1780a6cc4c4c64f3
+  en: The optional `routing.parking_dist` sets the parking step in micrometres. It defaults to `1` and accepts positive whole numbers, including `1.0`.
+  ko: 선택적 매개변수 `routing.parking_dist`는 AOD 열을 임시로 옮길 때의 이동 간격을 마이크로미터 단위로 지정합니다. 기본값은 `1`입니다. 값은 양의 정수여야 하며 `1.0`처럼 정숫값을 나타내는 부동소수점 수도 허용됩니다.
+  status: machine
