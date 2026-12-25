@@ -405,7 +405,7 @@
 - id: b1e1a1096fbc39a3
   en: Pass `execution_config` to [`run()`][fatqat.simulator.Simulator.run] to set a sampling seed, choose parallelism, or control error handling for that call. The `run()` entry below lists the accepted keys, defaults, and restrictions.
   zh: 调用 [`run()`][fatqat.simulator.Simulator.run] 时，可以通过 `execution_config` 为这次运行指定随机种子、选择并行方式或设置错误处理方式。下方的 `run()` 条目列出了可用选项、默认值和约束。
-  status: machine
+  status: retired
 - id: 461cd83313f7611b
   en: <a id="noise"></a>
   zh: <a id="noise"></a>
@@ -433,4 +433,8 @@
 - id: 3d9dd3be5890f9fd
   en: With noise channels on fewer than 10 qubits, `density_matrix` is usually faster than `statevector`, which needs many sampled trajectories to reach comparable precision.
   zh: 对于少于 10 个量子比特、含噪声信道的模拟，`density_matrix` 通常比 `statevector` 更快；后者需要采样大量轨迹才能达到相近的精度。
+  status: machine
+- id: 3741513c8d381d43
+  en: Pass `execution_config` to [`run()`][fatqat.simulator.Simulator.run] to set a sampling seed, choose parallelism, enable [gate fusion](../guide/performance.md#try-gate-fusion), or control error handling for that call. The `run()` entry below lists the accepted keys, defaults, and restrictions.
+  zh: 调用 [`run()`][fatqat.simulator.Simulator.run] 时，可以通过 `execution_config` 为这次运行指定采样随机种子、选择并行方式、启用[门融合](../guide/performance.md#try-gate-fusion)或设置错误处理方式。下方的 `run()` 条目列出了可用选项、默认值和约束。
   status: machine

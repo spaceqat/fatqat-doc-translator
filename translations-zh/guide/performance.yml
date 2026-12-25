@@ -286,3 +286,11 @@
   en: 'For example, 20 qubits need about 16 MiB for a complex128 statevector alone. A density matrix of the same system needs about 16 TiB. Temporary arrays add to these storage costs. For noisy simulations, this makes statevector trajectories useful at sizes where a density matrix is too large; the tradeoff is sampling uncertainty. Below 10 qubits the balance reverses: a density matrix is still small, and one density-matrix run with noise channels is usually faster than the many statevector trajectories needed for comparable precision. The atom-array simulator is an exception; see its [API reference](../api/simulators/atom-array.md).'
   zh: 例如，20 个量子比特仅存储 complex128 态矢量就需要约 16 MiB，而同一系统的密度矩阵需要约 16 TiB。临时数组还会增加内存开销。因此，在密度矩阵过大的含噪模拟中，态矢量轨迹仍可用于更大规模的系统，代价是引入采样不确定度。少于 10 个量子比特时，情况则相反：密度矩阵仍然很小，用密度矩阵模拟一次含噪演化，通常比采样大量态矢量轨迹达到相近精度更快。原子阵列模拟器是个例外，见其 [API 参考](../api/simulators/atom-array.md)。
   status: machine
+- id: 45c1651dd4ff0468
+  en: Try gate fusion
+  zh: 尝试门融合
+  status: machine
+- id: 86cb44024a34b5a0
+  en: 'For circuits with repeated rotations, try `execution_config={"fusion": True}`. Combining rotations on the same qubit can save passes over the state. Fusion is off by default because preparation can outweigh the savings. See the [Simulator API](../api/simulator.md#runtime-and-execution) for supported methods and ordering guarantees.'
+  zh: '如果线路中反复出现旋转门，可以试用 `execution_config={"fusion": True}`。将同一量子比特上的多个旋转合并起来，可以减少遍历量子态数据的次数。由于准备工作花费的时间可能超过融合节省的时间，门融合默认关闭。支持的模拟方法和操作顺序保证见 [Simulator API](../api/simulator.md#runtime-and-execution)。'
+  status: machine

@@ -293,7 +293,7 @@
 - id: b1e1a1096fbc39a3
   en: Pass `execution_config` to [`run()`][fatqat.simulator.Simulator.run] to set a sampling seed, choose parallelism, or control error handling for that call. The `run()` entry below lists the accepted keys, defaults, and restrictions.
   ko: '[`run()`][fatqat.simulator.Simulator.run]의 `execution_config`로 해당 실행에서 사용할 샘플링 시드, 병렬 처리 방식, 오류 처리 방식을 정할 수 있습니다. 설정 항목과 기본값, 제약은 아래 `run()` 항목에 정리되어 있습니다.'
-  status: machine
+  status: retired
 - id: 461cd83313f7611b
   en: <a id="noise"></a>
   ko: <a id="noise"></a>
@@ -321,4 +321,8 @@
 - id: 3d9dd3be5890f9fd
   en: With noise channels on fewer than 10 qubits, `density_matrix` is usually faster than `statevector`, which needs many sampled trajectories to reach comparable precision.
   ko: 큐비트가 10개 미만이고 노이즈 채널이 있다면 보통 `density_matrix`가 `statevector`보다 빠릅니다. 상태 벡터로 비슷한 정밀도를 얻으려면 많은 궤적을 샘플링해야 하기 때문입니다.
+  status: machine
+- id: 3741513c8d381d43
+  en: Pass `execution_config` to [`run()`][fatqat.simulator.Simulator.run] to set a sampling seed, choose parallelism, enable [gate fusion](../guide/performance.md#try-gate-fusion), or control error handling for that call. The `run()` entry below lists the accepted keys, defaults, and restrictions.
+  ko: '[`run()`][fatqat.simulator.Simulator.run]의 `execution_config`로 이번 실행에 사용할 샘플링 시드와 병렬 처리 방식을 지정하거나 [게이트 융합](../guide/performance.md#try-gate-fusion)을 켜거나 오류 처리 방식을 설정할 수 있습니다. 사용할 수 있는 키와 기본값, 제약 조건은 아래 `run()` 항목에 나와 있습니다.'
   status: machine

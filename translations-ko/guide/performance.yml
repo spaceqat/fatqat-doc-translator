@@ -282,3 +282,11 @@
   en: 'For example, 20 qubits need about 16 MiB for a complex128 statevector alone. A density matrix of the same system needs about 16 TiB. Temporary arrays add to these storage costs. For noisy simulations, this makes statevector trajectories useful at sizes where a density matrix is too large; the tradeoff is sampling uncertainty. Below 10 qubits the balance reverses: a density matrix is still small, and one density-matrix run with noise channels is usually faster than the many statevector trajectories needed for comparable precision. The atom-array simulator is an exception; see its [API reference](../api/simulators/atom-array.md).'
   ko: 예를 들어 큐비트 20개의 complex128 상태 벡터만 저장하는 데 약 16 MiB가 필요합니다. 같은 시스템의 밀도 행렬에는 약 16 TiB가 필요하며, 임시 배열이 추가 메모리를 사용합니다. 따라서 노이즈 시뮬레이션에서는 밀도 행렬이 너무 커지는 규모에서도 상태 벡터 궤적을 활용할 수 있습니다. 대신 샘플링 불확실성이 생깁니다. 큐비트가 10개 미만이면 상황이 반대입니다. 밀도 행렬이 여전히 작으므로, 노이즈 채널을 포함한 밀도 행렬 실행 한 번이 비슷한 정밀도에 필요한 많은 상태 벡터 궤적보다 보통 빠릅니다. 원자 배열 시뮬레이터는 예외이며, 자세한 내용은 [API 레퍼런스](../api/simulators/atom-array.md)를 보세요.
   status: machine
+- id: 45c1651dd4ff0468
+  en: Try gate fusion
+  ko: 게이트 융합 시도하기
+  status: machine
+- id: 86cb44024a34b5a0
+  en: 'For circuits with repeated rotations, try `execution_config={"fusion": True}`. Combining rotations on the same qubit can save passes over the state. Fusion is off by default because preparation can outweigh the savings. See the [Simulator API](../api/simulator.md#runtime-and-execution) for supported methods and ordering guarantees.'
+  ko: '회로에 회전 게이트가 반복해서 나오면 `execution_config={"fusion": True}`를 사용해 보세요. 같은 큐비트에 작용하는 여러 회전을 합치면 양자 상태 데이터를 순회하는 횟수를 줄일 수 있습니다. 융합으로 절약하는 시간보다 준비 시간이 더 길 수 있어 기본적으로 게이트 융합은 꺼져 있습니다. 지원하는 시뮬레이션 방식과 연산 순서에 관한 보장 사항은 [Simulator API](../api/simulator.md#runtime-and-execution)를 참고하세요.'
+  status: machine
