@@ -5,14 +5,14 @@
 - id: 8d964a4dc44d98c7
   en: '[`TransitionRelaxation`][fatqat.noise.TransitionRelaxation] describes exactly one explicitly authored local jump operator. It is independent of hardware kind: the same interface can describe a transmon ladder, one atomic decay branch, or another finite-dimensional relaxation mechanism.'
   ko: '[`TransitionRelaxation`][fatqat.noise.TransitionRelaxation]은 명시적으로 작성한 국소 점프 연산자 정확히 하나를 나타냅니다. 하드웨어 종류와 독립적이므로 같은 인터페이스로 transmon 사다리, 원자 감쇠 분기 하나, 다른 유한 차원 이완 과정을 표현할 수 있습니다.'
-  status: machine
+  status: retired
 - id: e90bd0a91c88ea0f
   en: Each coefficient key is `(source, destination)`, and one descriptor defines
   ko: 각 계수의 키는 `(source, destination)`이며, 선언 하나는 다음을 정의합니다.
   status: machine
 - id: cafd71f5be3baac5
   en: FATQAT validates nonnegative level indices at construction and checks them against the physical target dimension during backend preparation. Numerical index order does not by itself determine energy order; the caller identifies the physically relaxing source and destination states.
-  ko: FATQAT은 생성 시 준위 인덱스가 비음수인지 확인하고, 백엔드 준비 중 물리 대상 차원과 비교해 검사합니다. 숫자 인덱스의 순서 자체가 에너지 순서를 뜻하지는 않습니다. 물리적으로 이완하는 출발 상태와 도착 상태는 호출자가 지정해야 합니다.
+  ko: FatQat은 생성 시 준위 인덱스가 비음수인지 확인하고, 백엔드 준비 중 물리 대상 차원과 비교해 검사합니다. 숫자 인덱스의 순서 자체가 에너지 순서를 뜻하지는 않습니다. 물리적으로 이완하는 출발 상태와 도착 상태는 호출자가 지정해야 합니다.
   status: machine
 - id: d8cfd0647f813492
   en: Shared and separate jumps
@@ -20,7 +20,7 @@
   status: machine
 - id: 98837e96b2e95a26
   en: 'Terms in one descriptor are components of one coherent jump operator. For example, a truncated bosonic lowering operator for a transmon-like model can contain both ladder transitions, while two uncorrelated atom-like decay branches use separate descriptors:'
-  ko: 선언 하나의 각 항은 하나의 결맞음 점프 연산자를 구성합니다. 예를 들어 transmon과 비슷한 모델의 잘린 보손 하강 연산자에는 두 사다리 전이를 함께 넣을 수 있지만, 서로 상관없는 원자형 감쇠 분기 두 개에는 별도 선언을 사용합니다.
+  ko: 선언 하나의 각 항은 하나의 결맞음 점프 연산자를 구성합니다. 예를 들어 트랜스몬과 비슷한 모델의 잘린 보손 하강 연산자에는 두 사다리 전이를 함께 넣을 수 있지만, 서로 상관없는 원자형 감쇠 분기 두 개에는 별도 선언을 사용합니다.
   status: machine
 - id: f5ee9bd697b43f21
   en: In rate mode, the two atom descriptors become separate collapse operators and dissipators, with no cross terms. In finite mode, they become sequential channel applications in registration order. Putting both atom transitions in one descriptor would instead make them components of one coherent jump and can produce coherence between the destination states.
@@ -29,7 +29,7 @@
 - id: 81fa261e8ba5005e
   en: This distinction is explicit. FATQAT does not infer it from labels such as `atom` or `transmon`, and it does not insert harmonic-oscillator coefficients. Supply `1`, `sqrt(2)`, or measured matrix elements directly.
   ko: 이 구분은 직접 명시해야 합니다. FATQAT은 `atom`이나 `transmon` 같은 레이블로 이를 추론하거나 조화 진동자 계수를 자동으로 넣지 않습니다. `1`, `sqrt(2)`, 측정한 행렬 원소를 직접 지정하세요.
-  status: machine
+  status: retired
 - id: adf8d27d0bf6cec5
   en: 'Coefficient scale is not normalized: rescaling every coefficient by $\alpha\ne0$ and the strength by $1/|\alpha|^2$ leaves the channel or dissipator unchanged, subject to the finite-form bounds below.'
   ko: 계수 크기는 정규화하지 않습니다. 모든 계수를 $\alpha\ne0$배 하고 세기를 $1/|\alpha|^2$배 하면, 아래의 유한 형식 경계를 만족하는 한 채널이나 소산자는 달라지지 않습니다.
@@ -37,7 +37,7 @@
 - id: 186b7b6ad32dbc67
   en: Finite channel form
   ko: 유한 채널 형식
-  status: machine
+  status: retired
 - id: bc8b7fd28400fbd4
   en: Use a scalar `p` in `[0, 1]` for one elementary Kraus-channel application on a matrix simulator.
   ko: 행렬 시뮬레이터에서 기본 Kraus 채널을 한 번 적용하려면 `[0, 1]` 범위의 스칼라 `p`를 사용하세요.
@@ -57,7 +57,7 @@
 - id: 28792c3b6fcacbb0
   en: Continuous form
   ko: 연속 형식
-  status: machine
+  status: retired
 - id: fedf6aa4847067df
   en: Use a finite, nonnegative scalar `rate` on a compatible pulse emulator. One descriptor resolves to
   ko: 호환되는 펄스 에뮬레이터에서 유한한 비음수 스칼라 `rate`를 사용하세요. 선언 하나는 다음과 같이 해석됩니다.
@@ -73,4 +73,24 @@
 - id: f09d8d3805d810dd
   en: See [Backend support](backend-support.md) for accepted forms and scopes.
   ko: 허용되는 형식과 범위는 [백엔드 지원 범위](backend-support.md)를 참고하세요.
+  status: machine
+- id: 423a365db191b8f6
+  en: Supply the transition coefficients directly. Their values determine the relative strength and phase of the terms in the jump.
+  ko: 전이 계수를 직접 지정하세요. 계수는 점프 연산자를 이루는 각 항의 상대 세기와 위상을 정합니다.
+  status: machine
+- id: 2eddd5731a6c3aee
+  en: A [`TransitionRelaxation`][fatqat.noise.TransitionRelaxation] describes one local jump operator from the transition coefficients you supply. The same interface can describe a transmon ladder or a decay branch in an atom.
+  ko: '[`TransitionRelaxation`][fatqat.noise.TransitionRelaxation] 하나는 입력한 전이 계수로 국소 점프 연산자 하나를 정의합니다. 트랜스몬의 인접 준위 사이 전이나 원자의 붕괴 경로 하나를 같은 인터페이스로 기술할 수 있습니다.'
+  status: machine
+- id: cc9b0c9fa6e532f8
+  en: Choose either `p` for the jump strength of a finite simulator channel or `rate` for continuous evolution in a pulse emulator.
+  ko: 점프의 세기는 두 형태 중 하나로 지정합니다. 시뮬레이터의 유한 채널에는 `p`를, 펄스 에뮬레이터의 연속 진화에는 `rate`를 사용하세요.
+  status: machine
+- id: 2d28a7a38a6b0fee
+  en: <a id="finite-channel-form"></a>
+  ko: <a id="finite-channel-form"></a>
+  status: machine
+- id: 4a32bb4205342d0c
+  en: <a id="continuous-form"></a>
+  ko: <a id="continuous-form"></a>
   status: machine

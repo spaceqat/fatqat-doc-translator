@@ -5,14 +5,14 @@
 - id: 8d964a4dc44d98c7
   en: '[`TransitionRelaxation`][fatqat.noise.TransitionRelaxation] describes exactly one explicitly authored local jump operator. It is independent of hardware kind: the same interface can describe a transmon ladder, one atomic decay branch, or another finite-dimensional relaxation mechanism.'
   zh: '[`TransitionRelaxation`][fatqat.noise.TransitionRelaxation] 恰好描述一个显式指定的局域跃迁算符。它不依赖硬件类型：同一接口可以描述 transmon 阶梯、一个原子衰减分支，或其他有限维弛豫机制。'
-  status: machine
+  status: retired
 - id: e90bd0a91c88ea0f
   en: Each coefficient key is `(source, destination)`, and one descriptor defines
   zh: 每个系数的键为 `(source, destination)`，一个描述符定义
   status: machine
 - id: cafd71f5be3baac5
   en: FATQAT validates nonnegative level indices at construction and checks them against the physical target dimension during backend preparation. Numerical index order does not by itself determine energy order; the caller identifies the physically relaxing source and destination states.
-  zh: FATQAT 在构造时验证能级索引非负，并在后端准备阶段检查索引是否位于物理目标的维数范围内。数值索引顺序本身不决定能量顺序；调用者需要指定物理弛豫的源态和目标态。
+  zh: FatQat 在构造时验证能级索引非负，并在后端准备阶段检查索引是否位于物理目标的维数范围内。数值索引顺序本身不决定能量顺序；调用者需要指定物理弛豫的源态和目标态。
   status: machine
 - id: d8cfd0647f813492
   en: Shared and separate jumps
@@ -29,7 +29,7 @@
 - id: 81fa261e8ba5005e
   en: This distinction is explicit. FATQAT does not infer it from labels such as `atom` or `transmon`, and it does not insert harmonic-oscillator coefficients. Supply `1`, `sqrt(2)`, or measured matrix elements directly.
   zh: 这种区别需要显式指定。FATQAT 不会根据 `atom` 或 `transmon` 等标签推断，也不会自动插入谐振子系数。请直接提供 `1`、`sqrt(2)` 或实测矩阵元。
-  status: machine
+  status: retired
 - id: adf8d27d0bf6cec5
   en: 'Coefficient scale is not normalized: rescaling every coefficient by $\alpha\ne0$ and the strength by $1/|\alpha|^2$ leaves the channel or dissipator unchanged, subject to the finite-form bounds below.'
   zh: 系数尺度不会归一化：将所有系数乘以 $\alpha\ne0$，并将强度乘以 $1/|\alpha|^2$，信道或耗散子保持不变，但仍须满足下述有限信道形式的边界条件。
@@ -37,7 +37,7 @@
 - id: 186b7b6ad32dbc67
   en: Finite channel form
   zh: 有限信道形式
-  status: machine
+  status: retired
 - id: bc8b7fd28400fbd4
   en: Use a scalar `p` in `[0, 1]` for one elementary Kraus-channel application on a matrix simulator.
   zh: 使用位于 `[0, 1]` 的标量 `p`，在矩阵模拟器上施加一次基本 Kraus 信道。
@@ -48,7 +48,7 @@
   status: machine
 - id: 7d7a34d8d92ab44d
   en: The operator under the square root must be positive semidefinite. When several declarations match the same target, the simulator applies their channels sequentially in authored (registration) order. For two unit-coefficient branches from the same source level, survival is $(1-p_1)(1-p_2)$ rather than $1-p_1-p_2$, a discrepancy of $p_1p_2$. Destination populations can also depend on registration order, with those differences beginning at second order. Sequential composition therefore agrees with simultaneous independent decay only to first order for small probabilities. Use rate mode on a pulse emulator when accurate continuous competing-decay dynamics matter.
-  zh: 平方根下的算符必须为半正定。当多个声明匹配同一目标时，模拟器按指定的注册顺序依次施加其信道。对于从同一源能级出发、系数均为一的两个分支，存活概率为 $(1-p_1)(1-p_2)$，而不是 $1-p_1-p_2$，差值为 $p_1p_2$。目标态布居也可能依赖注册顺序，这种差异从二阶开始出现。因此，只有在小概率下一阶近似的意义上，顺序复合才与同时发生的独立衰减一致。如果需要准确的连续竞争衰减动力学，请在脉冲仿真器上使用速率模式。
+  zh: 平方根下的算符必须为半正定。当多个声明匹配同一目标时，模拟器按指定的注册顺序依次施加其信道。对于从同一源能级出发、系数均为一的两个分支，存活概率为 $(1-p_1)(1-p_2)$，而不是 $1-p_1-p_2$，差值为 $p_1p_2$。到达各目标态的概率也可能随注册顺序而变，这种差异从二阶开始出现。因此，只有在小概率下一阶近似的意义上，顺序复合才与同时发生的独立衰减一致。如果需要准确的连续竞争衰减动力学，请在脉冲仿真器上使用速率模式。
   status: machine
 - id: c10715c519f9c6ad
   en: '`p` is a dimensionless jump strength rather than necessarily the total jump probability. For a basis state $|s\rangle$, the jump probability is'
@@ -57,7 +57,7 @@
 - id: 28792c3b6fcacbb0
   en: Continuous form
   zh: 连续形式
-  status: machine
+  status: retired
 - id: fedf6aa4847067df
   en: Use a finite, nonnegative scalar `rate` on a compatible pulse emulator. One descriptor resolves to
   zh: 在兼容的脉冲仿真器上使用有限且非负的标量 `rate`。一个描述符解析为
@@ -73,4 +73,24 @@
 - id: f09d8d3805d810dd
   en: See [Backend support](backend-support.md) for accepted forms and scopes.
   zh: 支持的形式和作用域见[后端支持](backend-support.md)。
+  status: machine
+- id: 423a365db191b8f6
+  en: Supply the transition coefficients directly. Their values determine the relative strength and phase of the terms in the jump.
+  zh: 直接给出各跃迁的系数。它们决定同一个跃迁算符中各项的相对强度和相位。
+  status: machine
+- id: 2eddd5731a6c3aee
+  en: A [`TransitionRelaxation`][fatqat.noise.TransitionRelaxation] describes one local jump operator from the transition coefficients you supply. The same interface can describe a transmon ladder or a decay branch in an atom.
+  zh: 一个 [`TransitionRelaxation`][fatqat.noise.TransitionRelaxation] 根据你给出的跃迁系数定义一个局部跃迁算符。可以用它描述 Transmon 相邻能级之间的跃迁，也可以描述原子的一条衰变路径。
+  status: machine
+- id: cc9b0c9fa6e532f8
+  en: Choose either `p` for the jump strength of a finite simulator channel or `rate` for continuous evolution in a pulse emulator.
+  zh: 跃迁强度有两种写法，只能选一种。模拟器用 `p` 设置有限信道的跃迁强度，脉冲仿真器用 `rate` 设置连续演化的速率。
+  status: machine
+- id: 2d28a7a38a6b0fee
+  en: <a id="finite-channel-form"></a>
+  zh: <a id="finite-channel-form"></a>
+  status: machine
+- id: 4a32bb4205342d0c
+  en: <a id="continuous-form"></a>
+  zh: <a id="continuous-form"></a>
   status: machine

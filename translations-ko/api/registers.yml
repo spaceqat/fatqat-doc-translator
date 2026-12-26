@@ -1,7 +1,7 @@
 - id: 691d61e78e0dda95
   en: Registers give quantum and classical program slots stable identities. With `Program(quantum_count, classical_count)`, each positive count creates one default register named `"q"` or `"c"`; zero creates no register of that kind. Construct registers explicitly when you need other names, multiple registers, grids, metadata, or local dimensions greater than two.
   ko: 레지스터는 프로그램의 양자 슬롯과 고전 슬롯에 안정적인 식별자를 부여합니다. `Program(quantum_count, classical_count)`에서는 각 개수가 양수이면 이름이 `"q"` 또는 `"c"`인 기본 레지스터 하나를 만듭니다. 0이면 해당 종류의 레지스터를 만들지 않습니다. 다른 이름, 여러 레지스터, 격자, 메타데이터, 2보다 큰 국소 차원이 필요하면 레지스터를 명시적으로 생성하세요.
-  status: machine
+  status: retired
 - id: 8cb2803a775360b2
   en: Register types
   ko: 레지스터 타입
@@ -9,51 +9,51 @@
 - id: 9e3a659c7e2767c4
   en: '**Register choices**'
   ko: '**레지스터 선택**'
-  status: machine
+  status: retired
 - id: 8409c40de8d2be00
   en: '| Type | Program role | Size |'
   ko: '| 타입 | 프로그램에서의 역할 | 크기 |'
-  status: machine
+  status: retired
 - id: 083a0b64061c5c56
   en: '| [`Register`][fatqat.Register] | Common base class; not itself accepted as a quantum or classical register by [`Program`][fatqat.Program] | Explicit positive `size` |'
   ko: '| [`Register`][fatqat.Register] | 공통 기반 클래스. [`Program`][fatqat.Program]은 이 타입 자체를 양자 또는 고전 레지스터로 받지 않습니다. | 명시적인 양수 `size` |'
-  status: machine
+  status: retired
 - id: 8b5d1f2bd3ee607f
   en: '| [`QuantumRegister`][fatqat.QuantumRegister] | Quantum operation and measurement targets | Explicit positive `size` |'
   ko: '| [`QuantumRegister`][fatqat.QuantumRegister] | 양자 연산과 측정의 대상 | 명시적인 양수 `size` |'
-  status: machine
+  status: retired
 - id: a5462404a4461f97
   en: '| [`ClassicalRegister`][fatqat.ClassicalRegister] | Measurement outputs and condition values | Explicit positive `size` |'
   ko: '| [`ClassicalRegister`][fatqat.ClassicalRegister] | 측정 출력과 조건 값 | 명시적인 양수 `size` |'
-  status: machine
+  status: retired
 - id: 431b13d0aadb5192
   en: '| [`GridRegister`][fatqat.GridRegister] | Quantum targets with rectangular selection helpers | Derived as `rows * cols` |'
   ko: '| [`GridRegister`][fatqat.GridRegister] | 직사각형 선택 도우미를 제공하는 양자 대상 | `rows * cols`로 결정 |'
-  status: machine
+  status: retired
 - id: 5fb7f7fc1d11dfa3
   en: '| [`ModeRegister`][fatqat.ModeRegister] | Optical modes with no fixed dimension; run on [`LOSimulator`](simulators/linear-optics.md) | Explicit positive `size` |'
   ko: '| [`ModeRegister`][fatqat.ModeRegister] | 고정 차원이 없는 광학 모드. [`LOSimulator`](simulators/linear-optics.md)로 실행합니다. | 명시적인 양수 `size` |'
-  status: machine
+  status: retired
 - id: dd214391e66b73ba
   en: '| [`CountRegister`][fatqat.CountRegister] | Photon counts from measuring a `ModeRegister` | Explicit positive `size` |'
   ko: '| [`CountRegister`][fatqat.CountRegister] | `ModeRegister` 측정에서 얻는 광자 수 | 명시적인 양수 `size` |'
-  status: machine
+  status: retired
 - id: be1396b39ae8a1dd
   en: Names are labels and need not be unique. Keep and index the same register objects that you pass to [`Program`][fatqat.Program]; a newly constructed register with the same fields is not interchangeable. `metadata` is a mutable, string-keyed mapping for application data.
   ko: 이름은 라벨이며 고유할 필요가 없습니다. [`Program`][fatqat.Program]에 전달한 레지스터 객체를 그대로 보관하고 인덱싱하세요. 필드가 같더라도 새로 만든 레지스터로 대체할 수 없습니다. `metadata`는 애플리케이션 데이터를 담는 수정 가능한 문자열 키 매핑입니다.
-  status: machine
+  status: retired
 - id: 8a4e4bb220732b0e
   en: 'Indexing with `register[index]` creates an immutable [`RegisterRef`][fatqat.RegisterRef]. In a program with multiple registers, pass the explicit ref rather than an ambiguous integer:'
   ko: '`register[index]`로 인덱싱하면 불변 [`RegisterRef`][fatqat.RegisterRef]가 생성됩니다. 레지스터가 여러 개인 프로그램에서는 의미가 모호한 정수 대신 명시적 참조를 전달하세요.'
-  status: machine
+  status: retired
 - id: c0c6fd131762d197
   en: 'Call [`quantum_register.all()`][fatqat.QuantumRegister.all] to select every member in increasing index order. It returns a [`RegisterView`](#fatqat.RegisterView), which can be passed to view-capable operations:'
   ko: '[`quantum_register.all()`][fatqat.QuantumRegister.all]을 호출하면 모든 원소를 인덱스가 증가하는 순서로 선택합니다. 반환되는 [`RegisterView`](#fatqat.RegisterView)는 뷰를 지원하는 연산에 전달할 수 있습니다.'
-  status: machine
+  status: retired
 - id: 54c33581f9022c8a
   en: '`dim=2` creates qubits or classical bits. A larger value creates qudits or d-ary classical digits; the quantum and classical dimensions of each measurement pair must match. Register construction accepts every integer dimension of at least two, but individual operations and backends may support only some dimensions. See [Write quantum computations with Program](../guide/program.md) for a mixed qubit-qutrit example.'
   ko: '`dim=2`는 큐비트 또는 고전 비트를 만듭니다. 더 큰 값은 큐디트 또는 d진 고전 숫자를 만듭니다. 측정 쌍마다 양자 차원과 고전 차원이 같아야 합니다. 레지스터는 2 이상의 모든 정수 차원으로 생성할 수 있지만, 개별 연산이나 백엔드는 일부 차원만 지원할 수 있습니다. 큐비트와 큐트릿을 함께 쓰는 예제는 [Program으로 양자 계산 작성](../guide/program.md)을 참고하세요.'
-  status: machine
+  status: retired
 - id: c44a7a9a6fff9cd2
   en: Register selections
   ko: 레지스터 선택
@@ -61,15 +61,15 @@
 - id: bb73b2c0933df865
   en: Every [`QuantumRegister`][fatqat.QuantumRegister] provides `all()`. A [`GridRegister`][fatqat.GridRegister] additionally arranges logical targets in row-major order and provides `row()`, `column()`, and `block()` selections. It does not assign physical coordinates. The flat index of `(row, col)` is `row * cols + col`, and all selection helpers return [`RegisterView`](#fatqat.RegisterView) objects rather than tuples of refs.
   ko: 모든 [`QuantumRegister`][fatqat.QuantumRegister]는 `all()`을 제공합니다. [`GridRegister`][fatqat.GridRegister]는 추가로 논리적 대상을 행 우선 순서로 배열하고 `row()`, `column()`, `block()` 선택을 제공합니다. 물리적 좌표를 지정하는 것은 아닙니다. `(row, col)`의 평탄화된 인덱스는 `row * cols + col`이며, 모든 선택 도우미는 참조 튜플 대신 [`RegisterView`](#fatqat.RegisterView) 객체를 반환합니다.
-  status: machine
+  status: retired
 - id: 25cb5e21e070233e
   en: 'For a `GridRegister(2, 3)`, the helpers select these flat indices:'
   ko: '`GridRegister(2, 3)`에서 선택 도우미는 다음의 평탄화된 인덱스를 선택합니다.'
-  status: machine
+  status: retired
 - id: 97cacdb4e636f134
   en: '**Grid selection order**'
   ko: '**격자 선택 순서**'
-  status: machine
+  status: retired
 - id: 90f909f89abded69
   en: '| Expression | Selected indices, in order |'
   ko: '| 표현식 | 선택되는 인덱스 순서 |'
@@ -77,7 +77,7 @@
 - id: ae00437427703276
   en: Pass views to [`add`][fatqat.Program.add]. Every built-in unitary gate accepts them. Unary gates act independently on each selected member; multi-target gates zip corresponding members from one view per operand. All views must use the same selector kind and cardinality, and selections on the same register cannot overlap. [`Put`][fatqat.operations.Put] accepts one view as its complete target collection and records one variadic operation. Measurements and QASM export require scalar targets. The backend validates physical placement and connectivity. See [Write quantum computations with Program](../guide/program.md) for the ordinary Program workflow and [Test a Program against a hardware profile](../guide/hardware-profile-simulation.md) for physical placement.
   ko: 뷰는 [`add`][fatqat.Program.add]에 전달하세요. 모든 내장 유니터리 게이트가 뷰를 받습니다. 단항 게이트는 선택한 각 원소에 독립적으로 작용합니다. 여러 대상의 게이트는 피연산자별 뷰 하나씩을 받아 대응하는 원소를 짝짓습니다. 모든 뷰는 선택자 종류와 원소 수가 같아야 하고, 같은 레지스터의 선택 영역은 겹칠 수 없습니다. [`Put`][fatqat.operations.Put]은 뷰 하나를 전체 대상 모음으로 받아 가변 인자 연산 하나를 기록합니다. 측정과 QASM 내보내기에는 스칼라 대상이 필요합니다. 물리적 배치와 연결성은 백엔드가 검증합니다. 일반적인 Program 흐름은 [Program으로 양자 계산 작성](../guide/program.md), 물리적 배치는 [하드웨어 프로필로 Program 검증](../guide/hardware-profile-simulation.md)을 참고하세요.
-  status: machine
+  status: retired
 - id: 775a1ac456c4b3c7
   en: <a id="fatqat.registers.RegisterView"></a>
   ko: <a id="fatqat.registers.RegisterView"></a>
@@ -89,7 +89,7 @@
 - id: 59e5c30d3b63d81c
   en: Immutable, hashable target returned by quantum-register selection helpers. Its [`register`](#fatqat.RegisterView.register) attribute identifies the selected quantum register. Obtain views from register helpers; direct construction is unsupported.
   ko: 양자 레지스터 선택 도우미가 반환하는 불변이며 해시 가능한 대상입니다. [`register`](#fatqat.RegisterView.register) 속성은 선택한 양자 레지스터를 가리킵니다. 뷰는 레지스터 도우미로 얻어야 하며 직접 생성은 지원하지 않습니다.
-  status: machine
+  status: retired
 - id: 20e5db736594be82
   en: <a id="fatqat.registers.RegisterView.register"></a>
   ko: <a id="fatqat.registers.RegisterView.register"></a>
@@ -101,11 +101,11 @@
 - id: 39c0d0a7c2fb5584
   en: '**Type:** `fatqat.QuantumRegister`'
   ko: '**타입:** `fatqat.QuantumRegister`'
-  status: machine
+  status: retired
 - id: 79940bf3787ca7fb
   en: Quantum register containing the selected members.
   ko: 선택한 원소가 속한 양자 레지스터입니다.
-  status: machine
+  status: retired
 - id: c0705ed34246696b
   en: Resource layouts
   ko: 자원 배치 매핑
@@ -113,7 +113,7 @@
 - id: 161d9e646eaed274
   en: A [`ResourceLayout`][fatqat.ResourceLayout] associates scalar quantum [`RegisterRef`][fatqat.RegisterRef] operands with device labels. Most applications can use the backend's default layout; pass `resource_layout=` when you need a specific supported placement. Each backend defines the labels it accepts and checks coverage, uniqueness, dimensions, placement, and connectivity when the program runs. [`PulseOperation`][fatqat.operations.PulseOperation] channels address the emulator model directly and do not use this layout.
   ko: '[`ResourceLayout`][fatqat.ResourceLayout]은 스칼라 양자 [`RegisterRef`][fatqat.RegisterRef] 피연산자를 장치 라벨에 연결합니다. 대부분의 애플리케이션에서는 백엔드의 기본 배치를 사용할 수 있습니다. 지원되는 특정 배치가 필요할 때 `resource_layout=`을 전달하세요. 각 백엔드는 허용 라벨을 정의하며, 실행 시 전체 자원 포함 여부, 중복, 차원, 배치, 연결성을 검사합니다. [`PulseOperation`][fatqat.operations.PulseOperation] 채널은 에뮬레이터 모델을 직접 지정하므로 이 배치 매핑을 사용하지 않습니다.'
-  status: machine
+  status: retired
 - id: 9d16e53402d37e2a
   en: type `fatqat.DeviceOperand`
   ko: 타입 `fatqat.DeviceOperand`
@@ -121,4 +121,88 @@
 - id: 1917ed9781ef1a72
   en: Backend-defined opaque, hashable label for one device resource.
   ko: 백엔드가 장치 자원 하나에 대해 정의하는, 내부 구조를 가정하지 않는 해시 가능한 라벨입니다.
+  status: machine
+- id: ab07c63ff68e5c54
+  en: Pass views to [`add`][fatqat.Program.add]. Every built-in unitary gate accepts them. Unary gates act independently on each selected member; multi-target gates zip corresponding members from one view per operand. All views must use the same selector kind and cardinality, and selections on the same register cannot overlap. [`Put`][fatqat.operations.Put] accepts one view as its complete target collection and records one variadic operation. Measurements and QASM export require scalar targets. The backend validates physical placement and connectivity. See [Write quantum computations with Program](../guide/program.md) for the ordinary Program workflow and [Test a Program against a hardware profile](../guide/superconducting-simulation.md) for physical placement.
+  ko: 뷰는 [`add`][fatqat.Program.add]에 전달하세요. 모든 내장 유니터리 게이트가 뷰를 받습니다. 단항 게이트는 선택한 각 원소에 독립적으로 작용합니다. 여러 대상의 게이트는 피연산자별 뷰 하나씩을 받아 대응하는 원소를 짝짓습니다. 모든 뷰는 선택자 종류와 원소 수가 같아야 하고, 같은 레지스터의 선택 영역은 겹칠 수 없습니다. [`Put`][fatqat.operations.Put]은 뷰 하나를 전체 대상 모음으로 받아 가변 인자 연산 하나를 기록합니다. 측정과 QASM 내보내기에는 스칼라 대상이 필요합니다. 물리적 배치와 연결성은 백엔드가 검증합니다. 일반적인 Program 흐름은 [Program으로 양자 계산 작성](../guide/program.md), 물리적 배치는 [하드웨어 프로필로 Program 검증](../guide/superconducting-simulation.md)을 참고하세요.
+  status: retired
+- id: 7397d0dbcf0b82ae
+  en: 'A register groups the slots a [`Program`][fatqat.Program] can address. Quantum slots are where operations act. Classical slots store measurement results and values that conditions can read. Use the same register object you passed to the program when selecting a slot: names are labels, and two registers with the same name are still distinct.'
+  ko: 레지스터는 [`Program`][fatqat.Program]이 사용하는 양자 자원이나 고전 데이터를 인덱스로 묶습니다. 양자 레지스터의 원소에는 연산을 적용하고, 고전 레지스터의 원소에는 측정 결과나 조건에서 참조할 값을 저장합니다. 원소를 고를 때는 프로그램에 넘긴 레지스터 객체를 그대로 사용하세요. 이름이 같아도 서로 다른 객체는 별개의 레지스터입니다.
+  status: machine
+- id: 91e9b34ca21cd426
+  en: '| Type | When to use it |'
+  ko: '| 유형 | 용도 |'
+  status: machine
+- id: cc2d78c11d2e0c9f
+  en: '| [`QuantumRegister`][fatqat.QuantumRegister] | Use a fixed number of qubits, or specify a larger `dim` for qudits. |'
+  ko: '| [`QuantumRegister`][fatqat.QuantumRegister] | 정해진 수의 큐비트를 사용합니다. 큐디트가 필요하면 더 큰 `dim`을 지정하세요. |'
+  status: machine
+- id: aa808b505a0520a3
+  en: '| [`ClassicalRegister`][fatqat.ClassicalRegister] | Store measurement results in bits or in digits with a larger `dim`. |'
+  ko: '| [`ClassicalRegister`][fatqat.ClassicalRegister] | 측정 결과를 비트로 저장합니다. 더 큰 `dim`을 지정하면 두 가지보다 많은 값을 저장할 수 있습니다. |'
+  status: machine
+- id: 90c445bb2206eded
+  en: '| [`GridRegister`][fatqat.GridRegister] | Organize quantum slots in rows and columns so you can select parts of a grid. |'
+  ko: '| [`GridRegister`][fatqat.GridRegister] | 양자 레지스터의 원소를 행과 열로 배열해 격자의 일부를 선택합니다. |'
+  status: machine
+- id: 962a3743f08846ff
+  en: '| [`ModeRegister`][fatqat.ModeRegister] | Represent optical modes in an [`LOSimulator`](simulators/linear-optics.md) program. |'
+  ko: '| [`ModeRegister`][fatqat.ModeRegister] | [`LOSimulator`](simulators/linear-optics.md)에서 실행할 프로그램의 광학 모드를 나타냅니다. |'
+  status: machine
+- id: 2bac9e5d0feae319
+  en: '| [`CountRegister`][fatqat.CountRegister] | Store photon counts measured from a `ModeRegister`. |'
+  ko: '| [`CountRegister`][fatqat.CountRegister] | `ModeRegister`에서 측정한 광자 수를 저장합니다. |'
+  status: machine
+- id: 284858659bffee5e
+  en: '[`Register`][fatqat.Register] is the shared base class. Pass a concrete quantum or classical register to `Program`.'
+  ko: '[`Register`][fatqat.Register]는 공통 기반 클래스입니다. `Program`에는 구체적인 양자 또는 고전 레지스터를 넘기세요.'
+  status: machine
+- id: 5dfd4cb4f14b5a43
+  en: Index a register, for example `q[0]`, to get a [`RegisterRef`][fatqat.RegisterRef] for one slot. Use [`all()`][fatqat.QuantumRegister.all] or a grid selection helper to get a [`RegisterView`](#fatqat.RegisterView) for a group of quantum slots. See [`Program.add()`][fatqat.Program.add] for which operations accept views.
+  ko: '`q[0]`처럼 인덱스로 접근하면 원소 하나를 가리키는 [`RegisterRef`][fatqat.RegisterRef]를 얻습니다. 양자 레지스터에서 원소를 여럿 고르려면 [`all()`][fatqat.QuantumRegister.all] 또는 격자 선택 메서드를 사용해 [`RegisterView`](#fatqat.RegisterView)를 얻으세요. 여러 원소를 한 번에 받을 수 있는 연산은 [`Program.add()`][fatqat.Program.add]에서 확인할 수 있습니다.'
+  status: retired
+- id: b741653981f698a5
+  en: 'A grid organizes logical slots. It does not place qubits on a device. Flat indices run across each row, then continue on the next. For a `GridRegister(2, 3)`, the helpers select these slots:'
+  ko: 격자는 레지스터 원소를 논리적으로 배열할 뿐 장치에서 큐비트가 놓일 위치를 정하지는 않습니다. 인덱스는 각 행의 왼쪽부터 매긴 뒤 다음 행으로 이어집니다. 다음 표는 `GridRegister(2, 3)`에서 각 메서드가 선택하는 인덱스를 보여 줍니다.
+  status: retired
+- id: be5e03fcdd7b84df
+  en: Register classes
+  ko: 레지스터 클래스
+  status: machine
+- id: 9b4d86653728730d
+  en: References and views
+  ko: 개별 원소와 묶음 선택
+  status: machine
+- id: fe1a49632b7b90e8
+  en: Use [`ResourceLayout`][fatqat.ResourceLayout] to map individual quantum slots to device labels when the backend's default placement is not suitable.
+  ko: 백엔드의 기본 배치가 맞지 않을 때는 [`ResourceLayout`][fatqat.ResourceLayout]으로 양자 레지스터의 개별 원소를 장치 자원 레이블에 연결하세요.
+  status: machine
+- id: 46e62d540f9fc7fd
+  en: Index a register, for example `q[0]`, to get a [`RegisterRef`][fatqat.RegisterRef] for one slot. Index a register with several indices, or use [`all()`][fatqat.QuantumRegister.all] or a grid selection helper, to get a [`RegisterView`](#fatqat.RegisterView) for a group of slots. See [`Program.add()`][fatqat.Program.add] for how operations use views and how views combine. A view of a classical register is accepted only by [`Program.measure()`][fatqat.Program.measure].
+  ko: 레지스터에 `q[0]`처럼 인덱스를 지정하면 원소 하나를 가리키는 [`RegisterRef`][fatqat.RegisterRef]를 얻습니다. 여러 인덱스를 지정하거나 [`all()`][fatqat.QuantumRegister.all] 또는 격자 선택 도우미를 사용하면 원소 그룹을 나타내는 [`RegisterView`](#fatqat.RegisterView)를 얻습니다. 연산에서 뷰를 사용하는 방법과 뷰를 조합하는 방법은 [`Program.add()`][fatqat.Program.add]를 참고하세요. 고전 레지스터의 뷰는 [`Program.measure()`][fatqat.Program.measure]에서만 사용할 수 있습니다.
+  status: machine
+- id: b0835c72b83c92b7
+  en: 'For a `QuantumRegister(6)` named `q`:'
+  ko: '이름이 `q`인 `QuantumRegister(6)`의 경우:'
+  status: machine
+- id: 091af6cba0c14462
+  en: A view keeps the order of its indices, so `q[[0, 2]]` and `q[[2, 0]]` are different views. [`QuantumRegister`][fatqat.QuantumRegister] lists every accepted form.
+  ko: 뷰는 인덱스 순서를 유지하므로 `q[[0, 2]]`와 `q[[2, 0]]`는 서로 다른 뷰입니다. 지원하는 모든 형식은 [`QuantumRegister`][fatqat.QuantumRegister]에 나와 있습니다.
+  status: machine
+- id: b5f18384b7af1934
+  en: 'A grid organizes logical slots. It does not place qubits on a device. Flat indices run across each row, then continue on the next, and indexing a grid with several indices uses these flat indices. For a `GridRegister(2, 3)`, the helpers select these slots:'
+  ko: 격자는 논리 원소를 행과 열로 정리할 뿐, 장치에서 큐비트가 놓일 위치를 정하지는 않습니다. 인덱스는 각 행의 왼쪽부터 오른쪽까지 매긴 뒤 다음 행에서 이어 갑니다. 여러 인덱스로 원소를 선택할 때도 이 번호를 씁니다. 다음 표는 `GridRegister(2, 3)`에서 각 메서드가 선택하는 원소를 보여 줍니다.
+  status: machine
+- id: 43fc3e04b740c679
+  en: Immutable, hashable selection returned by indexing a register with several indices and by the quantum-register selection helpers. Its [`register`](#fatqat.RegisterView.register) attribute identifies the selected register. `len(view)` is the number of selected slots, and iterating over a view gives their [`RegisterRef`][fatqat.RegisterRef] values in order. Obtain views by indexing or from register helpers; direct construction is unsupported.
+  ko: 레지스터에 여러 인덱스를 지정하거나 양자 레지스터의 선택 메서드를 호출하면 뷰가 반환됩니다. 뷰는 변경할 수 없고 해시할 수 있습니다. [`register`](#fatqat.RegisterView.register) 속성은 선택한 원소가 속한 레지스터를 가리킵니다. `len(view)`는 선택한 원소 수를 반환하며, 뷰를 순회하면 각 원소의 [`RegisterRef`][fatqat.RegisterRef]를 순서대로 얻습니다. 뷰는 인덱싱이나 레지스터 메서드로만 얻을 수 있으며 직접 생성은 지원하지 않습니다.
+  status: machine
+- id: 2227e76a87b0aec2
+  en: '**Type:** `fatqat.Register`'
+  ko: '**유형:** `fatqat.Register`'
+  status: machine
+- id: ba14e84dfcbb70cc
+  en: Register containing the selected members.
+  ko: 선택한 원소가 속한 레지스터입니다.
   status: machine

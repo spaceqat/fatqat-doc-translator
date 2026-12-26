@@ -148,11 +148,11 @@
   status: machine
 - id: beecfcd8e765ecd8
   en: '| `statevector` | `D` | Evolve a pure state or sample noisy trajectories |'
-  ko: '| `statevector` | `D` | 순수 상태를 시간에 따라 변화시키거나 잡음 궤적 샘플링 |'
+  ko: '| `statevector` | `D` | 순수 상태를 시간에 따라 변화시키거나 노이즈 궤적 샘플링 |'
   status: machine
 - id: a5f332670af9bcbb
   en: '| `density_matrix` | `D**2` | Evolve a mixed state and apply noise channels directly |'
-  ko: '| `density_matrix` | `D**2` | 혼합 상태를 시간에 따라 변화시키고 잡음 채널을 직접 적용 |'
+  ko: '| `density_matrix` | `D**2` | 혼합 상태를 시간에 따라 변화시키고 노이즈 채널을 직접 적용 |'
   status: machine
 - id: c564664de59db197
   en: '| `unitary` | `D**2` | Find the circuit''s action on every input state |'
@@ -164,8 +164,8 @@
   status: machine
 - id: 835ad335d74867a9
   en: For example, 20 qubits need about 16 MiB for a complex128 statevector alone. A density matrix of the same system needs about 16 TiB. Temporary arrays add to these storage costs. For noisy simulations, this makes statevector trajectories useful at sizes where a density matrix is too large; the tradeoff is sampling uncertainty.
-  ko: 예를 들어 큐비트 20개의 complex128 상태 벡터만 저장하는 데 약 16 MiB가 필요합니다. 같은 시스템의 밀도 행렬에는 약 16 TiB가 필요하며, 임시 배열이 추가 메모리를 사용합니다. 따라서 잡음 시뮬레이션에서는 밀도 행렬이 너무 커지는 규모에서도 상태 벡터 궤적을 활용할 수 있습니다. 대신 샘플링 불확실성이 생깁니다.
-  status: machine
+  ko: 예를 들어 큐비트 20개의 complex128 상태 벡터만 저장하는 데 약 16 MiB가 필요합니다. 같은 시스템의 밀도 행렬에는 약 16 TiB가 필요하며, 임시 배열이 추가 메모리를 사용합니다. 따라서 노이즈 시뮬레이션에서는 밀도 행렬이 너무 커지는 규모에서도 상태 벡터 궤적을 활용할 수 있습니다. 대신 샘플링 불확실성이 생깁니다.
+  status: retired
 - id: 84ef938187f919bb
   en: 'Choose results to match the question. Use counts for a measurement distribution, an Estimator for correlations or energies, and a final state when you need the quantum state itself. A counts-only run can use `result_config={"counts": True, "final_state": False}`. This avoids retaining a final quantum array in the result, although simulation still needs a state while it runs.'
   ko: '구하려는 물리량에 맞춰 결과를 선택하세요. 측정 분포에는 카운트, 상관관계나 에너지에는 Estimator를 사용하고, 양자 상태 자체가 필요할 때 최종 상태를 요청하세요. 카운트만 필요한 실행에는 `result_config={"counts": True, "final_state": False}`를 사용할 수 있습니다. 그러면 결과에 최종 양자 상태 배열을 보관하지 않지만, 시뮬레이션을 실행하는 동안에는 여전히 상태가 필요합니다.'
@@ -173,10 +173,10 @@
 - id: 3f3ef4f6afcc37a8
   en: 'Specialized representations can save much more than runtime tuning. For linear optics, `LOSimulator` uses fixed-photon states by default: four photons in twelve modes require just 1,365 amplitudes. See [Simulate larger interferometers](linear-optics.md#simulate-larger-interferometers). For physical models, first [choose how much physics to model](execution-models.md); extra physical levels and pulse integration change the cost of the problem.'
   ko: 문제에 맞는 전용 표현을 사용하면 런타임 조정보다 훨씬 큰 절감 효과를 얻을 수 있습니다. 선형 광학에서 `LOSimulator`는 기본적으로 고정 광자 수 상태를 사용합니다. 모드 열두 개에 광자 네 개가 있으면 진폭은 1,365개만 필요합니다. [더 큰 간섭계 시뮬레이션하기](linear-optics.md#simulate-larger-interferometers)를 참고하세요. 물리 모델을 사용할 때는 먼저 [물리 현상을 어느 수준까지 모델링할지 선택하세요](execution-models.md). 추가 물리 준위와 펄스 적분은 문제의 계산 비용을 바꿉니다.
-  status: machine
+  status: retired
 - id: 4ff7b5d50fd53b4c
   en: FatQat offers two CPU runtimes. NumPy starts executing directly, which makes it useful when compilation startup would dominate the workload. Numba compiles numerical kernels on first use and spreads that startup cost over repeated work. The initial simulator default is Numba; set `runtime` explicitly when comparing them.
-  ko: FatQat은 두 가지 CPU 런타임을 제공합니다. NumPy는 바로 실행하므로 컴파일 시작 비용이 전체 작업 시간을 좌우할 때 유용합니다. Numba는 처음 사용할 때 수치 커널을 컴파일하고, 반복 작업을 통해 시작 비용을 분산합니다. 시뮬레이터의 초기 기본값은 Numba입니다. 두 런타임을 비교할 때는 `runtime`을 명시하세요.
+  ko: FatQat은 CPU 런타임 두 가지를 제공합니다. NumPy는 바로 실행하므로 컴파일 준비 시간이 큰 비중을 차지하는 작업에 적합합니다. Numba는 처음 사용할 때 수치 커널을 컴파일하고, 이후 반복 계산에서 이를 재사용해 초기 비용을 분산합니다. 시뮬레이터의 초기 기본값은 Numba입니다. 두 방식을 비교할 때는 `runtime`을 직접 지정하세요.
   status: machine
 - id: 1d29f73c8c51454e
   en: The runtime and the execution workflow serve different roles. A **kernel** does numerical work, such as applying a gate to a state. A **workflow** sequences those operations and handles repeated shots or parameter points. NumPy uses Python workflows with NumPy numerical operations. Numba uses compiled kernels, with compiled workflows for eligible statevector trajectories and parameter batches.
@@ -188,7 +188,7 @@
   status: machine
 - id: 18b284f41d6e5fca
   en: For repeated runs, parameter sweeps, or many independent shots, start with Numba and automatic execution settings. Even small circuits can benefit from compiled workflows and shot parallelism when each shot evolves a separate noisy trajectory or follows measurement-dependent control flow.
-  ko: 반복 실행, 매개변수 스윕, 독립적인 샷이 많은 작업에는 Numba와 자동 실행 설정부터 사용하세요. 각 샷이 별도의 잡음 궤적을 따르거나 측정 결과에 따라 제어 흐름이 달라진다면, 작은 회로도 컴파일된 실행 흐름과 샷 병렬화의 이점을 얻을 수 있습니다.
+  ko: 반복 실행, 매개변수 스윕, 독립적인 샷이 많은 작업에는 Numba와 자동 실행 설정부터 사용하세요. 각 샷이 별도의 노이즈 궤적을 따르거나 측정 결과에 따라 제어 흐름이 달라진다면, 작은 회로도 컴파일된 실행 흐름과 샷 병렬화의 이점을 얻을 수 있습니다.
   status: machine
 - id: 9ac1c27ec2830957
   en: 'Workflow selection is automatic: you choose the runtime and parallelism options, and the simulator selects the workflow. For parallelism choices, see [Match parallelism to the work](#match-parallelism-to-the-work).'
@@ -212,7 +212,7 @@
   status: machine
 - id: 9b3583c3c431ba72
   en: Requesting final states retains one state per parameter point. Use an estimator sweep when you only need energies or correlations. See [Sweep without rebuilding](simulation.md#sweep-without-rebuilding) for a worked example.
-  ko: 최종 상태를 요청하면 매개변수 지점마다 상태 하나가 저장됩니다. 에너지나 상관관계만 필요하다면 추정기 스윕을 사용하세요. 구체적인 예제는 [다시 만들지 않고 스윕하기](simulation.md#sweep-without-rebuilding)를 참고하세요.
+  ko: 최종 상태를 요청하면 매개변수 지점마다 상태 하나를 보관합니다. 에너지나 상관관계만 필요하다면 Estimator 스윕을 사용하세요. 예제는 [다시 만들지 않고 스윕하기](simulation.md#sweep-without-rebuilding)를 참고하세요.
   status: machine
 - id: dd56efe05718e9b7
   en: Evaluate observables together
@@ -224,7 +224,7 @@
   status: machine
 - id: 6434926fc96fb15c
   en: '`shots=0` calculates expectations without shot sampling. Positive shots introduce measurement sampling and give a standard error alongside each estimate. For exact expectations with stochastic channels or reset, choose a density-matrix backend; use positive shots for noisy statevector trajectories.'
-  ko: '`shots=0`은 샷 샘플링 없이 기댓값을 계산합니다. 샷 수가 양수이면 측정 샘플링이 적용되며 각 추정값과 함께 표준 오차가 제공됩니다. 확률적 채널이나 리셋이 있을 때 정확한 기댓값을 구하려면 밀도 행렬 백엔드를 선택하세요. 잡음이 있는 상태 벡터 궤적에는 양의 샷 수를 사용하세요.'
+  ko: '`shots=0`은 샷 샘플링 없이 기댓값을 계산합니다. 샷 수가 양수이면 측정 샘플링이 적용되며 각 추정값과 함께 표준 오차가 제공됩니다. 확률적 채널이나 리셋이 있을 때 정확한 기댓값을 구하려면 밀도 행렬 백엔드를 선택하세요. 노이즈가 있는 상태 벡터 궤적에는 양의 샷 수를 사용하세요.'
   status: machine
 - id: e460225d79321cba
   en: '`Estimator.run_sweep()` retains expectation results instead of a final state for every point, saving memory in large scans. See [Estimate observables](interpret-results.md) for examples and uncertainty, and the [Estimator API](../api/estimator.md#parameter-sweeps) for sweeps.'
@@ -264,9 +264,29 @@
   status: machine
 - id: 410cdda346a8789a
   en: Parallelism pays off when there is enough work across state entries or independent shots to outweigh worker overhead. Choose one parallel axis at a time. The [Simulator API](../api/simulator.md#runtime-and-execution) lists the supported combinations.
-  ko: 상태 원소나 독립적인 샷에 걸친 계산량이 작업자 오버헤드를 상쇄할 만큼 커야 병렬화의 이점이 있습니다. 한 번에 하나의 축으로 병렬화하세요. 지원되는 조합은 [Simulator API](../api/simulator.md#runtime-and-execution)에 나와 있습니다.
+  ko: 병렬 실행을 준비하고 관리하는 데에도 비용이 듭니다. 상태 원소나 독립적인 샷에 대한 계산량이 이 비용을 상쇄할 만큼 클 때 병렬화가 도움이 됩니다. 한 번에 하나의 축으로 병렬화하세요. 지원되는 조합은 [Simulator API](../api/simulator.md#runtime-and-execution)를 참고하세요.
   status: machine
 - id: d1de9a51288c7828
   en: 'When comparing sampled runs, set `execution_config["seed"]` and compare observables or distributions: changing runtime or parallel mode can change the individual samples. For deterministic runs, compare final states within floating-point tolerance.'
   ko: 샘플링 실행을 비교할 때는 `execution_config["seed"]`를 설정하고 관측량이나 분포를 비교하세요. 런타임이나 병렬 모드를 바꾸면 개별 표본은 달라질 수 있습니다. 결정론적 실행에서는 부동소수점 허용 오차 안에서 최종 상태를 비교하세요.
+  status: machine
+- id: 27b31e61a58319d7
+  en: As the number of qubits grows or you repeat a calculation for many parameter values, simulation time and memory use can rise quickly. A method that works well for a small example may become too costly for a larger study.
+  ko: 큐비트 수가 늘어나거나 여러 매개변수 값으로 계산을 반복하면 실행 시간과 메모리 사용량이 빠르게 증가할 수 있습니다. 작은 예제에 적합했던 방법도 더 큰 계산에서는 비용이 너무 커질 수 있습니다.
+  status: machine
+- id: 72508469d889168a
+  en: 'Specialized representations can save much more than runtime tuning. For linear optics, `LOSimulator` uses fixed-photon states by default: four photons in twelve modes require just 1,365 amplitudes. See [Simulate larger interferometers](linear-optics.md#simulate-larger-interferometers). For physical models, first [choose a simulation or emulation approach](execution-models.md); extra physical levels and pulse integration change the cost of the problem.'
+  ko: 문제에 맞는 전용 표현을 사용하면 런타임 조정보다 훨씬 큰 절감 효과를 얻을 수 있습니다. 선형 광학에서 `LOSimulator`는 기본적으로 고정 광자 수 상태를 사용합니다. 모드 열두 개에 광자 네 개가 있으면 진폭은 1,365개만 필요합니다. [더 큰 간섭계 시뮬레이션하기](linear-optics.md#simulate-larger-interferometers)를 참고하세요. 물리 모델을 사용할 때는 먼저 [시뮬레이션과 에뮬레이션 방식을 선택하세요](execution-models.md). 추가 물리 준위와 펄스 적분은 문제의 계산 비용을 바꿉니다.
+  status: machine
+- id: acd5d29334481c1f
+  en: 'For example, 20 qubits need about 16 MiB for a complex128 statevector alone. A density matrix of the same system needs about 16 TiB. Temporary arrays add to these storage costs. For noisy simulations, this makes statevector trajectories useful at sizes where a density matrix is too large; the tradeoff is sampling uncertainty. Below 10 qubits the balance reverses: a density matrix is still small, and one density-matrix run with noise channels is usually faster than the many statevector trajectories needed for comparable precision. The atom-array simulator is an exception; see its [API reference](../api/simulators/atom-array.md).'
+  ko: 예를 들어 큐비트 20개의 complex128 상태 벡터만 저장하는 데 약 16 MiB가 필요합니다. 같은 시스템의 밀도 행렬에는 약 16 TiB가 필요하며, 임시 배열이 추가 메모리를 사용합니다. 따라서 노이즈 시뮬레이션에서는 밀도 행렬이 너무 커지는 규모에서도 상태 벡터 궤적을 활용할 수 있습니다. 대신 샘플링 불확실성이 생깁니다. 큐비트가 10개 미만이면 상황이 반대입니다. 밀도 행렬이 여전히 작으므로, 노이즈 채널을 포함한 밀도 행렬 실행 한 번이 비슷한 정밀도에 필요한 많은 상태 벡터 궤적보다 보통 빠릅니다. 원자 배열 시뮬레이터는 예외이며, 자세한 내용은 [API 레퍼런스](../api/simulators/atom-array.md)를 보세요.
+  status: machine
+- id: 45c1651dd4ff0468
+  en: Try gate fusion
+  ko: 게이트 융합 시도하기
+  status: machine
+- id: 86cb44024a34b5a0
+  en: 'For circuits with repeated rotations, try `execution_config={"fusion": True}`. Combining rotations on the same qubit can save passes over the state. Fusion is off by default because preparation can outweigh the savings. See the [Simulator API](../api/simulator.md#runtime-and-execution) for supported methods and ordering guarantees.'
+  ko: '회로에 회전 게이트가 반복해서 나오면 `execution_config={"fusion": True}`를 사용해 보세요. 같은 큐비트에 작용하는 여러 회전을 합치면 양자 상태 데이터를 순회하는 횟수를 줄일 수 있습니다. 융합으로 절약하는 시간보다 준비 시간이 더 길 수 있어 기본적으로 게이트 융합은 꺼져 있습니다. 지원하는 시뮬레이션 방식과 연산 순서에 관한 보장 사항은 [Simulator API](../api/simulator.md#runtime-and-execution)를 참고하세요.'
   status: machine

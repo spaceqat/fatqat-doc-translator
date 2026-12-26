@@ -1,26 +1,38 @@
 # Korean translation style
 
-Translate authored prose, navigation, headings, captions, image descriptions,
-and prose metadata. Preserve the Chinese edition's boundaries: executable code,
-code comments, generated API docstrings, plot labels, identifiers, product names,
-and algorithm names remain in English. Preserve math, code spans, HTML, attribute
-lists, cross-references, link destinations, and table structure exactly.
+Follow the [shared translation workflow](../tools/TRANSLATE_PROMPT.md) for
+fidelity, protected syntax and review. Use [glossary.yml](glossary.yml) for
+Korean terminology.
 
-Write for Korean-speaking developers. Use natural Korean sentence order and
-clear 합니다-style explanations; use 하세요 for direct instructions when useful.
-Headings may be short noun phrases. Avoid literal English metaphors, repetitive
-transitions, unnecessary passive constructions, and formulaic introductory text.
-Sentence restructuring is welcome, but preserve every condition, qualification,
-error case, and numerical claim. Do not add claims absent from the source.
+## Voice and usage
 
-Use glossary.yml for conceptual terms. Exact API identifiers take precedence:
+Use natural Korean word order and 합니다-style explanations. Reserve 하세요
+for instructions in the source. For example, describe a physical condition as
+“Rydberg 펄스를 가하는 동안에도 원자는 광집게에 잡혀 있습니다.”
+Use concise noun phrases for headings where appropriate, such as
+“프로세서 제약을 위반하는 예제”.
+
+Use “Jupyter 노트북” for the interactive document and “노트북 컴퓨터” for
+a laptop when the two could be confused. In clear hardware contexts,
+“노트북 CPU” is sufficient.
+
+Use ordinary Korean punctuation and spacing. Attach particles naturally to
+identifiers and code spans without changing the protected text.
+
+## Terminology in context
+
+Exact API identifiers take precedence:
 Simulator, Estimator, Register, Operation, and their plural API page titles keep
 their spelling. Distinguish quantum channels (양자 채널) from control channels
 (제어 채널), and simulation (시뮬레이션) from emulation (에뮬레이션).
-Use ordinary Korean punctuation and spacing. Attach Korean particles naturally
-to identifiers and code spans without altering the protected text itself.
+Follow the Korean README's established wording for shared terms: 노이즈,
+커플링, 트랜스몬, 네이티브 연산, and 벨 상태. Use 큐디트 for qudit.
+When the source introduces the term with an explanation,
+use 큐디트(qudit, 다준위 양자 시스템).
 
-Each entry has id, en, ko, and status. Keep ko on one line. The extractor owns
-id, en, ordering, and retirement. Set translated entries to machine; only a human
-may mark them reviewed. Review in three passes: meaning against the English,
-terminology and protected syntax, then fluent Korean in rendered page context.
+## API reference headings
+
+For API sections that list symbols, translate `Reference`, `Detailed reference`,
+and `API` as “API 레퍼런스”, matching the API index. For headings that
+list other API pages, use “API 레퍼런스 페이지”. This rule does not apply
+to citations or programming references such as `RegisterRef`.

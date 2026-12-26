@@ -1,19 +1,19 @@
 - id: 191121b5415625c5
   en: Implementation maps
   ko: 구현 맵
-  status: machine
+  status: retired
 - id: 30d3572927e4155e
   en: Use [`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap] to add custom operations and channels to a simulator, or choose rules by physical target. Pass the map as `implementation_map=` when constructing the backend. Built-in gates and channels work without a custom map. Noise placement is still defined by `NoiseModel`; the map supplies how each matched channel acts.
   ko: '[`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap]으로 시뮬레이터에 사용자 정의 연산과 채널을 추가하거나 물리적 대상별 규칙을 선택할 수 있습니다. 백엔드를 만들 때 `implementation_map=`으로 맵을 전달하세요. 내장 게이트와 채널은 사용자 정의 맵 없이도 동작합니다. 잡음의 적용 위치는 여전히 `NoiseModel`이 정하며, 맵은 일치한 채널의 작용 방식을 제공합니다.'
-  status: machine
+  status: retired
 - id: f691813784da6bbb
   en: Choose a map
   ko: 맵 선택
-  status: machine
+  status: retired
 - id: acb9ba579f4c546a
   en: '[`default_matrix_implementation_map`][fatqat.implementation.default_matrix_implementation_map] returns a fresh map containing FATQAT''s built-in matrix gates and finite channel rules. Editing it does not affect another map or a later call. Construct [`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap] directly when the backend should support only rules you add. A supplied map replaces both the gate and channel registrations; start with the default map to retain built-ins.'
   ko: '[`default_matrix_implementation_map`][fatqat.implementation.default_matrix_implementation_map]은 FATQAT 내장 행렬 게이트와 유한 채널 규칙이 담긴 새 맵을 반환합니다. 이를 수정해도 다른 맵이나 이후 호출에는 영향을 주지 않습니다. 직접 추가한 규칙만 지원하는 백엔드가 필요하면 [`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap]을 직접 생성하세요. 제공한 맵은 게이트와 채널 등록을 모두 대체하므로 내장 구현을 유지하려면 기본 맵에서 시작해야 합니다.'
-  status: machine
+  status: retired
 - id: 5913e9b7c22024d6
   en: Choose a rule
   ko: 규칙 선택
@@ -21,22 +21,22 @@
 - id: 37537a4985e85159
   en: '[`MatrixImplementationMap.add`][fatqat.implementation.MatrixImplementationMap.add] accepts an operation or channel instance or class. Matrix operations accept these rule forms:'
   ko: '[`MatrixImplementationMap.add`][fatqat.implementation.MatrixImplementationMap.add]는 연산 또는 채널의 인스턴스나 클래스를 받습니다. 행렬 연산에는 다음 형식의 규칙을 사용할 수 있습니다:'
-  status: machine
+  status: retired
 - id: 65a08b5cc89d4c87
   en: '**Matrix rule forms**'
   ko: '**행렬 규칙 형식**'
-  status: machine
+  status: retired
 - id: 50cbd645e833b814
   en: '| Form | Use it for | Value passed to `add` |'
   ko: '| 형식 | 용도 | `add`에 전달할 값 |'
   status: machine
 - id: 6b0bbf8976a50788
   en: '| Two-dimensional NumPy array | One constant matrix | The array; FATQAT copies it, so later changes do not affect the rule |'
-  ko: '| 2차원 NumPy 배열 | 상수 행렬 하나 | 배열 자체를 전달합니다. FATQAT이 복사하므로 이후 원본 배열을 변경해도 규칙에는 영향을 주지 않습니다. |'
+  ko: '| 2차원 NumPy 배열 | 상수 행렬 하나 | 배열 자체를 전달합니다. FatQat이 복사하므로 이후 원본 배열을 변경해도 규칙에는 영향을 주지 않습니다. |'
   status: machine
 - id: 526e30d236208856
   en: '| Callable | A matrix that depends on operation parameters or target dimensions | `rule(op)` by default. If the callable accepts a `targets=` keyword or `**kwargs`, FATQAT calls `rule(op, targets=targets)`. |'
-  ko: '| 호출 가능 객체 | 연산 매개변수나 대상 차원에 따라 달라지는 행렬 | 기본 호출은 `rule(op)`입니다. 객체가 `targets=` 키워드 또는 `**kwargs`를 받으면 FATQAT은 `rule(op, targets=targets)`로 호출합니다. |'
+  ko: '| 호출 가능 객체 | 연산 매개변수나 대상 차원에 따라 달라지는 행렬 | 기본 호출은 `rule(op)`입니다. 객체가 `targets=` 키워드 또는 `**kwargs`를 받으면 FatQat은 `rule(op, targets=targets)`로 호출합니다. |'
   status: machine
 - id: bb5c96eef7125ee7
   en: '| [`MatrixImplementation`][fatqat.implementation.MatrixImplementation] | A configured or stateful rule object | Override `__call__(op, *, targets)`. |'
@@ -45,11 +45,11 @@
 - id: 1c1741d2f28083af
   en: Channel rules are callables returning Kraus matrices; see [Custom noise implementations](noise/custom-implementations.md). For operations that update quantum and classical state together, the same map accepts `CustomOperationImplementation` objects. See [Custom operations](simulators/custom-operations.md).
   ko: 채널 규칙은 Kraus 행렬을 반환하는 호출 가능 객체입니다. [사용자 정의 잡음 구현](noise/custom-implementations.md)을 참고하세요. 양자 상태와 고전 상태를 함께 갱신하는 연산에는 같은 맵에 `CustomOperationImplementation` 객체를 등록할 수 있습니다. [사용자 정의 연산](simulators/custom-operations.md)을 참고하세요.
-  status: machine
+  status: retired
 - id: 6dc0a44677c7c095
   en: '`op` is the applied operation value, so it contains parameters such as a rotation angle. `targets` contains scalar program [`RegisterRef`][fatqat.RegisterRef] objects in operand order; a rule can inspect `target.register.dim` when its matrix depends on subsystem dimension.'
   ko: '`op`는 적용할 연산 값이므로 회전각 같은 매개변수를 담고 있습니다. `targets`에는 피연산자 순서대로 프로그램의 스칼라 [`RegisterRef`][fatqat.RegisterRef] 객체가 들어갑니다. 행렬이 부분계 차원에 따라 달라지는 규칙은 `target.register.dim`을 확인할 수 있습니다.'
-  status: machine
+  status: retired
 - id: 2950147f148b66c8
   en: Local basis order
   ko: 국소 기저 순서
@@ -89,15 +89,15 @@
 - id: 03d8783769910f22
   en: Validation timing
   ko: 검증 시점
-  status: machine
+  status: retired
 - id: eb9d12d01172db20
   en: '`add` rejects an invalid registration immediately with `TypeError` or `ValueError`. Matrix and channel rules run when a backend prepares a program. A matrix rule that raises produces [`MatrixImplementationError`][fatqat.errors.MatrixImplementationError], an array with the wrong target shape produces [`BackendValidationError`][fatqat.errors.BackendValidationError], and a missing rule produces [`UnsupportedOperationError`][fatqat.errors.UnsupportedOperationError]. These errors occur before `run` returns a [`Job`][fatqat.Job].'
   ko: '`add`는 잘못된 등록을 즉시 `TypeError` 또는 `ValueError`로 거부합니다. 행렬 및 채널 규칙은 백엔드가 프로그램을 준비할 때 실행됩니다. 행렬 규칙이 예외를 발생시키면 [`MatrixImplementationError`][fatqat.errors.MatrixImplementationError], 배열 형태가 대상과 맞지 않으면 [`BackendValidationError`][fatqat.errors.BackendValidationError], 규칙이 없으면 [`UnsupportedOperationError`][fatqat.errors.UnsupportedOperationError]가 발생합니다. 이 오류들은 `run`이 [`Job`][fatqat.Job]을 반환하기 전에 발생합니다.'
-  status: machine
+  status: retired
 - id: 71bf90935fc231d2
   en: Reference
-  ko: 레퍼런스
-  status: machine
+  ko: API 레퍼런스
+  status: retired
 - id: 70db4dffbad4eba5
   en: data `fatqat.implementation.DeviceOperands`
   ko: 데이터 `fatqat.implementation.DeviceOperands`
@@ -105,4 +105,56 @@
 - id: c8d39d581916d005
   en: Alias for an ordered tuple of hashable backend-defined physical labels.
   ko: 백엔드가 정의한 해시 가능한 물리적 라벨을 순서대로 담는 튜플의 별칭입니다.
+  status: machine
+- id: 5c4c675315c95649
+  en: Matrix implementation maps
+  ko: 행렬 구현 맵
+  status: machine
+- id: 4eca2c94120f12aa
+  en: A [`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap] tells a matrix simulator how to apply an operation or noise channel. Use it to register a custom rule, replace a built-in one, or give different device locations different implementations of the same operation. Pass the map as `implementation_map` when creating a simulator. A `NoiseModel` still determines when and where a channel applies.
+  ko: '[`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap]은 행렬 시뮬레이터가 연산이나 잡음 채널을 적용하는 방법을 정합니다. 사용자 정의 규칙을 등록하거나 내장 규칙을 교체하고, 같은 연산에도 물리 장치 위치별로 다른 구현을 지정할 수 있습니다. 시뮬레이터를 만들 때 `implementation_map`으로 맵을 전달하세요. 채널을 적용할 시점과 위치는 `NoiseModel`이 계속 정합니다.'
+  status: retired
+- id: b1a65ddcabb5f2c3
+  en: Start with [`default_matrix_implementation_map()`][fatqat.implementation.default_matrix_implementation_map] to keep the built-in gate and channel rules, or create an empty [`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap] to define the whole set yourself. The simulator copies the registrations when it is created. Adding or removing a rule from the original map later does not update an existing simulator.
+  ko: 내장 게이트와 채널 규칙을 유지하려면 [`default_matrix_implementation_map()`][fatqat.implementation.default_matrix_implementation_map]에서 시작하세요. 전체 규칙을 직접 정의하려면 빈 [`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap]을 만드세요. 시뮬레이터는 생성할 때 등록 내용을 복사하므로 원래 맵에서 나중에 규칙을 추가하거나 삭제해도 이미 만든 시뮬레이터에는 반영되지 않습니다.
+  status: retired
+- id: f40a9da80ceb688a
+  en: '[`add()`][fatqat.implementation.MatrixImplementationMap.add] checks the registration when you add it. A rule that raises while the backend prepares an operation can produce [`MatrixImplementationError`][fatqat.errors.MatrixImplementationError]. A matrix with the wrong shape raises [`BackendValidationError`][fatqat.errors.BackendValidationError], and an unregistered operation raises [`UnsupportedOperationError`][fatqat.errors.UnsupportedOperationError].'
+  ko: '[`add()`][fatqat.implementation.MatrixImplementationMap.add]는 등록할 때 규칙을 검사합니다. 백엔드가 연산을 준비하는 동안 규칙에서 예외가 발생하면 [`MatrixImplementationError`][fatqat.errors.MatrixImplementationError]가 발생할 수 있습니다. 행렬 모양이 맞지 않으면 [`BackendValidationError`][fatqat.errors.BackendValidationError], 등록되지 않은 연산에는 [`UnsupportedOperationError`][fatqat.errors.UnsupportedOperationError]가 발생합니다.'
+  status: machine
+- id: 56497e2eae3f315e
+  en: When a simulator encounters a gate, its implementation map determines which matrix to apply. With [`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap], you can add a rule, change a built-in one, or use different matrices for the same gate at different device locations. Pass the map as `implementation_map` when you create the simulator. The map also supplies channel rules. The `NoiseModel` determines when a channel acts and which targets it affects.
+  ko: 시뮬레이터가 게이트를 실행할 때 구현 맵에서 적용할 행렬을 찾습니다. [`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap]으로 규칙을 추가하거나 내장 규칙을 바꾸고, 같은 게이트에도 장치 위치에 따라 다른 행렬을 지정할 수 있습니다. 시뮬레이터를 만들 때 `implementation_map`으로 맵을 전달하세요. 채널 구현도 이 맵에 등록할 수 있습니다. 채널을 언제 어디에 적용할지는 `NoiseModel`이 정합니다.
+  status: machine
+- id: dbfd687cdc799f58
+  en: Choose a starting map
+  ko: 시작할 맵 선택
+  status: machine
+- id: 132de6bafd924ad4
+  en: To keep the built-in gate and channel rules, start with [`default_matrix_implementation_map()`][fatqat.implementation.default_matrix_implementation_map]. To provide every rule yourself, create an empty [`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap]. The simulator uses a copy of the registrations made before it was created. Additions and removals you make later affect only the original map.
+  ko: 내장 게이트와 채널 규칙에 손을 보려면 [`default_matrix_implementation_map()`][fatqat.implementation.default_matrix_implementation_map]에서 시작하세요. 모든 규칙을 직접 제공하려면 빈 [`MatrixImplementationMap`][fatqat.implementation.MatrixImplementationMap]을 만드세요. 시뮬레이터는 생성할 때 등록 내용을 복사합니다. 나중에 규칙을 추가하거나 삭제하면 원래 맵만 바뀝니다.
+  status: machine
+- id: 598ab5fcbbae0aef
+  en: Register a rule with [`MatrixImplementationMap.add()`][fatqat.implementation.MatrixImplementationMap.add]. You can pass an operation or channel instance, or its class. For an operation implemented with a matrix, choose one of the following forms.
+  ko: '[`MatrixImplementationMap.add()`][fatqat.implementation.MatrixImplementationMap.add]로 규칙을 등록합니다. 연산이나 채널의 인스턴스 또는 클래스를 전달할 수 있습니다. 행렬로 구현하는 연산에는 아래 형태 중 하나를 사용하세요.'
+  status: machine
+- id: 729694e213b728eb
+  en: Use a callable that returns Kraus matrices for a [custom channel](noise/custom-implementations.md). To update the quantum and classical state together, register a `CustomOperationImplementation`. See [Custom operations](simulators/custom-operations.md) for that interface.
+  ko: '[사용자 정의 채널](noise/custom-implementations.md)은 Kraus 행렬을 반환하는 호출 가능 객체로 구현합니다. 양자 상태와 고전 상태를 함께 갱신하려면 `CustomOperationImplementation`을 등록하세요. 인터페이스는 [사용자 정의 연산](simulators/custom-operations.md)에 설명되어 있습니다.'
+  status: machine
+- id: c14e77884dfb0917
+  en: In a matrix rule, `op` is the operation instance, including any parameters such as a rotation angle. `targets` gives one [`RegisterRef`][fatqat.RegisterRef] per operand, in program order. Read `target.register.dim` if the matrix depends on a target's dimension.
+  ko: 행렬 규칙에서 `op`는 회전각 등의 매개변수를 포함한 연산 인스턴스입니다. `targets`에는 프로그램 순서대로 피연산자마다 [`RegisterRef`][fatqat.RegisterRef] 하나가 들어 있습니다. 행렬이 대상 차원에 따라 달라지면 `target.register.dim`을 읽으세요.
+  status: machine
+- id: f2336c17e484067b
+  en: Registration and run errors
+  ko: 등록 및 실행 오류
+  status: machine
+- id: 52f70ad759c916b6
+  en: Define your own gate
+  ko: 직접 게이트 정의하기
+  status: machine
+- id: d52638341b118597
+  en: 'Inherit from [`Operation`][fatqat.operations.Operation], declare the parameters as dataclass fields, and register a rule that returns the matrix:'
+  ko: '[`Operation`][fatqat.operations.Operation]을 상속하고 매개변수를 dataclass 필드로 선언한 뒤, 행렬을 반환하는 규칙을 등록하세요:'
   status: machine
