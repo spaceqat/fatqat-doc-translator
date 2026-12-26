@@ -17,7 +17,7 @@
 - id: bfa2576ce21f5dd5
   en: Rows are reported digits and columns are true digits. Each column must therefore sum to 1. A qubit matrix
   zh: 行对应报告的数字，列对应真实的数字，因此每列之和必须为 1。量子比特矩阵
-  status: machine
+  status: retired
 - id: 842c196075c3fbec
   en: means that true 0 is reported as 1 with probability 0.02, while true 1 is reported as 0 with probability 0.04.
   zh: 表示真实值 0 以 0.02 的概率被报告为 1，而真实值 1 以 0.04 的概率被报告为 0。
@@ -77,4 +77,8 @@
 - id: 2046845ff46e1f13
   en: The reference `q[0]` follows the first logical qubit. A string such as `"q0"` selects a physical device label and requires a layout with that label. For target selectors and overlapping rules, see [`NoiseModel.add()`][fatqat.NoiseModel.add].
   zh: 用 `q[0]` 指定第一个逻辑量子比特，无论它映射到设备上的哪个位置，读出噪声都作用于它。用 `"q0"` 这样的字符串指定的是设备上的物理位置，布局中必须有这个标签。如何选择目标、规则重叠时如何处理，见 [`NoiseModel.add()`][fatqat.NoiseModel.add]。
+  status: machine
+- id: 2fc7d022a80b5550
+  en: Rows are reported digits and columns are true digits. Each column must therefore sum to 1 within NumPy's default tolerance. FATQAT normalizes each accepted column before storing the matrix, so small rounding errors in the input do not interfere with sampling. A qubit matrix
+  zh: 矩阵的行对应报告值，列对应真实值。每列元素之和与 1 的偏差必须在 NumPy 的默认容差范围内。FatQat 在保存矩阵前会对通过检查的每一列做归一化，以免输入中的微小舍入误差影响采样。下面这个单量子比特的读出混淆矩阵
   status: machine
