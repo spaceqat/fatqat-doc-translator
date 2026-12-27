@@ -77,7 +77,7 @@
 - id: 8358efb7b69afbe6
   en: Choose **Run workflow**, select the release branch, and leave `confirm_ref` blank. This runs the build and Twine checks only.
   zh: 选择 **Run workflow**，选中发布分支，将 `confirm_ref` 留空。这次运行只执行构建和 Twine 检查。
-  status: machine
+  status: retired
 - id: 93faa045b7f394b5
   en: When the run succeeds, download and unpack the **distributions** artifact. Check that it contains the wheel and source archive for the intended version.
   zh: 工作流成功后，下载并解压 **distributions** 构建产物，确认其中有预期版本的 wheel 和源码归档。
@@ -109,15 +109,15 @@
 - id: 0282ae1c535949af
   en: Run the build workflow again, this time using the published tag. The workflow rebuilds the distributions from that tag and submits them to the PyPI publishing environment for approval.
   zh: 再次运行构建工作流，这次选择已发布的标签。工作流会从该标签重新构建发布文件，并提交到 PyPI 发布环境等待审批。
-  status: machine
+  status: retired
 - id: 1ae81d2abd36864e
   en: In the workflow's branch/tag selector, select the **tag**. Enter the same tag, including the initial `v`, in `confirm_ref`. For example, for `0.2.0rc1`, both fields should read `v0.2.0rc1`.
   zh: 在工作流的分支和标签选择器中选中**标签**，并在 `confirm_ref` 中输入完整的同一标签，包括开头的 `v`。例如，发布 `0.2.0rc1` 时，两处都应是 `v0.2.0rc1`。
-  status: machine
+  status: retired
 - id: ed020badee2389ef
   en: Start the run. The workflow checks that the confirmation matches the selected ref and that the tag matches the version in the built package. Development versions and versions with a local suffix are rejected.
   zh: 启动工作流。它会核对确认值是否与所选 Git 引用一致，并检查标签是否与构建所得软件包的版本号匹配。开发版本以及带本地版本后缀的版本无法通过检查。
-  status: machine
+  status: retired
 - id: 7006e00c31fd5338
   en: When the **publish** job requests approval, an authorized reviewer opens **Review deployments**, selects `pypi`, and clicks **Approve and deploy**. Allow for any wait timer configured on the environment.
   zh: '**publish** 任务请求审批时，由有权限的评审者打开 **Review deployments**，选择 `pypi`，再点击 **Approve and deploy**。如果该环境配置了等待时间，需要等计时结束。'
@@ -153,4 +153,16 @@
 - id: 52fc41f49829b17b
   en: Review and merge this PR after its checks pass. The release tag stays on the commit used to build the published package.
   zh: 检查通过后，评审并合并这个 PR。发布标签仍指向构建已发布软件包时所用的提交。
+  status: machine
+- id: b3f0f6484c548602
+  en: Choose **Run workflow** and select the release branch. Manual runs build and check the distributions without publishing them.
+  zh: 点击 **Run workflow**，选择发布分支。手动运行时，工作流只生成并检查分发包，不会发布。
+  status: machine
+- id: 24d3e71c3c251384
+  en: Publishing a GitHub release, including a pre-release, automatically starts the build workflow on its tag. The workflow rebuilds the distributions and checks that the tag matches the package version with a leading `v`. It rejects development versions and versions with a local suffix.
+  zh: 在 GitHub 上发布正式版或预发布版时，系统会自动针对相应的标签启动构建工作流。工作流会重新生成分发包，并检查标签是否与包版本号前加 `v` 后的字符串一致。开发版本和带本地版本后缀的版本无法通过检查。
+  status: machine
+- id: 1d96384fc93f079a
+  en: The tagged commit must also be in the release branch's history. For example, `v0.2.0rc1` must point to a commit on `v0.2.x`, even if the branch has since advanced.
+  zh: 标签指向的提交还必须在发布分支的历史中。例如，即使 `v0.2.0rc1` 发布后分支上又有了新提交，该标签指向的提交也必须在 `v0.2.x` 的历史中。
   status: machine
