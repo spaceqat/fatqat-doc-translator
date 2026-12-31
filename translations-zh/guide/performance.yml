@@ -217,7 +217,7 @@
 - id: 9b3583c3c431ba72
   en: Requesting final states retains one state per parameter point. Use an estimator sweep when you only need energies or correlations. See [Sweep without rebuilding](simulation.md#sweep-without-rebuilding) for a worked example.
   zh: 请求最终态会为每个参数点保留一个量子态。如果只需要能量或关联，可以使用 Estimator 扫描，见[无需重建的扫描](simulation.md#sweep-without-rebuilding)。
-  status: machine
+  status: retired
 - id: dd56efe05718e9b7
   en: Evaluate observables together
   zh: 同时计算多个可观测量
@@ -253,7 +253,7 @@
 - id: 24e67ce15716751a
   en: '| Large state with Numba | `kernel_parallelism="threads"`, `shot_parallelism="serial"` |'
   zh: '| 使用 Numba 演化大规模量子态 | `kernel_parallelism="threads"`、`shot_parallelism="serial"` |'
-  status: machine
+  status: retired
 - id: 2b4204f2d249a5b4
   en: '| Independent shots, counts only | `shot_parallelism="threads"` for compatible Numba statevector runs, or `"processes"` for other supported workloads; keep kernel parallelism serial |'
   zh: '| 独立 shot，仅需计数 | 兼容的 Numba 态矢量运行使用 `shot_parallelism="threads"`，其他受支持的工作负载使用 `"processes"`；内核保持串行 |'
@@ -293,4 +293,16 @@
 - id: 86cb44024a34b5a0
   en: 'For circuits with repeated rotations, try `execution_config={"fusion": True}`. Combining rotations on the same qubit can save passes over the state. Fusion is off by default because preparation can outweigh the savings. See the [Simulator API](../api/simulator.md#runtime-and-execution) for supported methods and ordering guarantees.'
   zh: '如果线路中反复出现旋转门，可以试用 `execution_config={"fusion": True}`。将同一量子比特上的多个旋转合并起来，可以减少遍历量子态数据的次数。由于准备工作花费的时间可能超过融合节省的时间，门融合默认关闭。支持的模拟方法和操作顺序保证见 [Simulator API](../api/simulator.md#runtime-and-execution)。'
+  status: machine
+- id: 84ead4e0aadcd066
+  en: Requesting final states retains one state per parameter point. For a 16-qubit statevector in `complex128`, 200 points take 200 MiB. See [Sweep without rebuilding](simulation.md#sweep-without-rebuilding) for a worked example.
+  zh: 请求最终态时，模拟器会为每个参数点保留一个量子态。以 16 个量子比特为例，用 `complex128` 存储 200 个参数点的态矢量需要 200 MiB。具体示例见[无需重建的扫描](simulation.md#sweep-without-rebuilding)。
+  status: machine
+- id: 0033206b65044ab9
+  en: '| One large state with Numba | `kernel_parallelism="threads"`, `shot_parallelism="serial"` |'
+  zh: '| 使用 Numba 演化单个大规模量子态 | `kernel_parallelism="threads"`、`shot_parallelism="serial"` |'
+  status: machine
+- id: 42f690c5536e0721
+  en: In a Numba statevector sweep, each concurrent parameter row needs its own state. To process one row at a time and use the workers within each gate, set `kernel_parallelism="threads"`.
+  zh: 用 Numba 扫描态矢量模拟的参数时，并行处理的每一行参数都需要独立的量子态。要逐行处理参数，让多个线程分担每个量子门的计算，可设置 `kernel_parallelism="threads"`。
   status: machine

@@ -429,7 +429,7 @@
 - id: fe3a96b9513b94b1
   en: With the automatic settings, the simulator uses at most one kind of parallelism, either across shots or within one evolution. See [Performance and scaling](../guide/performance.md#match-parallelism-to-the-work) for examples of matching parallelism to a workload.
   zh: 使用自动设置时，模拟器最多采用一种并行方式，可以并行运行多次采样，也可以并行处理单次演化中的计算。不同任务适合哪种方式，见[性能与扩展性](../guide/performance.md#match-parallelism-to-the-work)中的示例。
-  status: machine
+  status: retired
 - id: 3d9dd3be5890f9fd
   en: With noise channels on fewer than 10 qubits, `density_matrix` is usually faster than `statevector`, which needs many sampled trajectories to reach comparable precision.
   zh: 对于少于 10 个量子比特、含噪声信道的模拟，`density_matrix` 通常比 `statevector` 更快；后者需要采样大量轨迹才能达到相近的精度。
@@ -437,4 +437,8 @@
 - id: 3741513c8d381d43
   en: Pass `execution_config` to [`run()`][fatqat.simulator.Simulator.run] to set a sampling seed, choose parallelism, enable [gate fusion](../guide/performance.md#try-gate-fusion), or control error handling for that call. The `run()` entry below lists the accepted keys, defaults, and restrictions.
   zh: 调用 [`run()`][fatqat.simulator.Simulator.run] 时，可以通过 `execution_config` 为这次运行指定采样随机种子、选择并行方式、启用[门融合](../guide/performance.md#try-gate-fusion)或设置错误处理方式。下方的 `run()` 条目列出了可用选项、默认值和约束。
+  status: machine
+- id: c895a13126a07ecf
+  en: With automatic settings, the simulator uses at most one kind of parallelism at a time, either across shots, across parameter rows in eligible Numba statevector sweeps, or within one evolution. See [Performance and scaling](../guide/performance.md#match-parallelism-to-the-work) for examples of matching parallelism to a workload.
+  zh: 使用自动设置时，模拟器同一时间最多采用一种并行方式。它可以并行执行多个 shot，在符合条件的 Numba 态矢量扫描中并行处理多行参数，或在单次演化中并行计算。不同任务适合哪种方式，见[性能与扩展性](../guide/performance.md#match-parallelism-to-the-work)中的示例。
   status: machine

@@ -213,7 +213,7 @@
 - id: 9b3583c3c431ba72
   en: Requesting final states retains one state per parameter point. Use an estimator sweep when you only need energies or correlations. See [Sweep without rebuilding](simulation.md#sweep-without-rebuilding) for a worked example.
   ko: 최종 상태를 요청하면 매개변수 지점마다 상태 하나를 보관합니다. 에너지나 상관관계만 필요하다면 Estimator 스윕을 사용하세요. 예제는 [다시 만들지 않고 스윕하기](simulation.md#sweep-without-rebuilding)를 참고하세요.
-  status: machine
+  status: retired
 - id: dd56efe05718e9b7
   en: Evaluate observables together
   ko: 관측량을 함께 계산하기
@@ -249,7 +249,7 @@
 - id: 24e67ce15716751a
   en: '| Large state with Numba | `kernel_parallelism="threads"`, `shot_parallelism="serial"` |'
   ko: '| Numba를 사용하는 큰 상태 | `kernel_parallelism="threads"`, `shot_parallelism="serial"` |'
-  status: machine
+  status: retired
 - id: 2b4204f2d249a5b4
   en: '| Independent shots, counts only | `shot_parallelism="threads"` for compatible Numba statevector runs, or `"processes"` for other supported workloads; keep kernel parallelism serial |'
   ko: '| 독립적인 샷, 카운트만 요청 | 호환되는 Numba 상태 벡터 실행에는 `shot_parallelism="threads"`, 그 밖의 지원되는 작업에는 `"processes"` 사용. 커널은 직렬 실행 유지 |'
@@ -289,4 +289,16 @@
 - id: 86cb44024a34b5a0
   en: 'For circuits with repeated rotations, try `execution_config={"fusion": True}`. Combining rotations on the same qubit can save passes over the state. Fusion is off by default because preparation can outweigh the savings. See the [Simulator API](../api/simulator.md#runtime-and-execution) for supported methods and ordering guarantees.'
   ko: '회로에 회전 게이트가 반복해서 나오면 `execution_config={"fusion": True}`를 사용해 보세요. 같은 큐비트에 작용하는 여러 회전을 합치면 양자 상태 데이터를 순회하는 횟수를 줄일 수 있습니다. 융합으로 절약하는 시간보다 준비 시간이 더 길 수 있어 기본적으로 게이트 융합은 꺼져 있습니다. 지원하는 시뮬레이션 방식과 연산 순서에 관한 보장 사항은 [Simulator API](../api/simulator.md#runtime-and-execution)를 참고하세요.'
+  status: machine
+- id: 84ead4e0aadcd066
+  en: Requesting final states retains one state per parameter point. For a 16-qubit statevector in `complex128`, 200 points take 200 MiB. See [Sweep without rebuilding](simulation.md#sweep-without-rebuilding) for a worked example.
+  ko: 최종 상태를 요청하면 매개변수 지점마다 상태 하나를 보관합니다. 큐비트 16개의 상태 벡터를 `complex128`로 저장하면 매개변수 지점 200개에 200 MiB가 필요합니다. 예제는 [다시 만들지 않고 스윕하기](simulation.md#sweep-without-rebuilding)를 참고하세요.
+  status: machine
+- id: 0033206b65044ab9
+  en: '| One large state with Numba | `kernel_parallelism="threads"`, `shot_parallelism="serial"` |'
+  ko: '| Numba로 큰 상태 하나를 진화시키는 경우 | `kernel_parallelism="threads"`, `shot_parallelism="serial"` |'
+  status: machine
+- id: 42f690c5536e0721
+  en: In a Numba statevector sweep, each concurrent parameter row needs its own state. To process one row at a time and use the workers within each gate, set `kernel_parallelism="threads"`.
+  ko: Numba 상태 벡터 스윕에서 여러 매개변수 행을 동시에 처리하려면 행마다 별도의 상태가 필요합니다. 한 번에 한 행씩 처리하면서 각 게이트의 계산을 여러 스레드에 나누려면 `kernel_parallelism="threads"`로 설정하세요.
   status: machine

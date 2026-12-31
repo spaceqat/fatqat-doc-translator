@@ -317,7 +317,7 @@
 - id: fe3a96b9513b94b1
   en: With the automatic settings, the simulator uses at most one kind of parallelism, either across shots or within one evolution. See [Performance and scaling](../guide/performance.md#match-parallelism-to-the-work) for examples of matching parallelism to a workload.
   ko: 자동 설정에서는 샷을 병렬로 실행하거나 한 번의 상태 진화에 필요한 계산을 병렬로 처리합니다. 두 방식 중 최대 하나를 사용합니다. 작업에 맞는 병렬 처리의 예는 [성능과 확장성](../guide/performance.md#match-parallelism-to-the-work)을 참조하세요.
-  status: machine
+  status: retired
 - id: 3d9dd3be5890f9fd
   en: With noise channels on fewer than 10 qubits, `density_matrix` is usually faster than `statevector`, which needs many sampled trajectories to reach comparable precision.
   ko: 큐비트가 10개 미만이고 노이즈 채널이 있다면 보통 `density_matrix`가 `statevector`보다 빠릅니다. 상태 벡터로 비슷한 정밀도를 얻으려면 많은 궤적을 샘플링해야 하기 때문입니다.
@@ -325,4 +325,8 @@
 - id: 3741513c8d381d43
   en: Pass `execution_config` to [`run()`][fatqat.simulator.Simulator.run] to set a sampling seed, choose parallelism, enable [gate fusion](../guide/performance.md#try-gate-fusion), or control error handling for that call. The `run()` entry below lists the accepted keys, defaults, and restrictions.
   ko: '[`run()`][fatqat.simulator.Simulator.run]의 `execution_config`로 이번 실행에 사용할 샘플링 시드와 병렬 처리 방식을 지정하거나 [게이트 융합](../guide/performance.md#try-gate-fusion)을 켜거나 오류 처리 방식을 설정할 수 있습니다. 사용할 수 있는 키와 기본값, 제약 조건은 아래 `run()` 항목에 나와 있습니다.'
+  status: machine
+- id: c895a13126a07ecf
+  en: With automatic settings, the simulator uses at most one kind of parallelism at a time, either across shots, across parameter rows in eligible Numba statevector sweeps, or within one evolution. See [Performance and scaling](../guide/performance.md#match-parallelism-to-the-work) for examples of matching parallelism to a workload.
+  ko: 자동 설정에서는 시뮬레이터가 한 번에 최대 한 가지 방식으로만 병렬 처리를 합니다. 여러 샷을 동시에 실행하거나, 조건을 만족하는 Numba 상태 벡터 스윕에서 여러 매개변수 행을 동시에 처리하거나, 한 번의 상태 진화에 필요한 계산을 병렬로 수행합니다. 작업에 맞는 병렬 처리의 예는 [성능과 확장성](../guide/performance.md#match-parallelism-to-the-work)을 참조하세요.
   status: machine
